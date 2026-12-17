@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#131417">
 <title>HYPERCUB◇ — your 3D scene, live in ComfyUI</title>
-<meta name="description" content="CUB◇: ComfyUI nodes that put your Maya, Blender, Houdini, 3ds Max, Cinema 4D, Cascadeur or ZBrush scene live in ComfyUI, and glTF importers for your 3D program.">
+<meta name="description" content="CUB◇: ComfyUI nodes that put your Maya, Blender, Houdini, 3ds Max, Cinema 4D or Cascadeur scene live in ComfyUI, and glTF importers for your 3D program.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hypercubo.fr/">
 <meta property="og:title" content="HYPERCUB◇ — your 3D scene, live in ComfyUI">
-<meta property="og:description" content="ComfyUI nodes for seven 3D programs, a free open-source edition, and glTF importers.">
+<meta property="og:description" content="ComfyUI nodes for six 3D programs, a free open-source edition, and glTF importers.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131417'/%3E%3Cpath d='M16 6 6 16l10 10' fill='none' stroke='%23686e77' stroke-width='4.5'/%3E%3Cpath d='M16 6l10 10-10 10' fill='none' stroke='%23aab0b8' stroke-width='4.5'/%3E%3C/svg%3E">
 <style>
   :root { --bg:#131417; --fg:#e6e6e6; --dim:#8c9199; --soft:#b4b8bf; --line:#2a2c31; --shade:#686e77; --lit:#aab0b8; color-scheme:dark; }
@@ -92,7 +92,7 @@
   .page .cards { flex:0 0 auto; display:grid; grid-template-columns:repeat(5, 1fr); gap:1px; background:var(--line); border-top:1px solid var(--line); }
   .page .card { display:flex; gap:12px; align-items:center; padding:13px max(14px, 1.4vw); background:#141518; }
   .page .card:hover { background:#1c1d22; }
-  .page .card.wide { grid-column:span 2; }
+  .page .card.wide { grid-column:span 3; }
   .page .card svg { flex:0 0 auto; }
   .page .card b { display:block; font:600 14px system-ui, sans-serif; color:#cfd2d7; margin-bottom:2px; }
   .page .card span { color:#9aa0a8; font-size:12.5px; line-height:1.35; }
@@ -101,7 +101,7 @@
   .doc h1 { margin:0 0 18px; }
   .doc h2 { font:600 16px system-ui, sans-serif; color:#cfd2d7; margin:30px 0 8px; }
   .doc p { color:var(--soft); margin:0 0 12px; }
-  @media (max-width:1100px) { .page .cards { grid-template-columns:repeat(3, 1fr); } .page .card.wide { grid-column:auto; } }
+  @media (max-width:1100px) { .page .cards { grid-template-columns:repeat(3, 1fr); } .page .card.wide { grid-column:span 2; } }
   @media (max-width:820px) { .page .feats { grid-template-columns:repeat(2, 1fr); } }
   @media (min-width:701px) { .menu.shut .drop { display:none; } }
   .note { display:none; position:fixed; right:18px; bottom:44px; max-width:330px; font:11px/1.5 system-ui, sans-serif; color:var(--dim); background:#1b1c20; border:1px solid var(--line); padding:10px 12px; z-index:5; }
@@ -139,7 +139,7 @@
     .test .note { display:none; }
     .page .hero { flex:0 0 auto; height:62vh; }
     .page.list .hero { height:44vh; }
-    .page .feats, .page .cards { grid-template-columns:1fr; }
+    .page .feats, .page .cards { grid-template-columns:1fr; } .page .card.wide { grid-column:auto; }
     .page .sub { font-size:14px; }
     .page .sub.more { min-height:0; }
     .page .feat b { font-size:15px; }
@@ -190,7 +190,7 @@ const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.body.classList.toggle('test', TEST);
 
 const FORKS = [['Maya', '#38a5cc'], ['Blender', '#ea7600'], ['Houdini', '#ff6600'], ['3ds Max', '#399094'],
-               ['Cinema 4D', '#2b2ca3'], ['Cascadeur', '#0092df'], ['ZBrush', '#b0a595'], ['Babylon', '#bb464b']];
+               ['Cinema 4D', '#2b2ca3'], ['Cascadeur', '#0092df'], ['Babylon', '#bb464b']];
 const slug = name => name.toLowerCase().replace(/ /g, '');
 const cubPrefix = name => name === 'Babylon' ? 'CUB◇ ' : 'CUB◇ for ';
 const tones = hex => [0, 255].map(to => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.7 + to * 0.3).toString(16).padStart(2, '0')).join(''));
@@ -203,7 +203,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ENDS = {
   colours: { label: 'colours + products', cap: '' },
   lockup: { label: 'the address', cap: 'hypercubo.fr' },
-  eight:  { label: 'eight ◇', cap: 'one ◇ for every 3D program' },
+  eight:  { label: 'every ◇', cap: 'one ◇ for every 3D program' },
   sync:   { label: 'the sync flash', cap: 'in sync' },
 };
 let END = 'colours';
@@ -211,7 +211,7 @@ const PRODUCT_LINES = {
   'Maya': 'your Maya scene, live in ComfyUI', 'Blender': 'your Blender scene, live in ComfyUI',
   'Houdini': 'your Houdini scene, live in ComfyUI', '3ds Max': 'your 3ds Max scene, live in ComfyUI',
   'Cinema 4D': 'your Cinema 4D scene, live in ComfyUI', 'Cascadeur': 'your Cascadeur animation, live in ComfyUI',
-  'ZBrush': 'your sculpt, straight into ComfyUI', 'Babylon': 'the free, open-source edition',
+  'Babylon': 'the free, open-source edition',
 };
 const GLTF_LINE = 'glTF models into Maya, Blender, Houdini, 3ds Max and Cinema 4D';
 const PASSES = ['Render passes', 'Depth, normals, edges, and path-traced reference shots.',
@@ -223,14 +223,6 @@ const TILES = {
                  'The current Cascadeur scene comes across with its characters, animation and camera, straight from the app, with no files to export.'],
                 ['Animation', 'Characters, their animation and the camera come across.',
                  'Skinned characters play in the viewer frame by frame, seen through your Cascadeur camera. Light them and drop materials on them there.'], PASSES, TO_AI],
-  'ZBrush': [['GoZ', 'Press GoZ in ZBrush; your SubTools arrive in ComfyUI.',
-              'ComfyUI becomes a GoZ target. Each press sends your SubTools with their polypaint and UVs, and pressing again after an edit updates them.'],
-             ['Light and shade', 'HDRI lighting and a material gallery, in the viewer.',
-              'Light the sculpt with an HDRI and a key light, add fog, and drop materials from the gallery. A path tracer renders the finished frames.'],
-             ['Camera', 'Keyframe the camera, or use a turntable.',
-              'The camera animation lives in the viewer: set keys on the timeline, or let a turntable turn around your model.'],
-             ['Send to AI', 'Feed frames and sequences to image and video models.',
-              'Captured frames and rendered sequences arrive in ComfyUI as images, ready for any image or video model.']],
   'Babylon': [['Free', 'Open source, MIT licence. No 3D program needed.',
                'The open-source member of the CUB◇ family. It needs only a browser and ComfyUI, and shares its viewer with the other editions.'],
               ['Scene sync', 'Sync a scene from the Babylon.js Sandbox into ComfyUI.',
@@ -257,18 +249,18 @@ const tilesFor = name => TILES[name] || [
 const PROMOS = { 'Maya': 'Maya_promo.mp4', 'Blender': 'Blender_promo.mp4', 'Houdini': 'Houdini_promo.mp4', '3ds Max': '3Dsmax_promo.mp4', 'Cinema 4D': 'cinema4d_promo.mp4' };
 
 const PAGES = {
-  products: { title: 'Products', sub: 'ComfyUI nodes for seven 3D programs, a free open-source edition, and glTF importers for five.' },
+  products: { title: 'Products', sub: 'ComfyUI nodes for six 3D programs, a free open-source edition, and glTF importers for five.' },
   gltf: { title: 'CUB◇ GLTF importers', sub: GLTF_LINE + '.', tiles: TILES.gltf, image: 'img/gltf_maya.jpg' },
   gallery: { title: 'Gallery', body: '<p>Images and films made with CUB◇ arrive with the release.</p>' },
   docs: { title: 'Docs', body: '<p>Every CUB◇ pack includes its manual.</p><p>The online manuals arrive with the release.</p>' },
   about: { title: 'About', body:
     '<p>HYPERCUB◇ makes CUB◇: ComfyUI nodes that put your 3D scene live in ComfyUI, and glTF importers for your 3D program.</p>'
-    + '<p>There is one CUB◇ node for each program: Maya, Blender, Houdini, 3ds Max, Cinema 4D, Cascadeur and ZBrush. Each one is its own product, made for that program.</p>'
+    + '<p>There is one CUB◇ node for each program: Maya, Blender, Houdini, 3ds Max, Cinema 4D and Cascadeur. Each one is its own product, made for that program.</p>'
     + '<p>Your scene follows in a viewer inside ComfyUI, where you light it, add effects, render passes and send them to image and video models.</p>'
     + '<p>The nodes run on your computer. CUB◇ Babylon is the free, open-source edition.</p>'
     + '<p>CUB◇ is made by Victor Silva.</p>'
     + '<h2>Trademarks</h2>'
-    + '<p>Autodesk, Maya and 3ds Max are registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries and/or affiliates in the USA and/or other countries. Houdini is a trademark of Side Effects Software Inc. Cinema 4D, ZBrush and GoZ are trademarks or registered trademarks of Maxon Computer GmbH and/or its affiliates. Blender is a trademark of the Blender Foundation. Cascadeur is a trademark of Nekki Limited. ComfyUI is a project of Comfy Org. Babylon.js is a project of Microsoft. Sketchfab, Poly Pizza and all other product and company names belong to their respective owners.</p>'
+    + '<p>Autodesk, Maya and 3ds Max are registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries and/or affiliates in the USA and/or other countries. Houdini is a trademark of Side Effects Software Inc. Cinema 4D is a trademark or registered trademark of Maxon Computer GmbH and/or its affiliates. Blender is a trademark of the Blender Foundation. Cascadeur is a trademark of Nekki Limited. ComfyUI is a project of Comfy Org. Babylon.js is a project of Microsoft. Sketchfab, Poly Pizza and all other product and company names belong to their respective owners.</p>'
     + '<p>These names are used only to say what CUB◇ works with. HYPERCUB◇ and CUB◇ are not affiliated with, sponsored by or endorsed by any of these companies or projects.</p>' },
   legal: { title: 'Legal notice', body:
     '<p>Publisher: Victor Silva.</p>'
@@ -380,7 +372,7 @@ function render(p) {
     erasedD = seg(p, 0.19, D0);
     const q = (p - D0) / (D1 - D0);
     if (q >= 0 && q < 1) {
-      const i = Math.min(7, Math.floor(q * 8)), u = q * 8 - i, [name, hex] = FORKS[i];
+      const i = Math.min(FORKS.length - 1, Math.floor(q * FORKS.length)), u = q * FORKS.length - i, [name, hex] = FORKS[i];
       on = i;
       cols = tones(hex); drawnD = seg(u, 0, 0.35); erasedD = seg(u, 0.72, 1);
       line = [cubPrefix(name) + name, PRODUCT_LINES[name], LIT, Math.min(drawnD, 1 - erasedD), name, cols[1]];
@@ -436,7 +428,7 @@ function render(p) {
 
   eight.forEach((o, i) => {
     const k = END === 'eight' ? seg(p, 0.18 + i * 0.025, 0.24 + i * 0.025) : 0;
-    const x = lerp(500, 500 + (i - 3.5) * 112, k), y = CY - 10, r = lerp(capR, 30, k);
+    const x = lerp(500, 500 + (i - (FORKS.length - 1) / 2) * 112, k), y = CY - 10, r = lerp(capR, 30, k);
     o.d.g.style.opacity = k; o.d.draw(x, y, r, r, 2 * r * 0.164, o.cols, 1);
     o.t.setAttribute('x', x); o.t.setAttribute('y', y + 58); o.t.style.opacity = k;
   });
@@ -450,7 +442,7 @@ function render(p) {
 
 let want = 0, cur = 0, auto = !CALM;
 let tw = { from: 0, to: 0, t0: 0, dur: 1 }, arrived = 0;
-const STOPS = [0, 0.12, ...FORKS.map((_, i) => D0 + (D1 - D0) * (i + 0.535) / 8), 1];
+const STOPS = [0, 0.12, ...FORKS.map((_, i) => D0 + (D1 - D0) * (i + 0.535) / FORKS.length), 1];
 const setStory = p => { want = cur = p; tw = { from: p, to: p, t0: 0, dur: 1 }; };
 let wheelAcc = 0, wheelRest = 0;
 const step = dir => {
@@ -506,7 +498,7 @@ rail.addEventListener('click', e => {
   const b = e.target.closest('.tick');
   if (!b) return;
   const i = +b.dataset.i;
-  auto = false; setStory(D0 + (D1 - D0) * i / 8); want = STOPS[2 + i];
+  auto = false; setStory(D0 + (D1 - D0) * i / FORKS.length); want = STOPS[2 + i];
 });
 hintEl.innerHTML = `${PHONE ? 'swipe up' : 'scroll'} <span class="cue">${smallDia(null, 12)}</span>`;
 document.getElementById('drop').innerHTML =

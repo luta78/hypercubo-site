@@ -138,6 +138,9 @@
     .page { inset:56px 0 0 0; overflow-y:auto; }
     .test .note { display:none; }
     .page .hero { flex:0 0 auto; height:62vh; }
+    .page .hero.whole { height:calc(56.25vw + 246px); }
+    .page .hero.whole video { top:56px; height:auto; aspect-ratio:16/9; }  .page .hero.whole .ret { top:9px; }
+    .page .hero.whole .shade { display:none; }
     .page.list .hero { height:44vh; }
     .page .feats, .page .cards { grid-template-columns:1fr; } .page .card.wide { grid-column:auto; }
     .page .sub { font-size:14px; }
@@ -157,6 +160,7 @@
   <button class="burger" id="burger" aria-label="menu"><i></i><i></i><i></i></button></div>
 
 <video id="bgv" autoplay muted loop playsinline>
+  <source src="films/front_three_phone.mp4" type="video/mp4" media="(max-width:700px)">
   <source src="films/front_three.mp4" type="video/mp4">
 </video>
 <div id="scrim"></div>
@@ -478,7 +482,7 @@ document.querySelectorAll('#bgopts button').forEach(b => b.onclick = () => {
   if (k === 'bg') { bgv.style.opacity = b.dataset.bg === 'video' ? 1 : 0; b.dataset.bg === 'video' ? bgv.play() : bgv.pause(); }
   else scrim.style.setProperty('--sc', b.dataset.sc);
 });
-['touchend', 'click'].forEach(e => addEventListener(e, () => { if (bgv.paused && bgv.style.opacity !== '0') bgv.play().catch(() => {}); }));
+['touchend', 'click'].forEach(e => addEventListener(e, () => { const v = (shown && page.querySelector('video')) || bgv; if (v.paused && v.style.opacity !== '0') v.play().catch(() => {}); }));
 document.querySelectorAll('#nameopts button').forEach(b => b.onclick = () => {
   nameColour = b.dataset.nc === '1';
   document.querySelectorAll('#nameopts button').forEach(x => x.classList.toggle('on', x === b));
@@ -516,7 +520,7 @@ function fillPage(key, pg) {
   } else {
     const lit = pg.hex ? tones(pg.hex)[1] : LIT;
     const title = pg.name ? `${cubPrefix(pg.name)}<span style="color:${lit}">${pg.name}</span>` : pg.title;
-    const promo = PROMOS[pg.name] ? 'films/' + PROMOS[pg.name] : 'films/promo_placeholder.mp4';
+    const promo = PROMOS[pg.name] ? 'films/' + (pg.name === 'Maya' && matchMedia('(max-width:700px)').matches ? 'Maya_process_phone.mp4' : PROMOS[pg.name]) : 'films/promo_placeholder.mp4';
     const soon = list ? '' : `<div class="cta"><span class="soon">${pg.name === 'Babylon' ? 'free · open source' : 'available soon'}</span></div>`;
     const grid = list
       ? `<div class="cards">${FORKS.map(([name, hex]) => `<a class="card" href="#${slug(name)}">${smallDia(hex, 28)}<div><b>${cubPrefix(name)}${name}</b><span>${PRODUCT_LINES[name]}</span></div></a>`).join('')}`
@@ -526,7 +530,7 @@ function fillPage(key, pg) {
           : `<div class="feat"><b>${b}</b><span>${s}</span></div>`).join('')}</div>`;
     const media = pg.image ? `<img src="${pg.image}" alt="${pg.title}">` : `<video autoplay muted loop playsinline src="${promo}"></video>`;
     const more = !list && pg.tiles.some(t => t[2]);
-    page.innerHTML = `<div class="hero">${media}<div class="shade"></div>${RET}
+    page.innerHTML = `<div class="hero${pg.name === 'Maya' ? ' whole' : ''}">${media}<div class="shade"></div>${RET}
       <div class="txt"><div class="head"><button class="back" id="back" title="back" aria-label="back">${smallDia(pg.hex)}</button><h1>${title}</h1></div>
         <p class="sub${more ? ' more' : ''}" id="sub">${pg.sub}</p>${soon}</div></div>${grid}${FOOT}`;
     page.style.setProperty('--acc', lit);
@@ -548,11 +552,13 @@ function sync(jump) {
     if (shown !== key) {
       if (jump) setStory(pg.i === undefined ? 1 : STOPS[2 + pg.i]);
       fillPage(key, pg); shown = key; page.scrollTop = 0;
+      const v = page.querySelector('video'); if (v) { bgv.pause(); v.play().catch(() => {}); }
     }
     diveDir = 1;
   } else if (shown) {
     shown = null; diveDir = -1;
     const v = page.querySelector('video'); if (v) v.pause();
+    bgv.play().catch(() => {});
   }
 }
 const go = (key, jump = true) => {

@@ -161,8 +161,8 @@
   <button class="burger" id="burger" aria-label="menu"><i></i><i></i><i></i></button></div>
 
 <video id="bgv" autoplay muted loop playsinline>
-  <source src="films/front_three_phone.mp4" type="video/mp4" media="(max-width:700px)">
-  <source src="films/front_three.mp4" type="video/mp4">
+  <source src="films/front_dragon_phone.mp4" type="video/mp4" media="(max-width:700px)">
+  <source src="films/front_dragon.mp4" type="video/mp4">
 </video>
 <div id="scrim"></div>
 <div id="story">
@@ -251,7 +251,8 @@ const tilesFor = name => TILES[name] || [
   ['FX', 'Effects, materials and lights, added in the viewer.',
    'Drag effects into the scene: fire, smoke, weather, water and more. Drop materials on your meshes, and light the scene with an HDRI, a sky or your own lights.'],
   PASSES, TO_AI];
-const PROMOS = { 'Maya': 'Maya_process.mp4', 'Blender': 'Blender_promo.mp4', 'Houdini': 'Houdini_promo.mp4', '3ds Max': '3Dsmax_promo.mp4', 'Cinema 4D': 'cinema4d_promo.mp4' };
+const PROMOS = { 'Maya': 'Maya_process.mp4', 'Blender': 'Blender_promo.mp4', 'Houdini': 'Houdini_promo.mp4', '3ds Max': '3Dsmax_promo.mp4', 'Cinema 4D': 'Cinema4D_process.mp4' };
+const PROCESS = ['Maya', 'Cinema 4D'];
 
 const PAGES = {
   products: { title: 'Products', sub: 'ComfyUI nodes for six 3D programs, a free open-source edition, and glTF importers for five.' },
@@ -521,7 +522,7 @@ function fillPage(key, pg) {
   } else {
     const lit = pg.hex ? tones(pg.hex)[1] : LIT;
     const title = pg.name ? `${cubPrefix(pg.name)}<span style="color:${lit}">${pg.name}</span>` : pg.title;
-    const promo = PROMOS[pg.name] ? 'films/' + (pg.name === 'Maya' && matchMedia('(max-width:700px)').matches ? 'Maya_process_phone.mp4' : PROMOS[pg.name]) : 'films/promo_placeholder.mp4';
+    const promo = PROMOS[pg.name] ? 'films/' + (PROCESS.includes(pg.name) && matchMedia('(max-width:700px)').matches ? PROMOS[pg.name].replace('.mp4', '_phone.mp4') : PROMOS[pg.name]) : 'films/promo_placeholder.mp4';
     const soon = list ? '' : `<div class="cta"><span class="soon">${pg.name === 'Babylon' ? 'free · open source' : 'available soon'}</span></div>`;
     const grid = list
       ? `<div class="cards">${FORKS.map(([name, hex]) => `<a class="card" href="#${slug(name)}">${smallDia(hex, 28)}<div><b>${cubPrefix(name)}${name}</b><span>${PRODUCT_LINES[name]}</span></div></a>`).join('')}`
@@ -531,7 +532,7 @@ function fillPage(key, pg) {
           : `<div class="feat"><b>${b}</b><span>${s}</span></div>`).join('')}</div>`;
     const media = pg.image ? `<img src="${pg.image}" alt="${pg.title}">` : `<video autoplay muted loop playsinline src="${promo}"></video>`;
     const more = !list && pg.tiles.some(t => t[2]);
-    page.innerHTML = `<div class="hero${pg.name === 'Maya' ? ' whole' : ''}">${media}<div class="shade"></div>${RET}
+    page.innerHTML = `<div class="hero${PROCESS.includes(pg.name) ? ' whole' : ''}">${media}<div class="shade"></div>${RET}
       <div class="txt"><div class="head"><button class="back" id="back" title="back" aria-label="back">${smallDia(pg.hex)}</button><h1>${title}</h1></div>
         <p class="sub${more ? ' more' : ''}" id="sub">${pg.sub}</p>${soon}</div></div>${grid}${FOOT}`;
     page.style.setProperty('--acc', lit);

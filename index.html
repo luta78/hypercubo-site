@@ -171,6 +171,7 @@
     .page .feat b { font-size:15px; }
     .page .feat span { font-size:13.5px; }
     .page .feat.on .info { display:block; margin-top:8px; color:#cfd2d7; }  }
+.mans { display:grid; gap:2px; margin-top:22px; max-width:560px; } .man { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:#1b1c20; } .man b { display:flex; align-items:center; gap:10px; font:600 14px system-ui, sans-serif; color:#e6e6e6; } .man i { width:9px; height:9px; transform:rotate(45deg); } .man span { display:flex; flex-wrap:wrap; gap:4px 16px; } .man a { font:13px system-ui, sans-serif; color:#aab0b8; text-decoration:none; } .man a:hover { color:#e6e6e6; } @media (max-width:700px) { .man { flex-direction:column; align-items:flex-start; } }
 </style>
 </head>
 <body>
@@ -280,7 +281,10 @@ const PAGES = {
   products: { title: 'Products', sub: 'ComfyUI nodes for six 3D programs, a free open-source edition, and glTF importers for five.' },
   gltf: { title: 'CUB◇ GLTF importers', sub: GLTF_LINE + '.', tiles: TILES.gltf, image: 'img/gltf_maya.jpg' },
   gallery: { title: 'Gallery', body: '<p>Images and films made with CUB◇ arrive with the release.</p>' },
-  docs: { title: 'Docs', body: '<p>Every CUB◇ pack includes its manual.</p><p>The online manuals arrive with the release.</p>' },
+  docs: { title: 'Docs', body: '<p>The manual of each CUB◇ node, the same one that comes in its pack.</p><div class="mans">'
+    + FORKS.filter(([name]) => name !== 'Babylon').map(([name, col]) => { const slug = name.toLowerCase().replace(/\s/g, ''); return '<div class="man"><b><i style="background:' + col + '"></i>' + name + '</b><span>'
+      + [['', 'English'], ['ja/', '日本語'], ['ko/', '한국어'], ['zh/', '中文']].map(([d, l]) => '<a href="docs/' + slug + '/' + d + 'index.html" target="_blank" rel="noopener">' + l + '</a>').join('') + '</span></div>'; }).join('')
+    + '</div>' },
   about: { title: 'About', body:
     '<p>HYPERCUB◇ makes CUB◇: ComfyUI nodes that put your 3D scene live in ComfyUI, and glTF importers for your 3D program.</p>'
     + '<p>There is one CUB◇ node for each program: Maya, Blender, Houdini, 3ds Max, Cinema 4D and Cascadeur. Each one is its own product, made for that program.</p>'

@@ -48,7 +48,7 @@
   #s .go:hover rect { fill:rgba(48,50,56,.9); }
   .caption { position:absolute; left:0; right:0; bottom:9vh; text-align:center; font:13px 'JetBrains Mono', Consolas, monospace; letter-spacing:.08em; color:var(--soft); }
   .rail { position:absolute; left:18px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; padding:6px 0; background:rgba(19,20,23,.55); backdrop-filter:blur(6px); }
-  .rail .tick { display:flex; padding:9px 13px; background:none; border:0; cursor:pointer; opacity:.45; transition:opacity .3s, transform .3s; }
+  .rail .tick { display:flex; padding:10px 14px; background:none; border:0; cursor:pointer; opacity:.45; transition:opacity .3s, transform .3s; }
   .rail .tick:hover { opacity:1; }
   .rail .tick.on { opacity:1; transform:scale(1.3); }
   .rail svg { display:block; }
@@ -526,7 +526,7 @@ if (TEST) {
     if (f) { bgv.src = URL.createObjectURL(f); bgv.play(); }
   });
 }
-rail.innerHTML = FORKS.map(([name, hex], i) => `<button class="tick" data-i="${i}" title="${cubPrefix(name)}${name}" aria-label="${cubPrefix(name)}${name}">${smallDia(hex, 26)}</button>`).join('');
+rail.innerHTML = FORKS.filter(([name]) => name !== 'Babylon').map(([name, hex], i) => `<button class="tick" data-i="${i}" title="${cubPrefix(name)}${name}" aria-label="${cubPrefix(name)}${name}">${smallDia(hex, 32)}</button>`).join('');
 ticks = [...rail.children];
 rail.addEventListener('click', e => {
   const b = e.target.closest('.tick');

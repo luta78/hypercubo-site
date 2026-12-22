@@ -90,7 +90,7 @@
   .page button.feat b::after { content:'+'; float:right; font-weight:400; color:var(--dim); }
   .page button.feat.on b::after { content:'\2212'; }
   .page .feat span { display:block; color:#9aa0a8; font-size:12.5px; line-height:1.4; }
-  .page .feat .info { display:none; }
+  .page .feat .info { display:none; } .page button.feat span { display:none; } .page button.feat b { margin:0; } .page .feats { grid-template-columns:repeat(6, 1fr); }
   .page .sub.more { max-width:78ch; min-height:3em; }
   .page .cards { flex:0 0 auto; display:grid; grid-template-columns:repeat(5, 1fr); gap:1px; background:var(--line); border-top:1px solid var(--line); }
   .page .card { display:flex; gap:12px; align-items:center; padding:13px max(14px, 1.4vw); background:#141518; }
@@ -248,6 +248,9 @@ const PASSES = ['Render passes', 'Depth, normals, edges, and path-traced referen
   'Colour, a grey clay pass, depth, normals and edges, for one frame or a whole range, each on its own output of the node. A path tracer renders reference shots with real light.'];
 const TO_AI = ['Send to AI', 'Feed the passes to image and video models.',
   'The passes arrive in ComfyUI as images and sequences, ready for any image or video model. A ready-made workflow is included to get you started.'];
+const CHAPTERS = {
+  'Maya': [4, null, 36.5, 40, 45, 7], 'Blender': [15, null, null, null, 25.5, null], 'Houdini': [10.5, null, null, null, 18, 12],
+  '3ds Max': [4.5, 34.5, 10.5, null, 46.5, 16.5], 'Cinema 4D': [4.5, 15, null, null, 51, 7.5], 'Cascadeur': [4.5, 10.5, 6, null, 16.5, null] };
 const RCUB = name => ['Render CUB◇', `Render passes straight from ${name} into your workflow.`,
   `Click Render CUB◇ in the plugin window: a render window opens over ${name}, syncs the scene and renders the passes of your playback range. Send delivers the frames straight to the Frames and Sequence nodes of your workflow, without opening the viewer.`];
 const AGENT = ['AI agent', 'Talk to Claude or ChatGPT: it builds, lights and renders in the viewer.',
@@ -572,8 +575,9 @@ function fillPage(key, pg) {
     page.querySelectorAll('button.feat').forEach(f => f.onclick = () => {
       const open = !f.classList.contains('on');
       page.querySelectorAll('button.feat').forEach(x => { x.classList.toggle('on', open && x === f); x.setAttribute('aria-expanded', open && x === f); });
-      sub.textContent = open && !matchMedia('(max-width:700px)').matches ? pg.tiles[+f.dataset.i][2] : pg.sub;
-      sub.classList.toggle('open', open);
+      const i = +f.dataset.i, at = (CHAPTERS[pg.name] || [])[i], v = page.querySelector('.hero video');
+    sub.textContent = open ? pg.tiles[i][1] : pg.sub;
+    if (open && v && at != null) { v.currentTime = at; v.play().catch(() => {}); }
     });
     document.getElementById('back').onclick = goBack;
   }

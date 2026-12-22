@@ -535,11 +535,18 @@ if (TEST) {
 }
 rail.innerHTML = FORKS.filter(([name]) => name !== 'Babylon').map(([name, hex], i) => `<button class="tick" data-i="${i}" title="${cubPrefix(name)}${name}" aria-label="${cubPrefix(name)}${name}">${smallDia(hex, 32)}</button>`).join('');
 ticks = [...rail.children];
+// with a mouse: hovering a diamond shows its program, a click opens its page; on a touch screen a tap shows it
+const HOVER = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const showTick = i => { auto = false; setStory(D0 + (D1 - D0) * i / FORKS.length); want = STOPS[2 + i]; };
+rail.addEventListener('pointerover', e => {
+  const b = e.target.closest('.tick');
+  if (b && HOVER && e.pointerType === 'mouse') showTick(+b.dataset.i);
+});
 rail.addEventListener('click', e => {
   const b = e.target.closest('.tick');
   if (!b) return;
   const i = +b.dataset.i;
-  auto = false; setStory(D0 + (D1 - D0) * i / FORKS.length); want = STOPS[2 + i];
+  if (HOVER && e.pointerType === 'mouse' && dive === 0 && !diveDir) go(slug(FORKS[i][0]), false); else showTick(i);
 });
 hintEl.innerHTML = `${PHONE ? 'swipe up' : 'scroll'} <span class="cue">${smallDia(null, 12)}</span>`;
 document.getElementById('drop').innerHTML =

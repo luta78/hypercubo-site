@@ -316,7 +316,7 @@
     <li>将 <code>max_plugin\ApplicationPlugins\CUB\</code> 文件夹复制到 <code>%APPDATA%\Autodesk\ApplicationPlugins\</code>。</li>
     <li>重启 3ds Max。请选择此方式或 <code>.mzp</code>，不要两者同时使用。</li>
   </ol>
-  <div class="tip"><b>系统要求</b> — 3ds Max 2025 至 2027，并安装 3dsmax-usd。没有 3dsmax-usd 时，只有实时摄像机可用，并且 <b>Sync Scene</b>（同步场景）会停止，在日志中显示 <i>USDExporter not found</i>。</div>
+  <div class="tip"><b>系统要求</b> — 3ds Max 2026 或 2027，并安装 3dsmax-usd。没有 3dsmax-usd 时，只有实时摄像机可用，并且 <b>Sync Scene</b>（同步场景）会停止，在日志中显示 <i>USDExporter not found</i>。</div>
   <div class="tip"><b>更新</b> — 把新版本的 <code>.mzp</code> 拖到视口上。它会替换并重新启动旧插件，无需重启 3ds Max。</div>
   <div class="warn"><b>启动文件夹中有旧副本？</b> — 如果消息提示 <code>cub_max.py</code> 残留在 <code>scripts\Startup\</code> 中，请删除该文件。否则它会代替新插件被加载。</div>
 </section>
@@ -403,7 +403,7 @@
   <p class="lead">这里说明 3ds Max 端需要的环境、哪些材质、灯光和摄像机会同步，以及需要避免的情况。</p>
   <h2>需要安装的内容</h2>
   <dl class="opts">
-    <dt>3ds Max</dt><dd>2025、2026 或 2027。插件已在 2027 上测试。</dd>
+    <dt>3ds Max</dt><dd>2026 或 2027。插件已在 2027 上测试。</dd>
     <dt>3dsmax-usd</dt><dd>Autodesk 的 USD 插件，需单独下载。<b>Sync Scene</b>（同步场景）需要它；没有它时，只有实时摄像机可用。参见<a href="#install-plugin">安装 3ds Max 插件</a>。</dd>
     <dt>OpenPBR Material</dt><dd>需要 3ds Max 2026 或更高版本。</dd>
   </dl>

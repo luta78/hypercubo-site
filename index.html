@@ -82,6 +82,7 @@
   .page .head { display:flex; align-items:center; gap:16px; margin:0 0 6px; }
   .page h1 { font:600 clamp(26px, 3.6vw, 46px) system-ui, sans-serif; margin:0; letter-spacing:.02em; color:var(--lit); }
   .page .sub { color:var(--soft); font-size:16px; margin:0 0 16px; }
+  .page .credit { font:12px system-ui, sans-serif; color:var(--dim); margin:10px 0 0; } .page .credit a { color:var(--soft); }
   .page .cta { position:static; display:flex; gap:12px; pointer-events:auto; justify-content:flex-start; }
   .page .feats { flex:0 0 auto; display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--line); border-top:1px solid var(--line); }
   .page .feat { display:block; padding:14px max(14px, 1.6vw); background:#141518; border:0; border-top:2px solid transparent; text-align:left; font:inherit; color:inherit; }
@@ -309,6 +310,8 @@ const PAGES = {
     + '<p>Your scene follows in a viewer inside ComfyUI, where you light it, add effects, render passes and send them to image and video models.</p>'
     + '<p>The nodes run on your computer. CUB◇ Babylon is the free, open-source edition.</p>'
     + '<p>CUB◇ is made by Victor Silva.</p>'
+    + '<h2>Credits</h2>'
+    + '<p>The car in the 3ds Max film: <a href="https://sketchfab.com/3d-models/free-ai-based-conceptcar-050-public-domain-cc0-3f7a98a53efe48068adddf0c0f3ddbae" target="_blank" rel="noopener">FREE Ai based ConceptCar 050</a> by Unity Fan youtube channel on Sketchfab, public domain (CC0).</p>'
     + '<h2>Trademarks</h2>'
     + '<p>Autodesk, Maya and 3ds Max are registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries and/or affiliates in the USA and/or other countries. Houdini is a trademark of Side Effects Software Inc. Cinema 4D is a trademark or registered trademark of Maxon Computer GmbH and/or its affiliates. Blender is a trademark of the Blender Foundation. Cascadeur is a trademark of Nekki Limited. ComfyUI is a project of Comfy Org. Babylon.js is a project of Microsoft. Sketchfab, Poly Pizza and all other product and company names belong to their respective owners.</p>'
     + '<p>These names are used only to say what CUB◇ works with. HYPERCUB◇ and CUB◇ are not affiliated with, sponsored by or endorsed by any of these companies or projects.</p>' },
@@ -564,6 +567,7 @@ document.getElementById('drop').innerHTML =
   + `<div class="progs">${FORKS.map(([name, hex]) => `<a class="prog" href="#${slug(name)}">${smallDia(hex, 16)}${name}</a>`).join('')}</div>`
   + `<a class="item" href="#gltf"><b>CUB◇ GLTF importers</b><small>${GLTF_LINE}</small></a>`;
 
+const CREDITS = { '3ds Max': 'Car: <a href="https://sketchfab.com/3d-models/free-ai-based-conceptcar-050-public-domain-cc0-3f7a98a53efe48068adddf0c0f3ddbae" target="_blank" rel="noopener">FREE Ai based ConceptCar 050</a> by Unity Fan youtube channel on Sketchfab, public domain (CC0).' };
 const RET = '<button class="ret" id="ret"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>back</button>';
 const FOOT = '<div class="foot"><span>© 2026 Victor Silva</span><a href="#about">about</a><a href="#legal">legal notice</a><a href="#terms">terms of sale</a><a href="#privacy">privacy</a></div>';
 function fillPage(key, pg) {
@@ -586,7 +590,7 @@ function fillPage(key, pg) {
     const more = !list && pg.tiles.some(t => t[2]);
     page.innerHTML = `<div class="hero${PROCESS.includes(pg.name) ? ' whole' : ''}">${media}<div class="shade"></div>${RET}
       <div class="txt"><div class="head"><button class="back" id="back" title="back" aria-label="back">${smallDia(pg.hex)}</button><h1>${title}</h1></div>
-        <p class="sub${more ? ' more' : ''}" id="sub">${pg.sub}</p>${soon}</div></div>${list ? grid + FOOT : `<div class="base">${grid}${soon}${FOOT}</div>`}`;
+        <p class="sub${more ? ' more' : ''}" id="sub">${pg.sub}</p>${CREDITS[pg.name] ? `<p class="credit">${CREDITS[pg.name]}</p>` : ''}${soon}</div></div>${list ? grid + FOOT : `<div class="base">${grid}${soon}${FOOT}</div>`}`;
     page.style.setProperty('--acc', lit);
     const sub = document.getElementById('sub');
     page.querySelectorAll('button.feat').forEach(f => f.onclick = () => {

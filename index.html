@@ -60,6 +60,8 @@
   .cta span { font:600 12px system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; padding:10px 18px; border:1px solid #3a3d43; color:#e6e6e6; background:#1b1c20; }
   .cta span.main { background:#e6e6e6; color:#131417; border-color:#e6e6e6; }
   .cta span.soon { background:rgba(19,20,23,.65); color:var(--soft); }
+  .cta a.notify { pointer-events:auto; font:600 12px system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; padding:10px 18px; background:#f6ce5e; color:#131417; border:1px solid #f6ce5e; text-decoration:none; }
+  .cta a.notify:hover { background:#ffe08a; }
   .stage.can-enter #s { cursor:pointer; }
   .foot { display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; font:12px system-ui, sans-serif; color:var(--dim); }
   .foot a:hover { color:#e6e6e6; }
@@ -573,7 +575,7 @@ function fillPage(key, pg) {
     const lit = pg.hex ? tones(pg.hex)[1] : LIT;
     const title = pg.name ? `${cubPrefix(pg.name)}<span style="color:${lit}">${pg.name}</span>` : pg.title;
     const promo = PROMOS[pg.name] ? 'films/' + (PROCESS.includes(pg.name) && matchMedia('(max-width:700px)').matches ? PROMOS[pg.name].replace('.mp4', '_phone.mp4') : PROMOS[pg.name]) : 'films/promo_placeholder.mp4';
-    const soon = list ? '' : `<div class="cta"><span class="soon">${pg.name === 'Babylon' ? 'free · open source' : 'available soon'}</span></div>`;
+    const soon = list ? '' : (pg.name === 'Babylon' ? `<div class="cta"><span class="soon">free · open source</span></div>` : `<div class="cta"><span class="soon">available soon</span><a class="notify" href="mailto:contact@hypercubo.fr?subject=${encodeURIComponent('Notify me: CUB◇ for ' + pg.name)}&body=${encodeURIComponent('Please tell me when CUB◇ for ' + pg.name + ' is available.')}">notify me</a></div>`);
     const grid = list
       ? `<div class="cards">${FORKS.map(([name, hex]) => `<a class="card" href="#${slug(name)}">${smallDia(hex, 28)}<div><b>${cubPrefix(name)}${name}</b><span>${PRODUCT_LINES[name]}</span></div></a>`).join('')}`
         + `<a class="card wide" href="#gltf">${smallDia(null, 28)}<div><b>CUB◇ GLTF importers</b><span>${GLTF_LINE}</span></div></a></div>`

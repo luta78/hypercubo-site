@@ -1,2 +1,2 @@
 User-agent: *
-Allow: /
+Allow: /Sitemap: https://hypercubo.fr/sitemap.xml

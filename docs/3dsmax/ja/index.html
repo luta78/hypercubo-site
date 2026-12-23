@@ -2356,20 +2356,27 @@
   <p>動画ではなく画像を受け取るノードは、3ds Max ノードの画像出力を直接使えます：<b>Co</b>、<b>DM</b>、<b>Cl</b>、<b>D</b>、<b>N</b> または <b>E</b>。バッチから個々のフレームを選び出すには、<a href="#node-frames">Frames ノード</a>を使います。</p>
   <div class="tip"><b>どの出力を使うか</b> — 形状を保つには深度 ControlNet と <b>D</b> 出力を、クレイレンダリングには <b>DM</b> を使います。</div>
   <p>結果をクレイと 1 フレームずつ比べるには、<a href="#node-compare">Compare ノード</a>を追加し、結果を <b>video</b>、クレイを <b>compare_video</b> に接続します。</p>
-  <h2>同梱ワークフロー</h2>
-  <p>ノードには、すぐに使えるワークフローが 1 つ付属しています：<b>CUB_base_EXAMPLE</b>。4 つのグループはすべて同じ 3D シーンを使います。一度に 1 グループを実行し、他はバイパスしてください（グループを選択して <kbd>Ctrl</kbd>+<kbd>B</kbd>）。開くと Look-Dev がオンになっています。各グループには手順のメモがあります。</p>
+  <h2>テストシーン</h2>
+  <p>ノードには、すぐに使えるシーンと 2 つのワークフローが付属しています。自分の作品を持ち込む前に、全工程を試せます。シーンはステージです：3ds Max のシーンは不要で、3ds Max を開いておく必要もありません。</p>
   <dl class="opts">
-    <dt>Look-Dev</dt><dd>マークしたフレームの <b>E</b> エッジパス（または <b>D</b> 深度パス）を、ControlNet 付きの Z-Image Turbo に入れて、静止画で見た目を試します。ローカルで動き、クレジットは使いません。</dd>
-    <dt>MOSS Look-Dev</dt><dd>深度制御付きの MOSS-Image です。<b>D</b> パスが形状を保ち、レンダリングが画像生成の出発点になります。ローカルで動き、クレジットは使いません。</dd>
-    <dt>Seedance</dt><dd><b>DM</b> クレイレンダリングは <a href="#node-sequence">Sequence ノード</a>を通って Seedance 2.0 に入り、カメラ、カット、ショットのタイミングを保ちます。Seedance は有料のパートナーノードで、実行ごとにクレジットを消費します。</dd>
-    <dt>MiniMax</dt><dd>MiniMax H3 の動きとシーンの参照としてのクレイレンダリング。MiniMax H3 は、あなたのキャラクターを使って独自のカメラとカットを作ります。MiniMax は有料のパートナーノードです。</dd>
+    <dt>dragon_fight_example.cub</dt><dd>シーン：塔、2 人の格闘家、ドラゴン、3 台のカメラ。長さは約 14 秒です。</dd>
+    <dt>CUB_example_HappyWan</dt><dd><b>DM</b> のクレイレンダーが <a href="#node-sequence">Sequence ノード</a>を通って HappyWan Reference に入り、ルック用の画像を 1 枚使います。HappyWan は有料のパートナーノードで、実行のたびにクレジットを消費します。</dd>
+    <dt>CUB_example_Seedance</dt><dd>同じ内容の Seedance 2.0 Mini 版です。Seedance は有料のパートナーノードです。</dd>
+    <dt>CUB_example_look.jpg</dt><dd>映像のルックを決める画像です。自分の画像でも使えます。</dd>
   </dl>
-  <p><b>CUB◇ References</b>（CUB◇ 参照ノード）は Look-Dev の静止画を保持し、有料グループの参照画像に送ります。</p>
-  <h2>同梱ワークフローを開く</h2>
+  <p>どちらのワークフローでも、<b>CUB◇ Target Model</b> ノードがショットを最初の 10 秒に切り詰めます。各ワークフローには、手順のノートとプロンプトのノートがあります。</p>
+  <h2>試すには</h2>
   <ol>
-    <li>ComfyUI で <b>Browse Templates</b>（テンプレートを参照）を開き、<b>Custom Nodes</b>（カスタムノード）カテゴリを選びます。ワークフローは <b>ComfyUI-CUB-3dsMax</b> の下に表示されます。</li>
-    <li>または、<code>.json</code> ファイルを ComfyUI のキャンバスにドラッグします。ファイルは <code>ComfyUI\custom_nodes\ComfyUI-CUB-3dsMax\example_workflows\</code> にあります。</li>
+    <li>ComfyUI で <b>Browse Templates</b> を開き、<b>Custom Nodes</b> カテゴリを選びます。2 つのワークフローは <b>ComfyUI-CUB-3dsMax</b> の下にあります。または <code>.json</code> ファイルを ComfyUI のキャンバスにドラッグします。ファイルは <code>ComfyUI\custom_nodes\ComfyUI-CUB-3dsMax\example_workflows\</code> にあります。</li>
+    <li>そのフォルダーの <code>dragon_fight_example.cub</code> をプロジェクトフォルダーにコピーします。</li>
+    <li>CUB◇ ノードの <b>enter</b> をクリックし、<b>File › Open</b> でシーンを選びます。</li>
+    <li>見て回ります：タイムラインを再生し、格闘家をダブルクリックしてポーズを編集し、カメラを編集します。AI エージェントを接続していれば、シーンについて質問したり、何かを追加するよう頼んだりできます。</li>
+    <li><a href="#render">Render Pass ウィンドウ</a>で <b>Default Material</b> を追加し、<b>Render</b>、続いて <b>Send</b> をクリックします。</li>
+    <li>ワークフローで、<b>The look</b> ノードに <code>CUB_example_look.jpg</code> を読み込みます。</li>
+    <li>プロンプトはすでにビデオノードに入っています。自由に変更してください：ルックはあなたが決めます。</li>
+    <li>ビデオノードの価格バッジを確認してから <b>Run</b> をクリックします。<a href="#node-compare">Compare ノード</a>が、レンダーの上に映像を表示します。</li>
   </ol>
+  <div class="tip"><b>実行のたびに結果は変わります</b> — 最終的な映像を決めるのはビデオモデルです。シーン、画像、プロンプトは出発点であり、レシピではありません。</div>
   <div class="tip"><b>自分用のコピー</b> — ワークフローを変更する前に、新しい名前で保存してください。ノードの新しいバージョンは、同梱ファイルを置き換えます。</div>
   <div class="warn"><b>インストール後</b> — 同梱ワークフローを見つけられるように、ComfyUI を一度再起動してください。</div>
 </section>

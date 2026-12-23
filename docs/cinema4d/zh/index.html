@@ -2339,20 +2339,27 @@
   <p>不接受视频而接受图片的节点，可以直接使用 Cinema 4D 节点的图片输出：<b>Co</b>、<b>DM</b>、<b>Cl</b>、<b>D</b>、<b>N</b> 或 <b>E</b>。要从一批图片中挑出单帧，请使用 <a href="#node-frames">帧节点</a>。</p>
   <div class="tip"><b>用哪个输出</b> —— 需要保持形状时，把 <b>D</b> 输出接到深度 ControlNet；黏土渲染则用 <b>DM</b>。</div>
   <p>要逐帧对照黏土和结果，添加一个 <a href="#node-compare">对比节点</a>，把结果接到 <b>video</b>，黏土接到 <b>compare_video</b>（对比视频）。</p>
-  <h2>随附的工作流</h2>
-  <p>节点自带一个现成的工作流：<b>CUB_base_EXAMPLE</b>（基础示例）。它的四个组使用同一个 3D 场景。每次只运行一个组，并旁路其他组（选中一个组，按 <kbd>Ctrl</kbd>+<kbd>B</kbd>）；打开时 Look-Dev 是开启的。每个组都有一条记录其步骤的备注。</p>
+  <h2>测试场景</h2>
+  <p>节点自带一个现成的场景和两个工作流，让你在带入自己的作品之前先试一遍完整流程。这个场景是一个舞台：不需要 Cinema 4D 场景，也不必打开 Cinema 4D。</p>
   <dl class="opts">
-    <dt>Look-Dev</dt><dd>标记帧的 <b>E</b> 边缘通道（或 <b>D</b> 深度）通过 ControlNet 进入 Z-Image Turbo，用于在静态图上试验不同的外观。在本地运行，不消耗积分。</dd>
-    <dt>MOSS Look-Dev</dt><dd>带深度控制的 MOSS-Image：<b>D</b> 通道保持形状，渲染结果作为图像的起点。在本地运行，不消耗积分。</dd>
-    <dt>Seedance</dt><dd><b>DM</b> 黏土渲染经由 <a href="#node-sequence">序列节点</a> 进入 Seedance 2.0，它会保留你镜头的摄像机、镜头段和节奏。Seedance 是付费的合作伙伴节点：每次运行都会消耗积分。</dd>
-    <dt>MiniMax</dt><dd>黏土渲染作为 MiniMax H3 的运动和场景参考，由它根据你的角色自行设计摄像机和镜头段。MiniMax 是付费的合作伙伴节点。</dd>
+    <dt>dragon_fight_example.cub</dt><dd>场景：一座塔、两名武者、一条龙和三台摄像机，长约 14 秒。</dd>
+    <dt>CUB_example_HappyWan</dt><dd><b>DM</b> 粘土渲染经过 <a href="#node-sequence">Sequence 节点</a>进入 HappyWan Reference，并用一张图片确定画面风格。HappyWan 是付费合作节点：每次运行都会消耗积分。</dd>
+    <dt>CUB_example_Seedance</dt><dd>同样的流程，用于 Seedance 2.0 Mini。Seedance 是付费合作节点。</dd>
+    <dt>CUB_example_look.jpg</dt><dd>决定影片风格的图片。也可以换成你自己的图片。</dd>
   </dl>
-  <p><b>CUB◇ References</b>（参考图节点）节点保存 Look-Dev 静态图，并把它们发送到付费组的参考图输入。</p>
-  <h2>打开随附的工作流</h2>
+  <p>两个工作流中都有一个 <b>CUB◇ Target Model</b> 节点，把镜头裁剪为前 10 秒。每个工作流都有一条步骤说明和一条提示词说明。</p>
+  <h2>试用方法</h2>
   <ol>
-    <li>在 ComfyUI 中打开 <b>Browse Templates</b>（浏览模板），选择 <b>Custom Nodes</b>（自定义节点）分类。该工作流列在 <b>ComfyUI-CUB-Cinema4d</b> 下。</li>
-    <li>或者把 <code>.json</code> 文件拖到 ComfyUI 画布上。文件位于 <code>ComfyUI\custom_nodes\ComfyUI-CUB-Cinema4d\example_workflows\</code>。</li>
+    <li>在 ComfyUI 中打开 <b>Browse Templates</b>，选择 <b>Custom Nodes</b> 类别。两个工作流列在 <b>ComfyUI-CUB-Cinema4d</b> 下。也可以把 <code>.json</code> 文件拖到 ComfyUI 画布上。文件位于 <code>ComfyUI\custom_nodes\ComfyUI-CUB-Cinema4d\example_workflows\</code>。</li>
+    <li>把该文件夹中的 <code>dragon_fight_example.cub</code> 复制到你的项目文件夹。</li>
+    <li>点击 CUB◇ 节点上的 <b>enter</b>，然后在 <b>File › Open</b> 中选择该场景。</li>
+    <li>四处看看：播放时间线，双击一名武者编辑姿势，编辑摄像机。如果已连接 AI 智能体，可以向它询问场景，或让它添加内容。</li>
+    <li>在 <a href="#render">Render Pass 窗口</a>中添加 <b>Default Material</b>，点击 <b>Render</b>，然后点击 <b>Send</b>。</li>
+    <li>在工作流中，把 <code>CUB_example_look.jpg</code> 载入 <b>The look</b> 节点。</li>
+    <li>提示词已经在视频节点里。可以随意修改：风格由你决定。</li>
+    <li>查看视频节点上的价格标记，然后点击 <b>Run</b>。<a href="#node-compare">Compare 节点</a>会把影片叠在你的渲染上显示。</li>
   </ol>
+  <div class="tip"><b>每次运行结果都不同</b> — 最终画面由视频模型决定。场景、图片和提示词只是起点，不是配方。</div>
   <div class="tip"><b>你自己的副本</b> —— 修改前请先以新名称保存工作流。节点的新版本会替换随附的文件。</div>
   <div class="warn"><b>安装之后</b> —— 重新启动一次 ComfyUI，以便它找到随附的工作流。</div>
 </section>

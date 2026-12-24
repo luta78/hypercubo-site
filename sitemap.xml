@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hypercubo.fr/</loc></url>
+  <url><loc>https://hypercubo.fr/maya/</loc></url>
+  <url><loc>https://hypercubo.fr/blender/</loc></url>
+  <url><loc>https://hypercubo.fr/houdini/</loc></url>
+  <url><loc>https://hypercubo.fr/3dsmax/</loc></url>
+  <url><loc>https://hypercubo.fr/cinema4d/</loc></url>
+  <url><loc>https://hypercubo.fr/cascadeur/</loc></url>
+  <url><loc>https://hypercubo.fr/gltf/</loc></url>
+  <url><loc>https://hypercubo.fr/how/</loc></url>
+  <url><loc>https://hypercubo.fr/docs/</loc></url>
+  <url><loc>https://hypercubo.fr/about/</loc></url>
   <url><loc>https://hypercubo.fr/docs/3dsmax/index.html</loc></url>
   <url><loc>https://hypercubo.fr/docs/3dsmax/ja/index.html</loc></url>
   <url><loc>https://hypercubo.fr/docs/3dsmax/ko/index.html</loc></url>

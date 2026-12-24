@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131417">
+<title>CUB◇ for Cascadeur: Cascadeur to ComfyUI — HYPERCUB◇</title>
+<meta name="description" content="Your Cascadeur animation, live in ComfyUI: characters, motion and camera in a viewer where you light, render depth, normal and clay passes, and send them to AI video models.">
+<link rel="canonical" href="https://hypercubo.fr/cascadeur/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HYPERCUB◇">
+<meta property="og:url" content="https://hypercubo.fr/cascadeur/">
+<meta property="og:title" content="CUB◇ for Cascadeur: Cascadeur to ComfyUI — HYPERCUB◇">
+<meta property="og:description" content="Your Cascadeur animation, live in ComfyUI: characters, motion and camera in a viewer where you light, render depth, normal and clay passes, and send them to AI video models.">
+<meta property="og:image" content="https://hypercubo.fr/img/share_cascadeur.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A frame of the CUB◇ for Cascadeur film">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hypercubo.fr/img/share_cascadeur.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131417'/%3E%3Cpath d='M16 6 6 16l10 10' fill='none' stroke='%23686e77' stroke-width='4.5'/%3E%3Cpath d='M16 6l10 10-10 10' fill='none' stroke='%23aab0b8' stroke-width='4.5'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root { --bg:#131417; --fg:#e6e6e6; --dim:#8c9199; --soft:#b4b8bf; --line:#2a2c31; --shade:#686e77; --lit:#aab0b8; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  * { -webkit-tap-highlight-color:transparent; }
+  :focus:not(:focus-visible) { outline:none; }
+  a { color:inherit; text-decoration:none; }
+  html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  .bar { position:fixed; top:0; left:0; right:0; height:48px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; background:rgba(10,10,12,.92); border-bottom:1px solid var(--line); z-index:5; font:600 12px system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+  .bar nav { display:flex; align-items:center; gap:22px; color:#cfd2d7; }
+  .bar .brand { letter-spacing:.04em; font-size:15px; }
+  .bar nav > a, .menu .top { cursor:pointer; transition:color .15s; }
+  .bar nav > a:hover, .menu:hover .top, .menu .top:hover { color:#fff; }
+  .menu { position:relative; }
+  .menu .top { background:none; border:0; padding:0; font:inherit; letter-spacing:inherit; text-transform:inherit; color:inherit; }
+  .menu .drop { display:none; position:absolute; top:calc(100% + 14px); left:-14px; min-width:320px; background:#17181b; border:1px solid var(--line); padding:6px 0; text-transform:none; letter-spacing:0; }
+  .menu:hover .drop, .menu:focus-within .drop, .menu.open .drop { display:block; }
+  .menu .drop::before { content:''; position:absolute; left:0; right:0; top:-16px; height:16px; }
+  .menu .item { display:flex; flex-direction:column; gap:2px; padding:9px 14px; }
+  .menu .item:hover, .menu .prog:hover { background:#202126; }
+  .menu .item b { font:600 13px system-ui, sans-serif; color:#e6e6e6; }
+  .menu .item small { font:12px system-ui, sans-serif; color:var(--dim); }
+  .menu .progs { display:grid; grid-template-columns:1fr 1fr; padding:0 0 6px; margin-bottom:6px; border-bottom:1px solid var(--line); }
+  .menu .prog { display:flex; align-items:center; gap:9px; padding:7px 14px; font:13px system-ui, sans-serif; color:#cfd2d7; }
+  .navfoot { display:none; }
+  #bgv { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .6s; }
+  #scrim { position:fixed; inset:0; background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(19,20,23,var(--sc)) 0%, rgba(19,20,23,calc(var(--sc) * .6 + .3)) 100%); --sc:.6; }
+  #story { position:fixed; inset:0; }
+  .stage { position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  #s { flex:0 0 auto; width:min(1100px, 100vw); height:auto; max-height:86vh; overflow:visible; }
+  #s .go { cursor:pointer; transition:opacity .3s; }
+  #s .go rect { fill:rgba(19,20,23,.72); transition:fill .2s; }
+  #s .go:hover rect { fill:rgba(48,50,56,.9); }
+  .caption { position:absolute; left:0; right:0; bottom:9vh; text-align:center; font:13px 'JetBrains Mono', Consolas, monospace; letter-spacing:.08em; color:var(--soft); }
+  .rail { position:absolute; left:18px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; padding:6px 0; background:rgba(19,20,23,.55); backdrop-filter:blur(6px); }
+  .rail .tick { display:flex; align-items:center; padding:10px 14px; background:none; border:0; cursor:pointer; opacity:.45; transition:opacity .3s, transform .3s; }
+  .rail .tick:hover { opacity:1; }
+  .rail .tick.on { opacity:1; transform:scale(1.3); }
+  .rail svg { display:block; } .rail .nm { display:block; max-width:0; overflow:hidden; opacity:0; white-space:nowrap; font:600 12px system-ui, sans-serif; letter-spacing:.06em; color:#e6e6e6; transition:max-width .8s ease, opacity .6s ease, margin .8s ease; } .rail.intro .nm { max-width:120px; opacity:1; margin-left:12px; }
+  .hint { position:absolute; bottom:3vh; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:6px; font:12px 'JetBrains Mono', Consolas, monospace; color:var(--soft); transition:opacity .3s; }
+  .hint .cue { display:flex; animation:cue 1.8s ease-in-out infinite; }
+  @keyframes cue { 0%, 100% { transform:translateY(-1px); } 50% { transform:translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) { .hint .cue { animation:none; } }
+  .cta { position:absolute; left:0; right:0; top:62%; display:flex; justify-content:center; gap:12px; pointer-events:none; }
+  .cta span { font:600 12px system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; padding:10px 18px; border:1px solid #3a3d43; color:#e6e6e6; background:#1b1c20; }
+  .cta span.main { background:#e6e6e6; color:#131417; border-color:#e6e6e6; }
+  .cta span.soon { background:rgba(19,20,23,.65); color:var(--soft); }
+  .cta a.notify { pointer-events:auto; font:600 12px system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; padding:10px 18px; background:#f6ce5e; color:#131417; border:1px solid #f6ce5e; text-decoration:none; }
+  .cta a.notify:hover { background:#ffe08a; }
+  .stage.can-enter #s { cursor:pointer; }
+  .foot { display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; font:12px system-ui, sans-serif; color:var(--dim); }
+  .foot a:hover { color:#e6e6e6; }
+  .foot.home { position:fixed; right:18px; bottom:12px; z-index:2; color:var(--soft); }
+  .page { position:fixed; inset:48px 0 0 0; background:var(--bg); overflow:hidden; z-index:3; display:flex; flex-direction:column; }
+  .page[hidden] { display:none; }
+  .page.scroll { overflow-y:auto; }
+  .page .foot { flex:0 0 auto; padding:9px max(16px, 5vw); border-top:1px solid var(--line); background:#101114; }
+  .page .hero { position:relative; flex:1 1 auto; min-height:0; overflow:hidden; background:#0c0d0f; }
+  .page .hero video, .page .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .page .hero img { object-position:left top; }  .page .hero .shade { position:absolute; inset:0; background:linear-gradient(to top, rgba(19,20,23,.92) 0%, rgba(19,20,23,.35) 45%, rgba(19,20,23,0) 70%), linear-gradient(to right, rgba(19,20,23,.55), rgba(19,20,23,0) 60%); }
+  .page .hero.whole .shade { background:linear-gradient(to top, rgba(19,20,23,.3) 0%, rgba(19,20,23,.12) 30%, rgba(19,20,23,0) 55%), linear-gradient(to right, rgba(19,20,23,.62), rgba(19,20,23,0) 42%); }
+  .page .hero .txt { position:absolute; left:max(16px, 5vw); right:max(16px, 5vw); bottom:clamp(18px, 4vh, 40px); }
+  .page .back { display:flex; background:none; border:0; padding:0; cursor:pointer; transition:transform .25s, filter .25s; }
+  .page .back:hover { transform:scale(.88); filter:brightness(1.25); }
+  .page .ret { position:absolute; left:max(16px, 5vw); top:16px; display:flex; align-items:center; gap:8px; padding:9px 16px 9px 12px; background:rgba(19,20,23,.65); border:1px solid #3a3d43; color:#e6e6e6; font:600 14px system-ui, sans-serif; letter-spacing:.04em; cursor:pointer; z-index:1; }
+  .page .ret:hover { border-color:var(--lit); background:rgba(19,20,23,.85); }
+  .page .head { display:flex; align-items:center; gap:16px; margin:0 0 6px; }
+  .page h1 { font:600 clamp(26px, 3.6vw, 46px) system-ui, sans-serif; margin:0; letter-spacing:.02em; color:var(--lit); }
+  .page .sub { color:var(--soft); font-size:16px; margin:0 0 16px; }
+  .page .credit { font:12px system-ui, sans-serif; color:var(--dim); margin:10px 0 0; } .page .credit a { color:var(--soft); }
+  .page .cta { position:static; display:flex; gap:12px; pointer-events:auto; justify-content:flex-start; }
+  .page .feats { flex:0 0 auto; display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--line); border-top:1px solid var(--line); }
+  .page .feat { display:block; padding:14px max(14px, 1.6vw); background:#141518; border:0; border-top:2px solid transparent; text-align:left; font:inherit; color:inherit; }
+  .page button.feat { cursor:pointer; }
+  .page button.feat:hover, .page .feat.on { background:#191a1e; }
+  .page .feat.on { border-top-color:var(--acc, #aab0b8); }
+  .page .feat b { display:block; font:600 14px system-ui, sans-serif; color:#aab0b8; margin-bottom:3px; }
+  .page button.feat b::after { content:'+'; float:right; font-weight:400; color:var(--dim); }
+  .page button.feat.on b::after { content:'\2212'; }
+  .page .feat span { display:block; color:#9aa0a8; font-size:12.5px; line-height:1.4; }
+  .page .feat .info { display:none; } .page button.feat span { display:none; } .page button.feat b { margin:0; } .page .feats { grid-template-columns:repeat(6, 1fr); }
+  .page .sub.more { max-width:78ch; min-height:3em; }
+  .page .cards { flex:0 0 auto; display:grid; grid-template-columns:repeat(5, 1fr); gap:1px; background:var(--line); border-top:1px solid var(--line); }
+  .page .card { display:flex; gap:12px; align-items:center; padding:13px max(14px, 1.4vw); background:#141518; }
+  .page .card:hover { background:#1c1d22; }
+  .page .card.wide { grid-column:span 4; }
+  .page .card svg { flex:0 0 auto; }
+  .page .card b { display:block; font:600 14px system-ui, sans-serif; color:#cfd2d7; margin-bottom:2px; }
+  .page .card span { color:#9aa0a8; font-size:12.5px; line-height:1.35; }
+  .doc { flex:1 0 auto; width:100%; max-width:720px; margin:0 auto; padding:28px 24px 48px; }
+  .page .doc .ret { position:static; display:inline-flex; margin:0 0 26px; }
+  .doc h1 { margin:0 0 18px; }
+  .doc h2 { font:600 16px system-ui, sans-serif; color:#cfd2d7; margin:30px 0 8px; }
+  .doc p { color:var(--soft); margin:0 0 12px; }
+  @media (min-width:701px) {
+  .page .base { flex:0 0 auto; display:flex; align-items:stretch; background:#101114; border-top:1px solid var(--line); }
+  .page .base .feats { flex:1 1 auto; display:flex; gap:0; background:none; border:0; }
+  .page .base .feat { flex:0 1 auto; padding:9px 18px 10px; background:none; border-top:2px solid transparent; border-right:1px solid var(--line); white-space:nowrap; }
+  .page .base .feat:first-child { padding-left:max(16px, 5vw); }
+  .page .base .feat b { margin:0; font-size:13px; }
+  .page .base .feat b::after { margin-left:12px; }
+  .page .base .feat span { display:none; }
+  .page .base button.feat:hover { background:#191a1e; }
+  .page .base .feat.on { background:#191a1e; border-top-color:var(--acc, #aab0b8); }
+  .page .base .foot { border:0; padding:0 max(16px, 2vw) 0 18px; flex-wrap:nowrap; white-space:nowrap; gap:4px 14px; background:none; }
+  .page .hero.whole video { object-position:center bottom; }
+  .page:not(.list) .hero .cta { display:none; }
+  .page .base .cta { margin-left:auto; align-items:center; padding:0 10px; }
+  .page .base .soon { padding:4px 10px; font-size:11px; white-space:nowrap; }
+  .page .base .feats { flex:0 1 auto; }
+  .page .hero.whole .txt { bottom:calc(10.4vw - 8px); }
+  .page .hero.whole .sub { margin:0; }
+  .page .sub.open { width:fit-content; box-sizing:border-box; padding:9px 14px 10px; margin-left:-14px; background:rgba(16,17,20,.92); color:#dfe2e6; }
+}
+@media (min-width:701px) and (max-width:1180px) { .page .base { flex-wrap:wrap; } .page .base .foot { flex-basis:100%; padding:7px max(16px, 5vw); } }
+@media (max-width:700px) { .page .base .cta { display:none; } }
+@media (max-width:1100px) { .page .cards { grid-template-columns:repeat(3, 1fr); } .page .card.wide { grid-column:span 3; } }
+  @media (max-width:820px) { .page .feats { grid-template-columns:repeat(2, 1fr); } }
+  @media (min-width:701px) { .menu.shut .drop { display:none; } }
+  .burger { display:none; background:none; border:0; padding:10px 4px; cursor:pointer; flex-direction:column; gap:4px; }
+  .burger i { display:block; width:20px; height:2px; background:#cfd2d7; }
+  @media (max-width:700px) {
+    .bar { padding:0 16px; height:56px; }
+    .bar .brand { font-size:17px; }
+    .burger { display:flex; gap:5px; padding:14px 8px; margin-right:-8px; }
+    .burger i { width:24px; }
+    .bar nav { display:none; position:fixed; top:56px; left:0; right:0; max-height:calc(100dvh - 56px); overflow-y:auto; flex-direction:column; align-items:stretch; gap:0; padding:4px 0 10px; background:#17181b; border-bottom:1px solid var(--line); font-size:16px; }
+    .bar.open nav { display:flex; }
+    .bar nav > a, .menu .top { padding:15px 20px; text-align:left; }
+    .menu .top { cursor:default; }
+    .menu .top .car { display:none; }
+    .menu .drop { display:block; position:static; min-width:0; border:0; padding:0 0 4px 20px; background:none; }
+    .menu .drop::before { display:none; }
+    .menu .item { padding:10px 14px 10px 0; }
+    .menu .item b { font-size:16px; }
+    .menu .item small { font-size:14px; }
+    .menu .progs { border-bottom:0; margin-bottom:0; padding:0; }
+    .menu .prog { padding:12px 0; font-size:16px; }
+    .navfoot { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:6px; padding:14px 20px 4px; border-top:1px solid var(--line); font:13px system-ui, sans-serif; letter-spacing:0; text-transform:none; color:var(--dim); }
+    .foot.home { display:none; }
+    #s { width:150vw; }
+    .rail { left:50%; top:auto; bottom:14px; transform:translateX(-50%); flex-direction:row; padding:0; }
+    .rail .tick { padding:13px; } .rail .nm { display:none; }
+    .hint { bottom:76px; font-size:13px; }
+    .caption { bottom:120px; }
+    .page { inset:56px 0 0 0; overflow-y:auto; }
+    .page .hero { flex:0 0 auto; height:62vh; }
+    .page .hero.whole { height:calc(56.25vw + 246px); }
+    .page .hero.whole video { top:56px; height:auto; aspect-ratio:16/9; }  .page .hero.whole .ret { top:9px; }
+    .page .hero.whole .shade { display:none; }
+    .page.list .hero { height:44vh; }
+    .page .feats, .page .cards { grid-template-columns:1fr; } .page .card.wide { grid-column:auto; }
+    .page .sub { font-size:14px; }
+    .page .sub.more { min-height:0; }
+    .page .feat b { font-size:15px; }
+    .page .feat span { font-size:13.5px; }
+    .page .feat.on .info { display:block; margin-top:8px; color:#cfd2d7; }  }
+.mans { display:grid; gap:2px; margin-top:22px; max-width:560px; } .man { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:#1b1c20; } .man b { display:flex; align-items:center; gap:10px; font:600 14px system-ui, sans-serif; color:#e6e6e6; } .man i { width:9px; height:9px; transform:rotate(45deg); } .man span { display:flex; flex-wrap:wrap; gap:4px 16px; } .man a { font:13px system-ui, sans-serif; color:#aab0b8; text-decoration:none; } .man a:hover { color:#e6e6e6; } @media (max-width:700px) { .man { flex-direction:column; align-items:flex-start; } }
+.doc.wide { max-width:1180px; } .doc .lead { font-size:17px; color:#cfd2d7; margin:0 0 36px; max-width:60ch; } .doc .step { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:40px; align-items:center; padding:36px 0; border-top:1px solid var(--line); } .doc .step .media { background:#0c0d0f; aspect-ratio:16 / 9; overflow:hidden; } .doc .step .media video, .doc .step .media img { width:100%; height:100%; object-fit:contain; display:block; } .doc .step .n { font:600 12px system-ui, sans-serif; color:var(--dim); letter-spacing:.12em; } .doc .step h2 { font:600 22px system-ui, sans-serif; color:#e6e6e6; margin:6px 0 12px; } .doc .step p { color:var(--soft); line-height:1.6; } .doc .step a { font:13px system-ui, sans-serif; color:#aab0b8; text-decoration:none; border-bottom:1px solid #3a3d43; } .doc .step a:hover { color:#e6e6e6; } .doc .step.made { grid-template-columns:1fr; } .doc .madelist { display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:8px; } .doc .madelist i { width:9px; height:9px; transform:rotate(45deg); } .doc .madelist a { display:flex; align-items:center; gap:8px; border:0; font:600 14px system-ui, sans-serif; color:#cfd2d7; } @media (max-width:820px) { .doc .step { grid-template-columns:1fr; gap:18px; } }
+.hero2 { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); gap:44px; align-items:center; margin:8px 0 46px; } .htx h2 { font:600 26px system-ui, sans-serif; color:#e6e6e6; margin:0 0 14px; } .htx p { color:var(--soft); line-height:1.6; } .hleg { display:grid; grid-template-columns:auto 1fr; gap:7px 16px; margin:4px 0 0; } .hleg dt { font:600 14px Consolas, monospace; color:#64b5f6; } .hleg dt:nth-last-of-type(1) { color:#e6e6e6; } .hleg dd { margin:0; color:var(--soft); font-size:14px; line-height:1.45; } .hnode { width:100%; margin:0; background:#1d1e22; border:1px solid #2e3036; border-radius:16px; box-shadow:0 40px 100px rgba(0,0,0,.6), 0 0 90px rgba(187,70,75,.07); } .hhead { display:flex; align-items:center; gap:16px; height:64px; padding:0 26px; border-radius:15px 15px 0 0; background:linear-gradient(180deg, #3a3d43, #2b2d32); border-bottom:1px solid #232428; } .hhead .dia { width:34px; height:34px; } .hhead b { font:600 28px system-ui, sans-serif; letter-spacing:.04em; color:#e6e6e6; } .hhead em { font:18px system-ui, sans-serif; font-style:normal; color:#8d939b; } .hbody { display:flex; gap:24px; padding:26px; } .hpv { flex:1; border-radius:10px; overflow:hidden; background:radial-gradient(ellipse 55% 60% at 50% 50%, #1c1d21 0%, #111214 100%); box-shadow:0 0 0 1px #2a2c31; } .hpv canvas { display:block; width:100%; height:auto; } .houts { display:flex; flex-direction:column; justify-content:space-between; padding:6px 0; } .houts .o { display:flex; align-items:center; justify-content:flex-end; gap:12px; } .houts span { font:500 15px Consolas, monospace; color:#9aa0a8; } .houts i { width:12px; height:12px; border-radius:50%; background:#64b5f6; box-shadow:0 0 10px rgba(100,181,246,.45); } .houts .o:last-child span { color:#e6e6e6; } .houts .o:last-child i { background:#e6e6e6; } .henter { margin:0 26px 26px; height:44px; border-radius:9px; background:#26282d; display:flex; align-items:center; justify-content:center; color:#cfd2d7; font:16px system-ui, sans-serif; letter-spacing:.06em; } @media (max-width:820px) { .hero2 { grid-template-columns:1fr; gap:24px; } } @media (max-width:700px) { .hbody { gap:14px; padding:14px; } .houts { display:none; } .hhead { height:52px; padding:0 18px; } .hhead b { font-size:24px; } .hhead em { display:none; } .henter { margin:0 14px 14px; } .lead .jump { display:table; margin:8px 0 0; } }
+.helpers { margin:0 0 52px; } .helpers h2 { font:600 22px system-ui, sans-serif; color:#e6e6e6; margin:0 0 20px; } .hgrid { display:grid; grid-template-columns:1fr; gap:44px; } .hcard { display:grid; grid-template-columns:minmax(0, 1.7fr) minmax(0, 1fr); column-gap:32px; row-gap:6px; align-content:center; } .hcard .media { grid-column:1; grid-row:1 / span 4; align-self:center; } .hcard > :not(.media) { grid-column:2; } .hcard h3 { align-self:end; } .hcard > a { justify-self:start; align-self:start; } .hcard .media { background:#0c0d0f; overflow:hidden; margin-bottom:0; box-shadow:0 0 0 1px #2a2c31; border-radius:10px; } .hcard .media video, .hcard .media img { width:100%; height:auto; max-height:640px; object-fit:contain; display:block; margin:0 auto; } .hcard h3 { font:600 17px system-ui, sans-serif; color:#e6e6e6; margin:0 0 8px; } .hcard p { color:var(--soft); font-size:14.5px; line-height:1.55; margin:0 0 8px; } .hcard a { font:13px system-ui, sans-serif; color:#aab0b8; text-decoration:none; border-bottom:1px solid #3a3d43; } @media (max-width:820px) { .hgrid { grid-template-columns:1fr; } .hcard { grid-template-columns:1fr; gap:14px; } .hcard .media, .hcard > :not(.media) { grid-column:1; grid-row:auto; } }
+.vsec { margin:0 0 56px; } .vsec h2 { font:600 22px system-ui, sans-serif; color:#e6e6e6; margin:0 0 10px; } .vlead { color:var(--soft); max-width:70ch; line-height:1.6; margin:0 0 20px; } .vmedia { background:#0c0d0f; border-radius:10px; overflow:hidden; box-shadow:0 0 0 1px #2a2c31, 0 30px 80px rgba(0,0,0,.45); } .vmedia video { display:block; width:100%; height:auto; } .vparts { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:22px; margin:20px 0 14px; } .vparts b { display:block; font:600 15px system-ui, sans-serif; color:#e6e6e6; margin-bottom:4px; } .vparts span { color:var(--soft); font-size:14px; line-height:1.5; } .pmore { margin:0 0 14px; } .pmore p { color:var(--soft); font-size:14.5px; margin:12px 0 0; } .agrid.stack { grid-template-columns:1fr; row-gap:56px; } .agrid.stack .acard { display:flex; flex-direction:column; } .agrid.stack .acard .vmedia { order:3; margin:12px 0 0; } .rc { color:#f6ce5e; } .cta a.notify { white-space:nowrap; } @media (max-width:1650px) and (min-width:1101px) { .page .base .foot span { display:none; } .page .base .feat { padding:9px 13px 10px; } } .doc video, .doc .vmedia img, .doc .ppanel img { cursor:zoom-in; } .lb img { max-width:94vw; max-height:90vh; box-shadow:0 30px 120px rgba(0,0,0,.7); } .lb { position:fixed; inset:0; z-index:50; background:rgba(8,9,11,.92); display:flex; align-items:center; justify-content:center; cursor:zoom-out; } .lb video { max-width:94vw; max-height:90vh; box-shadow:0 30px 120px rgba(0,0,0,.7); cursor:auto; border-radius:0 !important; clip-path:inset(0); } .lead .jump { margin-left:8px; font-size:14px; color:#aab0b8; border-bottom:1px solid #3a3d43; text-decoration:none; cursor:pointer; } .twocol { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:4px 0 10px; } .twocol b { display:block; color:#e6e6e6; margin-bottom:4px; } .twocol span { color:var(--soft); font-size:14.5px; line-height:1.55; } @media (max-width:700px) { .twocol { grid-template-columns:1fr; } } .needs { margin:0 0 64px; padding-top:40px; border-top:1px solid var(--line); } .needs h2 { font:600 22px system-ui, sans-serif; color:#e6e6e6; margin:0 0 10px; } .tscene .tnote { color:#8c9199; font-size:13.5px; line-height:1.55; max-width:70ch; margin:0 0 14px; } .tscene .tlink { font:13px system-ui, sans-serif; color:#aab0b8; text-decoration:none; border-bottom:1px solid #3a3d43; } .tscene .tlink:hover { color:#e6e6e6; }
+.ntab { border-collapse:collapse; width:100%; max-width:760px; font-size:14.5px; } .ntab th { text-align:left; color:#8c9199; font-weight:500; padding:8px 14px 8px 0; border-bottom:1px solid var(--line); } .ntab td { color:var(--soft); padding:9px 14px 9px 0; border-bottom:1px solid #1f2125; } .ntab td:first-child { color:#e6e6e6; font-weight:600; } .vmedia { position:relative; } .ovt { position:absolute; left:20px; top:16px; font:600 26px system-ui, sans-serif; letter-spacing:.02em; color:#f6ce5e; text-shadow:0 2px 10px rgba(0,0,0,.75); pointer-events:none; } .vsec > a { font:13px system-ui, sans-serif; color:#aab0b8; text-decoration:none; border-bottom:1px solid #3a3d43; } @media (max-width:820px) { .vparts { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+.psec { margin:0 0 56px; } .psec h2 { font:600 22px system-ui, sans-serif; color:#e6e6e6; margin:0 0 10px; } .psec .shown { font:500 12px system-ui, sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#38a5cc; margin-left:10px; vertical-align:3px; } .pgrid { display:grid; grid-template-columns:320px minmax(0, 1fr); gap:24px; align-items:center; margin-bottom:14px; } .ppanel img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 0 0 1px #2a2c31, 0 30px 80px rgba(0,0,0,.45); } .psec .vmedia { margin-bottom:14px; } .vmedia img { display:block; width:100%; height:auto; } .psec > a { font:13px system-ui, sans-serif; color:#aab0b8; text-decoration:none; border-bottom:1px solid #3a3d43; } @media (max-width:820px) { .pgrid { grid-template-columns:1fr; } .ppanel { max-width:300px; } }
+.agrid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:30px; } .acard .vmedia { aspect-ratio:16 / 9; display:flex; align-items:center; justify-content:center; margin-bottom:14px; } .acard .vmedia video, .acard .vmedia img { width:100%; height:100%; object-fit:contain; } .acard h3 { font:600 17px system-ui, sans-serif; color:#e6e6e6; margin:0 0 8px; } .acard h3 .shown { font-size:11px; margin-left:8px; } .acard p { color:var(--soft); font-size:14.5px; line-height:1.55; margin:0 0 8px; } .acard a { font:13px system-ui, sans-serif; color:#aab0b8; text-decoration:none; border-bottom:1px solid #3a3d43; } @media (max-width:820px) { .agrid { grid-template-columns:1fr; } }
+.doc.wide .lead { margin:-6px 0 34px; } .psec, .vsec, .helpers { margin:0 0 64px; padding-top:40px; border-top:1px solid var(--line); } .hero2 { margin-bottom:64px; } .doc .step.made { border-top:1px solid var(--line); padding-top:40px; } .doc .step.made h2 { margin-top:0; }
+  .vh { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="bar"><a class="brand" id="brand" href="/" aria-label="HYPERCUB◇ home"></a><nav>
+  <div class="menu" id="menu"><button class="top" id="menuBtn">products <span class="car">▾</span></button>
+    <div class="drop" id="drop"><a class="item" href="/products/">CUB◇ nodes</a><a class="prog" href="/maya/">CUB◇ for Maya</a><a class="prog" href="/blender/">CUB◇ for Blender</a><a class="prog" href="/houdini/">CUB◇ for Houdini</a><a class="prog" href="/3dsmax/">CUB◇ for 3ds Max</a><a class="prog" href="/cinema4d/">CUB◇ for Cinema 4D</a><a class="prog" href="/cascadeur/">CUB◇ for Cascadeur</a><a class="item" href="/gltf/">CUB◇ GLTF importers</a></div>
+  </div>
+  <a href="/how/">how it works</a><a href="/docs/">docs</a><a href="/about/">about</a>
+  <div class="navfoot"><a href="/legal/">legal notice</a><a href="/terms/">terms of sale</a><a href="/privacy/">privacy</a></div></nav>
+  <button class="burger" id="burger" aria-label="menu"><i></i><i></i><i></i></button></div>
+
+<video id="bgv" preload="none" muted loop playsinline>
+  <source src="/films/front_car_duet_phone.mp4" type="video/mp4" media="(max-width:700px)">
+  <source src="/films/front_car_duet.mp4" type="video/mp4">
+</video>
+<div id="scrim"></div>
+<div id="story">
+  <div class="stage">
+    <div class="rail" id="rail"></div>
+    <svg id="s" viewBox="0 0 1000 600" fill="none" aria-label="the cube becomes the logo"></svg>
+    <div class="cta" id="cta"><span class="main">see the nodes</span></div>
+    <div class="caption" id="cap"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+</div>
+<div class="foot home"><span>© 2026 Victor Silva</span><a href="/legal/">legal notice</a><a href="/terms/">terms of sale</a><a href="/privacy/">privacy</a></div>
+<div class="page" id="page"><div class="hero whole"><video preload="none" poster="/img/share_cascadeur.jpg" muted="" playsinline="" src="/films/Cascadeur_process_v3.mp4"></video><div class="shade"></div><button class="ret" id="ret"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8H3M7.5 3.5 3 8l4.5 4.5"></path></svg>back</button>
+      <div class="txt"><div class="head"><button class="back" id="back" title="back" aria-label="back"><svg width="46" height="46" viewBox="0 0 46 46" fill="none"><defs><clipPath id="pc13"><polygon points="23,2 44,23 23,44 2,23"></polygon></clipPath></defs><g clip-path="url(#pc13)" stroke-width="6.89" stroke-linejoin="miter"><polyline points="30.31,46.44 6.87,23.00 30.31,-0.44" stroke="#00669c"></polyline><polyline points="15.69,46.44 39.13,23.00 15.69,-0.44" stroke="#4db3e9"></polyline></g></svg></button><h1>CUB◇ for <span style="color:#4db3e9">Cascadeur</span></h1></div>
+        <p class="sub more" id="sub">your Cascadeur animation, live in ComfyUI.</p><div class="cta"><span class="soon">available soon</span><a class="notify" href="mailto:contact@hypercubo.fr?subject=Notify%20me%3A%20CUB%E2%97%87%20for%20Cascadeur&amp;body=Please%20tell%20me%20when%20CUB%E2%97%87%20for%20Cascadeur%20is%20available.">notify me</a></div></div></div><div class="base"><div class="feats"><button class="feat" data-i="0" aria-expanded="false"><b>Live sync</b><span>Animate in Cascadeur; the scene follows in ComfyUI.</span><span class="info">The current Cascadeur scene comes across with its characters, animation and camera, straight from the app, with no files to export.</span></button><button class="feat" data-i="1" aria-expanded="false"><b>Animation</b><span>Characters, their animation and the camera come across.</span><span class="info">Skinned characters play in the viewer frame by frame, seen through your Cascadeur camera. Light them and drop materials on them there.</span></button><button class="feat" data-i="2" aria-expanded="false"><b>Render passes</b><span>Depth, normals, edges, and path-traced reference shots.</span><span class="info">Colour, a grey clay pass, depth, normals and edges, for one frame or a whole range, each on its own output of the node. A path tracer renders reference shots with real light.</span></button><button class="feat" data-i="3" aria-expanded="false"><b>Render CUB◇</b><span>Render passes straight from Cascadeur into your workflow.</span><span class="info">Click Render CUB◇ in the plugin window: a render window opens over Cascadeur, syncs the scene and renders the passes of your playback range. Send delivers the frames straight to the Frames and Sequence nodes of your workflow, without opening the viewer.</span></button><button class="feat" data-i="4" aria-expanded="false"><b>Send to AI</b><span>Feed the passes to image and video models.</span><span class="info">The passes arrive in ComfyUI as images and sequences, ready for any image or video model. A ready-made workflow is included to get you started.</span></button><button class="feat" data-i="5" aria-expanded="false"><b>AI agent</b><span>Talk to your AI agent: it builds, lights and renders in the viewer.</span><span class="info">No AI inside the node, and no API key. Connect Claude Desktop, Claude Code, ChatGPT desktop, Mistral Vibe or Antigravity with Gemini once. Ask in plain words, in your own language: the AI agent looks at your shot, builds the set around it (streets, real places from a map, trees, crowds, traffic), lights it, adds effects and writes the prompt for the video model. Your 3D scene never changes.</span></button></div><div class="cta"><span class="soon">available soon</span><a class="notify" href="mailto:contact@hypercubo.fr?subject=Notify%20me%3A%20CUB%E2%97%87%20for%20Cascadeur&amp;body=Please%20tell%20me%20when%20CUB%E2%97%87%20for%20Cascadeur%20is%20available.">notify me</a></div><div class="foot"><span>© 2026 Victor Silva</span><a href="/about/">about</a><a href="/legal/">legal notice</a><a href="/terms/">terms of sale</a><a href="/privacy/">privacy</a></div></div></div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const SHADE = '#686e77', LIT = '#aab0b8', SOFT = '#cfd2d7', YEL = '#f0ff41';
+const PHONE = matchMedia('(max-width:700px)').matches;
+const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const FORKS = [['Maya', '#38a5cc'], ['Blender', '#ea7600'], ['Houdini', '#ff6600'], ['3ds Max', '#399094'],
+               ['Cinema 4D', '#2b2ca3'], ['Cascadeur', '#0092df']];
+const slug = name => name.toLowerCase().replace(/ /g, '');
+const cubPrefix = name => name === 'Babylon' ? 'CUB◇ ' : 'CUB◇ for ';
+const tones = hex => [0, 255].map(to => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.7 + to * 0.3).toString(16).padStart(2, '0')).join(''));
+const mixC = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const ease = t => { t = clamp01(t); return t * t * (3 - 2 * t); };
+const seg = (p, a, b) => ease((p - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const ENDS = {
+  colours: { label: 'colours + products', cap: '' },
+  lockup: { label: 'the address', cap: 'hypercubo.fr' },
+  eight:  { label: 'every ◇', cap: 'one ◇ for every 3D program' },
+  sync:   { label: 'the sync flash', cap: 'in sync' },
+};
+let END = 'colours';
+const PRODUCT_LINES = {
+  'Maya': 'your Maya scene, live in ComfyUI', 'Blender': 'your Blender scene, live in ComfyUI',
+  'Houdini': 'your Houdini scene, live in ComfyUI', '3ds Max': 'your 3ds Max scene, live in ComfyUI',
+  'Cinema 4D': 'your Cinema 4D scene, live in ComfyUI', 'Cascadeur': 'your Cascadeur animation, live in ComfyUI',
+  'Babylon': 'the free, open-source edition',
+};
+const GLTF_LINE = 'glTF models into Maya, Blender, Houdini, 3ds Max and Cinema 4D';
+const PASSES = ['Render passes', 'Depth, normals, edges, and path-traced reference shots.',
+  'Colour, a grey clay pass, depth, normals and edges, for one frame or a whole range, each on its own output of the node. A path tracer renders reference shots with real light.'];
+const TO_AI = ['Send to AI', 'Feed the passes to image and video models.',
+  'The passes arrive in ComfyUI as images and sequences, ready for any image or video model. A ready-made workflow is included to get you started.'];
+const CHAPTERS = {
+  'Maya': [4, null, 36.5, 40, 45, 7], 'Blender': [15, null, null, null, 25.5, null], 'Houdini': [10.5, null, null, null, 18, 12],
+  '3ds Max': [4.5, 34.5, 10.5, null, 46.5, 16.5], 'Cinema 4D': [4.5, 15, null, null, 51, 7.5], 'Cascadeur': [4.5, 10.5, 6, null, 16.5, null] };
+const RCUB = name => ['Render CUB◇', `Render passes straight from ${name} into your workflow.`,
+  `Click Render CUB◇ in the plugin window: a render window opens over ${name}, syncs the scene and renders the passes of your playback range. Send delivers the frames straight to the Frames and Sequence nodes of your workflow, without opening the viewer.`];
+const AGENT = ['AI agent', 'Talk to your AI agent: it builds, lights and renders in the viewer.',
+  'No AI inside the node, and no API key. Connect Claude Desktop, Claude Code, ChatGPT desktop, Mistral Vibe or Antigravity with Gemini once. Ask in plain words, in your own language: the AI agent looks at your shot, builds the set around it (streets, real places from a map, trees, crowds, traffic), lights it, adds effects and writes the prompt for the video model. Your 3D scene never changes.'];
+const TILES = {
+  'Cascadeur': [['Live sync', 'Animate in Cascadeur; the scene follows in ComfyUI.',
+                 'The current Cascadeur scene comes across with its characters, animation and camera, straight from the app, with no files to export.'],
+                ['Animation', 'Characters, their animation and the camera come across.',
+                 'Skinned characters play in the viewer frame by frame, seen through your Cascadeur camera. Light them and drop materials on them there.'], PASSES, RCUB('Cascadeur'), TO_AI, AGENT],
+  'Babylon': [['Free', 'Open source, MIT licence. No 3D program needed.',
+               'The open-source member of the CUB◇ family. It needs only a browser and ComfyUI, and shares its viewer with the other editions.'],
+              ['Scene sync', 'Sync a scene from the Babylon.js Sandbox into ComfyUI.',
+               'A bookmark button on the Babylon.js Sandbox page sends the scene and its animation clips to the viewer. Orbit in the Sandbox and the viewer follows.'],
+              ['Render passes', 'Colour, depth and normals, for a frame or a range.',
+               'Render colour, depth and normal passes of any frame or animation range, stack them as layers, and send them to the node\'s outputs.'],
+              ['FX Script', 'A live script editor with 26 effect presets.',
+               'Write JavaScript that runs on the viewer\'s scene, or start from one of 26 presets: particles, weather, fire, water, fog, magic, light and shaders.']],
+  'gltf': [['Model libraries', 'Sketchfab, Poly Pizza, Polyfork, Moho and EZ-Tree, from one panel in your 3D program.',
+            'Search Sketchfab, Poly Pizza and Polyfork, filter by licence, and check a model\'s size before you import it. Moho exports and EZ-Tree trees use the same panel.'],
+           ['Optimizer', 'Reduce triangles and texture size, with a preview.',
+            'The Optimizer lists the models you imported and reduces the ones you pick: fewer triangles and smaller textures. Switch between the new and the original, then accept or discard.'],
+           ['Rigs and animation', 'Skinned characters come in with their animation.',
+            'Skeletons, skin weights and animation curves come in with the model, so a skinned character plays on your timeline right after the import.'],
+           ['Your files', 'Import .glb and .gltf files from disk.',
+            'Drop .glb or .gltf files on the panel, or browse for them. The list of recent imports brings a file back with one click.']],
+};
+const tilesFor = name => TILES[name] || [
+  ['Live sync', `Work in ${name}; the scene, cameras and cuts follow in ComfyUI.`,
+   `The scene comes across in one click, with its animation. Look through your ${name} cameras, cut between them on the timeline, and see the shot while you work.`],
+  ['FX', 'Effects, materials and lights, added in the viewer.',
+   'Drag effects into the scene: fire, smoke, weather, water and more. Drop materials on your meshes, and light the scene with an HDRI, a sky or your own lights.'],
+  PASSES, RCUB(name), TO_AI, AGENT];
+const PROMOS = { 'Maya': 'Maya_process.mp4', 'Blender': 'Blender_process.mp4', 'Houdini': 'Houdini_process.mp4', '3ds Max': '3dsMax_process.mp4', 'Cinema 4D': 'Cinema4D_process.mp4', 'Cascadeur': 'Cascadeur_process_v3.mp4' };
+const PROCESS = ['Maya', 'Cinema 4D', '3ds Max', 'Cascadeur', 'Blender', 'Houdini'];
+
+const TITLES = {"home": "HYPERCUB◇ — your 3D scene, live in ComfyUI", "maya": "CUB◇ for Maya: Maya to ComfyUI — HYPERCUB◇", "blender": "CUB◇ for Blender: Blender to ComfyUI — HYPERCUB◇", "houdini": "CUB◇ for Houdini: Houdini to ComfyUI — HYPERCUB◇", "3dsmax": "CUB◇ for 3ds Max: 3ds Max to ComfyUI — HYPERCUB◇", "cinema4d": "CUB◇ for Cinema 4D: Cinema 4D to ComfyUI — HYPERCUB◇", "cascadeur": "CUB◇ for Cascadeur: Cascadeur to ComfyUI — HYPERCUB◇", "gltf": "CUB◇ GLTF importers for Maya, Blender, Houdini, 3ds Max and Cinema 4D — HYPERCUB◇", "how": "How CUB◇ works: from your 3D scene to a film in ComfyUI — HYPERCUB◇", "docs": "CUB◇ manuals in English, Japanese, Korean and Chinese — HYPERCUB◇", "about": "About — HYPERCUB◇", "products": "Products — HYPERCUB◇", "legal": "Legal notice — HYPERCUB◇", "terms": "Terms of sale — HYPERCUB◇", "privacy": "Privacy — HYPERCUB◇"};
+const PAGES = {
+  products: { title: 'Products', sub: 'ComfyUI nodes for six 3D programs, and glTF importers for five.' },
+  gltf: { title: 'CUB◇ GLTF importers', sub: GLTF_LINE + '. Included with each of those CUB◇ nodes, and sold on its own.', tiles: TILES.gltf, image: '/img/gltf_maya.jpg' },
+  how: { title: 'How it works', wide: true, hero: true, body: '<p class="lead">From your 3D program, or from nothing, to a film. Every CUB◇ node has all of it. <a class="jump" href="javascript:void(0)" onclick="document.querySelector(&quot;.needs&quot;).scrollIntoView({behavior:&quot;smooth&quot;})">What you need</a></p><div class="hero2"><div class="hnode"><div class="hhead"><svg viewBox="6 6 24 24" class="dia"><polygon points="18,6 6,18 18,30 18,24.434 11.566,18 18,11.566" fill="#833135"/><polygon points="18,6 30,18 18,30 18,24.434 24.434,18 18,11.566" fill="#cf7e81"/></svg><b>CUB◇</b><em>for your 3D program</em></div><div class="hbody"><div class="hpv"><canvas id="heroCube" width="1280" height="720"></canvas></div><div class="houts"><div class="o"><span>Co</span><i></i></div><div class="o"><span>DM</span><i></i></div><div class="o"><span>Cl</span><i></i></div><div class="o"><span>D</span><i></i></div><div class="o"><span>N</span><i></i></div><div class="o"><span>E</span><i></i></div><div class="o"><span>SEQ</span><i></i></div></div></div><div class="henter">+&nbsp; enter</div></div><div class="htx"><h2>It all starts with one node</h2><p>Drop CUB◇ into any ComfyUI workflow. Click <b>+ enter</b> on the node, and its viewer opens your 3D scene, or an empty stage for your AI agent to fill.</p><p>The viewer renders one image or the whole sequence. Each pass of the image comes out on its own output, and SEQ carries the sequence:</p><dl class="hleg"><dt>Co</dt><dd>composite: all your render layers, mixed</dd><dt>DM</dt><dd>default material: the whole scene in grey clay</dd><dt>Cl</dt><dd>colour: the look of your viewer</dd><dt>D</dt><dd>depth</dd><dt>N</dt><dd>normals</dd><dt>E</dt><dd>edge lines</dd><dt>SEQ</dt><dd>the sequence, any pass, frame by frame</dd></dl></div></div><div class="vsec"><h2>Click + enter: the viewer opens</h2><p class="vlead">Your shot, live, inside ComfyUI. Play it, look through your cameras, cut between them. The yellow frame is your image: what is inside it is what gets rendered. File › New Project starts from your 3D program, kept in sync, or from an empty stage for your AI agent.</p><div class="vmedia"><img src="/how/viewer_new_project.webp" alt="" loading="lazy"></div><div class="vparts"><div><b>Top bar</b><span>Menus, render size, Default Material, the project, Fullscreen.</span></div><div><b>Left panel</b><span>The Outliner and your projects.</span></div><div><b>Right panel</b><span>Lighting, Materials, FX and Post Pro.</span></div><div><b>Main panel</b><span>Your cameras, the timeline, the Library and Render Passes.</span></div></div><a href="/docs/maya/index.html#viewer" target="_blank" rel="noopener">the viewer in the manual</a></div><div class="psec"><h2>The plug-in in your 3D program <span class="shown">shown in 3ds Max</span></h2><p class="vlead">CUB◇ › Open Panel. Connect, then Sync Scene: meshes, materials, lights, animation and cameras arrive in the viewer, and the viewer follows your 3ds Max camera. Bake cloth, caches and liquids, and they play there too. The same plug-in comes for Maya, Blender, Houdini, Cinema 4D and Cascadeur.</p><div class="pgrid"><div class="ppanel"><img src="/how/plugin_max.png" alt="" loading="lazy"></div><div class="vmedia"><video autoplay muted loop playsinline preload="metadata" src="/how/sync_max.mp4"></video></div></div><div class="pmore"><div class="vmedia"><video autoplay muted loop playsinline preload="metadata" src="/how/viewer.mp4?v=3"></video></div><p>The same plug-in in Houdini: the rush hour scene, synced and playing in the viewer, with the Outliner open.</p></div><a href="/docs/3dsmax/index.html#plugin-window" target="_blank" rel="noopener">the plug-in in the manual</a></div><div class="psec"><h2>Your AI agent</h2><p class="vlead">There is no AI inside the node, and no API key. CUB◇ connects, in one click from Edit › Settings, to the AI app you already use: Claude Desktop, Claude Code, ChatGPT desktop, Mistral Vibe, or Antigravity with Gemini. It works with your own plan. Then ask in plain words, in your own language: it looks at your shot and works on it with you, in the viewer. With Blender installed, it can also model props in it, in the background, and place them in your shot.</p><div class="agrid stack"><div class="acard"><div class="vmedia"><img src="/how/new_project_window.webp" alt="" loading="lazy"></div><h3>Sync and Stage</h3><p>File › New Project offers two ways to start.</p><div class="twocol"><div><b>Sync</b><span>From your 3D program. Sync Scene brings in your meshes, cameras and animation; they stay in your 3D program, and your AI agent builds sets and props around them.</span></div><div><b>Stage</b><span>No 3D program at all. Set the length and frame rate, and your AI agent builds the whole shot on a floor at zero, in metres: the set, people who walk and act, the cameras. You pose the mannequins.</span></div></div><p>Both end the same way: light it, frame the shots in Edit camera, render the passes and send them to ComfyUI.</p><a href="/docs/maya/index.html#stage" target="_blank" rel="noopener">in the manual</a></div><div class="acard"><div class="vmedia"><video autoplay muted loop playsinline preload="metadata" src="/how/agent_c4d.mp4?v=2"></video></div><h3>In your synced scene <span class="shown">shown in Cinema 4D</span></h3><p>Ask in plain words and it builds around your scene: here one line, and a stormy night sky is painted around the set. Your Cinema 4D scene never changes; everything it adds lives in the viewer.</p><a href="/docs/cinema4d/index.html#ai-agent" target="_blank" rel="noopener">in the manual</a></div></div></div><div class="psec"><h2>Shape it in the viewer</h2><p class="vlead">Shape the shot in the viewer: ask your AI agent in plain words, or do it by hand.</p><div class="agrid stack"><div class="acard"><div class="vmedia"><video autoplay muted loop playsinline preload="metadata" src="/how/shape_library.mp4?v=3"></video></div><h3>Materials and FX <span class="shown">shown in Blender</span></h3><p>Hundreds of PBR and procedural materials, glass, water, neon that really lights, fire, smoke and weather.</p><a href="/docs/maya/index.html#library" target="_blank" rel="noopener">in the manual</a></div><div class="acard"><div class="vmedia"><video autoplay muted loop playsinline preload="metadata" src="/how/shape_recipes.mp4?v=3"></video></div><h3>Recipes</h3><p>Ready-made sets, characters, walk and run cycles and captures. To add your own, ask your AI agent to save what it built as a recipe: it joins the Library, ready for any shot.</p><a href="/docs/maya/index.html#library" target="_blank" rel="noopener">in the manual</a></div><div class="acard"><div class="vmedia"><video autoplay muted loop playsinline preload="metadata" src="/how/shape_pose.mp4"></video></div><h3>Edit pose <span class="shown">shown in Cinema 4D</span></h3><p>Pose any mannequin: hands, feet, head and hips. The motion is remade through your pose.</p><a href="/docs/maya/index.html#edit-pose" target="_blank" rel="noopener">in the manual</a></div><div class="acard"><div class="vmedia"><video autoplay muted loop playsinline preload="metadata" src="/how/shape_camera.mp4?v=3"></video></div><h3>Edit camera <span class="shown">shown in 3ds Max</span></h3><p>Frame and move any shot camera, as in your 3D program, with rings for exact changes.</p><a href="/docs/3dsmax/index.html#claude-eyes" target="_blank" rel="noopener">in the manual</a></div></div></div><div class="psec"><h2>Render</h2><p class="vlead">The yellow frame becomes your images: colour, grey clay, depth, normals and edges, for one frame or the whole shot, with looks and a path tracer for reference shots.</p><div class="agrid stack"><div class="acard"><div class="vmedia"><video autoplay muted loop playsinline preload="metadata" src="/how/render_viewer.mp4"></video></div><h3>In the viewer <span class="shown">shown in Blender</span></h3><p>The Render Pass window. <b>+ Render Pass</b> adds Color, Eevee, Default Material, Depth, Normal or Edge, for the whole shot or a range of it. <b>+ Imager</b> and <b>+ LUT</b> restyle the colour after the render. <b>Send</b> delivers it all to your workflow, on the outputs of the node.</p><a href="/docs/maya/index.html#render" target="_blank" rel="noopener">in the manual</a></div><div class="acard"><div class="vmedia"><video autoplay muted loop playsinline preload="metadata" src="/how/render_cub.mp4"></video></div><h3><span class="rc">Render CUB◇</span> <span class="shown">shown in Maya</span></h3><p>The fastest way to send a pass from Maya to your ComfyUI workflow. A straight viewport render of your scene: no AI agent, no viewer materials or FX, no CUB◇ node. Only a Frames or Sequence node in the workflow. Here Default Material through the Camera Sequencer. In Blender it can also render with Eevee, the native viewport of Blender: the only 3D program where <span class="rc">Render CUB◇</span> renders with its own engine.</p><a href="/docs/maya/index.html#render-cub" target="_blank" rel="noopener">in the manual</a></div></div></div><div class="helpers"><h2>Into your workflow: the helper nodes</h2><p class="vlead">They come in the same pack, for any image or video model.</p><div class="hgrid"><div class="hcard"><div class="media"><video autoplay muted loop playsinline preload="metadata" width="1760" height="892" src="/how/node_frames.mp4"></video></div><h3>CUB◇ Frames</h3><p>Shows the rendered frames in a gallery. Click the ones you want: each gets its own output, ready for image models and look tests. It also takes <span class="rc">Render CUB◇</span> renders straight from your 3D program, with no CUB◇ node in the workflow. CUB◇ Views, beside it, joins up to six picked frames into one batch, for a model that takes several pictures.</p><a href="/docs/maya/index.html#node-frames" target="_blank" rel="noopener">in the manual</a></div><div class="hcard"><div class="media"><video autoplay muted loop playsinline preload="metadata" width="700" height="960" src="/how/node_sequence.mp4"></video></div><h3>CUB◇ Sequence</h3><p>Turns the rendered sequence into a video for your video model, at its size and length, without filling your memory. It also takes <span class="rc">Render CUB◇</span> renders straight from your 3D program, with no CUB◇ node in the workflow.</p><a href="/docs/maya/index.html#node-sequence" target="_blank" rel="noopener">in the manual</a></div><div class="hcard"><div class="media"><video autoplay muted loop playsinline preload="metadata" width="1080" height="960" src="/how/node_compare.mp4"></video></div><h3>CUB◇ Compare</h3><p>Two videos at the same frame. Drag the line across your 3D shot and the film it became, or scrub them together.</p><a href="/docs/maya/index.html#node-compare" target="_blank" rel="noopener">in the manual</a></div></div></div><div class="needs"><h2>What you need</h2><p class="vlead">ComfyUI and one of these programs. Tested on the latest ComfyUI Desktop and on ComfyUI portable. Keep the USD plug-in of your program up to date: the scene travels through it.</p><table class="ntab"><tr><th>Program</th><th>Version</th><th>USD</th></tr><tr><td>Maya</td><td>2026 or newer</td><td>the Maya USD plug-in, loaded and up to date</td></tr><tr><td>3ds Max</td><td>2026 or 2027</td><td>the 3ds Max USD plug-in, up to date</td></tr><tr><td>Blender</td><td>5.2 or newer</td><td>built in</td></tr><tr><td>Cinema 4D</td><td>2026, with the latest update</td><td>built in</td></tr><tr><td>Houdini</td><td>20.5 or newer</td><td>built in</td></tr><tr><td>Cascadeur</td><td>2026.2 or newer</td><td>syncs by FBX</td></tr></table></div><div class="needs tscene"><h2>The test scene</h2><p class="vlead">Each node comes with a ready scene to try the whole process: a tower, two fighters, a dragon and three cameras. Open it, look around, ask your AI agent about it or to add to it, render it, and send it to HappyWan or Seedance with one of the two workflows included. It needs no 3D scene, and your 3D program does not have to be open.</p><p class="tnote">HappyWan and Seedance are paid nodes of ComfyUI, on your own Comfy credits. The video model decides the final picture, so every run looks different.</p><a class="tlink" href="/docs/maya/index.html#workflow-example" target="_blank" rel="noopener">how to use it, in the manual</a></div><section class="step made"><div class="tx"><h2>Made with it</h2><p>Six films, made in a few hours, one for each program.</p><div class="madelist">' + FORKS.filter(([name]) => name !== 'Babylon').map(([name, hex]) => `<a href="/${slug(name)}/"><i style="background:${hex}"></i>${name}</a>`).join('') + '</div></div></section>' },
+  docs: { title: 'Docs', body: '<p>The manual of each CUB◇ node, the same one that comes in its pack.</p><div class="mans">'
+    + FORKS.filter(([name]) => name !== 'Babylon').map(([name, col]) => { const slug = name.toLowerCase().replace(/\s/g, ''); return '<div class="man"><b><i style="background:' + col + '"></i>' + name + '</b><span>'
+      + [['', 'English'], ['ja/', '日本語'], ['ko/', '한국어'], ['zh/', '中文']].map(([d, l]) => '<a href="/docs/' + slug + '/' + d + 'index.html" target="_blank" rel="noopener">' + l + '</a>').join('') + '</span></div>'; }).join('')
+    + '</div>' },
+  about: { title: 'About', body:
+    '<p>HYPERCUB◇ makes CUB◇: ComfyUI nodes that put your 3D scene live in ComfyUI, and glTF importers for your 3D program.</p>'
+    + '<p>There is one CUB◇ node for each program: Maya, Blender, Houdini, 3ds Max, Cinema 4D and Cascadeur. Each one is its own product, made for that program.</p>'
+    + '<p>Your scene follows in a viewer inside ComfyUI, where you light it, add effects, render passes and send them to image and video models.</p>'
+    + '<p>The nodes run on your computer.</p>'
+    + '<p>CUB◇ is made by Victor Silva.</p>'
+    + '<h2>Credits</h2>'
+    + '<p>The car in the 3ds Max film: <a href="https://sketchfab.com/3d-models/free-ai-based-conceptcar-050-public-domain-cc0-3f7a98a53efe48068adddf0c0f3ddbae" target="_blank" rel="noopener">FREE Ai based ConceptCar 050</a> by Unity Fan youtube channel on Sketchfab, public domain (CC0).</p>'
+    + '<h2>Trademarks</h2>'
+    + '<p>Autodesk, Maya and 3ds Max are registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries and/or affiliates in the USA and/or other countries. Houdini is a trademark of Side Effects Software Inc. Cinema 4D is a trademark or registered trademark of Maxon Computer GmbH and/or its affiliates. Blender is a trademark of the Blender Foundation. Cascadeur is a trademark of Nekki Limited. ComfyUI is a project of Comfy Org. Babylon.js is a project of Microsoft. Sketchfab, Poly Pizza and all other product and company names belong to their respective owners.</p>'
+    + '<p>These names are used only to say what CUB◇ works with. HYPERCUB◇ and CUB◇ are not affiliated with, sponsored by or endorsed by any of these companies or projects.</p>' },
+  legal: { title: 'Legal notice', body:
+    '<p>Publisher: Victor Silva.</p>'
+    + '<p>Hosting: GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>'
+    + '<p>Contact: contact@hypercubo.fr. The business details will be added here before the store opens.</p>' },
+  terms: { title: 'Terms of sale', body:
+    '<p>The store is not open yet. The terms of sale will be published here before the first sale.</p>'
+    + '<p>Each product comes with its licence in the download.</p>' },
+  privacy: { title: 'Privacy', body:
+    '<p>This site sets no cookies and uses no analytics or trackers.</p>'
+    + '<p>It is hosted on GitHub Pages. GitHub may log technical data, such as your IP address, to serve the pages.</p>'
+    + '<p>The CUB◇ nodes run on your computer and send nothing to us.</p>'
+    + '<p>If you write to contact@hypercubo.fr, for example with a notify me button, your email address is used only to answer you and to tell you when the product is available. The mail is delivered by ImprovMX to a Gmail inbox. Your address is not shared with anyone else, and you can ask for it to be deleted at any time.</p>' },
+};
+FORKS.forEach(([name, hex], i) => { PAGES[slug(name)] = { name, hex, i, sub: PRODUCT_LINES[name] + '.', tiles: tilesFor(name) }; });
+
+const D0 = 0.22, D1 = 0.92;
+let nameColour = true;
+
+const svg = document.getElementById('s');
+const mk = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const defs = mk('defs', {});
+
+const CY = 300;
+
+let dn = 0;
+function makeDia(parent = svg) {
+  const id = 'dc' + (dn++);
+  const cp = mk('clipPath', { id }, defs), poly = mk('polygon', {}, cp);
+  const g = mk('g', {}, parent);
+  const halves = [0, 1].map(() => mk('polyline', { 'clip-path': `url(#${id})`, 'stroke-linejoin': 'miter' }, g));
+  return {
+    g,
+    draw(cx, cy, a, b, sw, cols, drawn = 1, erased = 0) {
+      poly.setAttribute('points', `${cx},${cy - b} ${cx + a},${cy} ${cx},${cy + b} ${cx - a},${cy}`);
+      const ix = (sw / 2) / Math.sin(Math.atan(b / a)), iy = (sw / 2) / Math.sin(Math.atan(a / b));
+      const T = [cx, cy - b + iy], B = [cx, cy + b - iy], L = [cx - a + ix, cy], R = [cx + a - ix, cy];
+      const ext = (p, q, e) => { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); return [p[0] + (p[0] - q[0]) / d * e, p[1] + (p[1] - q[1]) / d * e]; };
+      [L, R].forEach((side, i) => {
+        const p0 = ext(B, side, sw * 1.5), p2 = ext(T, side, sw * 1.5);
+        const len = Math.hypot(side[0] - p0[0], side[1] - p0[1]) + Math.hypot(p2[0] - side[0], p2[1] - side[1]);
+        const el = halves[i];
+        el.setAttribute('points', [p0, side, p2].map(p => p.map(v => v.toFixed(1)).join(',')).join(' '));
+        el.setAttribute('stroke-width', sw.toFixed(2)); el.setAttribute('stroke', cols[i]);
+        el.style.strokeDasharray = `${len} ${len + 20}`;
+        el.style.strokeDashoffset = (erased > 0 ? -erased * len : (1 - drawn) * len).toFixed(1);
+      });
+    },
+  };
+}
+const main = makeDia();
+
+const F = 92, CAP = F * 0.7;
+const SZ = PHONE ? { ttl: 36, tsb: 24, tag: 23, btn: 22, btnH: 72, btnPad: 84 } : { ttl: 30, tsb: 18, tag: 21, btn: 13, btnH: 40, btnPad: 48 };
+const GAP = PHONE ? [64, 108, 188] : [70, 102, 152];
+const BIG = PHONE ? 115 : 100, LIFT = PHONE ? 110 : 60;
+const fontAttrs = { 'font-family': 'system-ui, -apple-system, "Segoe UI", sans-serif', 'font-weight': 600, 'font-size': F, 'letter-spacing': '3', fill: '#e6e6e6' };
+const lineAttrs = { ...fontAttrs, 'font-weight': 400, fill: SOFT, 'text-anchor': 'middle', 'letter-spacing': '0.5' };
+const tHyper = mk('text', { ...fontAttrs, 'text-anchor': 'end' }); tHyper.textContent = 'HYPER';
+const tCub = mk('text', { ...fontAttrs, 'text-anchor': 'end' }); tCub.textContent = 'CUB';
+const tFr = mk('text', { ...fontAttrs, 'font-weight': 400, fill: '#8c9199', 'text-anchor': 'start' }); tFr.textContent = '.fr';
+const gMir = mk('g', {}); const tMir = mk('text', { ...fontAttrs, 'text-anchor': 'end' }, gMir); tMir.textContent = 'CUB';
+const tTag = mk('text', { ...lineAttrs, 'font-size': SZ.tag, x: 500 }); tTag.textContent = 'your 3D scene, live in ComfyUI';
+const tTwo = mk('text', { ...lineAttrs, 'font-size': SZ.tag, x: 500 }); tTwo.textContent = 'one scene, two sides: your 3D program and ComfyUI';
+
+const tTitle = mk('text', { ...fontAttrs, 'font-size': SZ.ttl, 'text-anchor': 'middle', 'letter-spacing': '1', x: 500 });
+const tSub = mk('text', { ...lineAttrs, 'font-size': SZ.tsb, x: 500 });
+const gBtn = mk('g', { class: 'go' });
+const rBtn = mk('rect', { height: SZ.btnH }, gBtn);
+const tBtn = mk('text', { ...fontAttrs, 'font-size': SZ.btn, 'letter-spacing': '2', 'text-anchor': 'middle', x: 500 }, gBtn);
+let btnLabel = '', btnW = 0;
+const eight = FORKS.map(([name, c]) => {
+  const d = makeDia(); const t = mk('text', { 'font-family': 'system-ui, sans-serif', 'font-weight': 600, 'font-size': 15, 'text-anchor': 'middle', fill: c }); t.textContent = name;
+  return { d, t, cols: tones(c) };
+});
+
+const rail = document.getElementById('rail'), stage = document.querySelector('.stage');
+const capEl = document.getElementById('cap'), hintEl = document.getElementById('hint'), ctaEl = document.getElementById('cta');
+let ticks = [], railOn = -2;
+document.getElementById('brand').innerHTML = 'HYPERCUB<svg width="11" height="11" viewBox="0 0 14 14" style="margin-left:1px;vertical-align:-1px"><polygon points="7,1.6 12.4,7 7,12.4 1.6,7" fill="none" stroke="#aab0b8" stroke-width="2.4"/></svg>';
+
+let introK = 0;
+let enterable = null;
+let dive = 0, diveDir = 0;
+function render(p) {
+  const drawnK = clamp01(introK / 0.5), letterK = clamp01((introK - 0.45) / 0.55);
+  let toMirror = seg(p, 0.03, 0.10);
+  const e1 = seg(p, 0.15, 0.28), e2 = seg(p, 0.34, 0.52);
+  const capR = CAP / 2, gap = 8, baseY = CY + CAP / 2;
+
+  if (END === 'lockup') toMirror *= 1 - e1;
+  const startX = 500 + (tHyper.getComputedTextLength() + 3 + tCub.getComputedTextLength() + gap) / 2;
+  let cx = lerp(startX, 500, toMirror) - (END === 'lockup' ? e1 * 60 : 0), cy = baseY - capR;
+  let a = capR, b = capR, sw = F * 0.115;
+  const colEnd = END === 'colours';
+  if (colEnd) {
+    const zoomK = seg(p, 0.15, 0.19), s = lerp(1, BIG / a, zoomK);
+    a *= s; b *= s; sw *= s; cy -= zoomK * LIFT;
+  }
+
+  let cols = [SHADE, LIT];
+  let mainAlpha = 1, letters = 1;
+  const flash = END === 'sync' ? Math.sin(Math.PI * clamp01((p - 0.17) / 0.1)) : 0;
+  if (flash > 0) cols = [mixC(cols[0], YEL, flash * 0.85), mixC(cols[1], YEL, flash)];
+  if (END === 'eight') { mainAlpha = 1 - e1; letters = 1 - e1; }
+  let drawnD = drawnK, erasedD = 0, line = null, on = -1;
+  enterable = null;
+  if (colEnd) {
+    letters = 1 - seg(p, 0.15, 0.19);
+    erasedD = seg(p, 0.19, D0);
+    const q = (p - D0) / (D1 - D0);
+    if (q >= 0 && q < 1) {
+      const i = Math.min(FORKS.length - 1, Math.floor(q * FORKS.length)), u = q * FORKS.length - i, [name, hex] = FORKS[i];
+      on = i;
+      cols = tones(hex); drawnD = seg(u, 0, 0.35); erasedD = seg(u, 0.72, 1);
+      line = [cubPrefix(name) + name, PRODUCT_LINES[name], LIT, Math.min(drawnD, 1 - erasedD), name, cols[1]];
+      if (line[3] > 0.6) enterable = { key: slug(name), label: 'open' };
+    } else if (q >= 1) {
+      drawnD = seg(p, 0.92, 0.97); erasedD = 0;
+      line = ['CUB◇ nodes · CUB◇ GLTF importers', 'one ◇ for every 3D program', LIT, drawnD];
+      if (drawnD > 0.6) enterable = { key: 'products', label: 'see the products' };
+    }
+  }
+  const below = cy + a;
+  const dv = ease(dive);
+  if (dv > 0) { const s = lerp(1, 30, dv * dv); a *= s; b *= s; sw *= s; letters *= 1 - dv; if (line) line[3] *= 1 - dv; }
+  const canEnter = !!enterable && dive === 0;
+  stage.classList.toggle('can-enter', canEnter);
+  gBtn.style.opacity = canEnter ? 1 : 0; gBtn.style.pointerEvents = canEnter ? 'auto' : 'none';
+  if (enterable && enterable.label !== btnLabel) {
+    btnLabel = enterable.label; tBtn.textContent = btnLabel.toUpperCase();
+    btnW = tBtn.getComputedTextLength() + SZ.btnPad;
+    rBtn.setAttribute('x', 500 - btnW / 2); rBtn.setAttribute('width', btnW);
+  }
+  rBtn.setAttribute('y', below + GAP[2] - SZ.btnH / 2); tBtn.setAttribute('y', below + GAP[2] + SZ.btn * 0.36);
+  tTitle.style.opacity = line ? line[3] : 0; tSub.style.opacity = line ? line[3] : 0;
+  if (line) {
+    tTitle.setAttribute('fill', line[2]); tSub.textContent = line[1];
+    if (nameColour && line[4]) {
+      tTitle.textContent = cubPrefix(line[4]);
+      const nm = document.createElementNS(NS, 'tspan'); nm.textContent = line[4]; nm.setAttribute('fill', line[5]);
+      tTitle.appendChild(nm);
+    } else tTitle.textContent = line[0];
+    tTitle.setAttribute('y', cy + a + GAP[0]);
+    tSub.setAttribute('y', cy + a + GAP[1]);
+  }
+  main.g.style.opacity = mainAlpha * introK;
+  main.g.style.filter = flash > 0 ? `drop-shadow(0 0 ${14 * flash}px rgba(240,255,65,${0.55 * flash}))` : '';
+  main.draw(cx, cy, a, b, sw, cols, drawnD, erasedD);
+
+  const left = cx - a - gap;
+  tCub.setAttribute('x', left); tCub.setAttribute('y', baseY);
+  tHyper.setAttribute('x', left - tCub.getComputedTextLength() - 3); tHyper.setAttribute('y', baseY);
+  tCub.style.opacity = (letterK * letters).toFixed(3);
+  tHyper.style.opacity = (letterK * (1 - toMirror) * letters).toFixed(3);
+  tMir.setAttribute('x', left); tMir.setAttribute('y', baseY);
+  gMir.setAttribute('transform', `translate(${2 * cx} 0) scale(-1 1)`);
+  gMir.style.opacity = (toMirror * letters).toFixed(3);
+  tFr.setAttribute('x', cx + a + 6); tFr.setAttribute('y', baseY);
+  tFr.style.opacity = END === 'lockup' ? e1.toFixed(3) : 0;
+  for (const t of [tCub, tMir]) t.setAttribute('fill', flash > 0 ? mixC('#e6e6e6', '#ffffff', flash) : '#e6e6e6');
+  for (const t of [tCub, tMir]) t.style.filter = flash > 0 ? `drop-shadow(0 0 ${8 * flash}px rgba(255,255,255,${0.4 * flash}))` : '';
+  for (const t of [tTag, tTwo]) t.setAttribute('y', baseY + SZ.tag * 2.6);
+  tTag.style.opacity = (letterK * (1 - seg(p, 0.03, 0.06)) * letters).toFixed(3);
+  tTwo.style.opacity = (seg(p, 0.07, 0.10) * letters * (END === 'lockup' ? 1 - e1 : 1)).toFixed(3);
+
+  eight.forEach((o, i) => {
+    const k = END === 'eight' ? seg(p, 0.18 + i * 0.025, 0.24 + i * 0.025) : 0;
+    const x = lerp(500, 500 + (i - (FORKS.length - 1) / 2) * 112, k), y = CY - 10, r = lerp(capR, 30, k);
+    o.d.g.style.opacity = k; o.d.draw(x, y, r, r, 2 * r * 0.164, o.cols, 1);
+    o.t.setAttribute('x', x); o.t.setAttribute('y', y + 58); o.t.style.opacity = k;
+  });
+
+  ctaEl.style.opacity = END === 'lockup' ? e2 : 0;
+  capEl.textContent = p >= 0.15 ? ENDS[END].cap : '';
+  if (on !== railOn) { railOn = on; ticks.forEach((t, i) => t.classList.toggle('on', i === on)); }
+  rail.style.visibility = colEnd ? 'visible' : 'hidden';
+  hintEl.style.opacity = p < 0.02 ? 1 : 0;
+}
+
+let want = 0, cur = 0, auto = !CALM;
+let tw = { from: 0, to: 0, t0: 0, dur: 1 }, arrived = 0;
+const STOPS = [0, 0.12, ...FORKS.map((_, i) => D0 + (D1 - D0) * (i + 0.535) / FORKS.length), 1];
+const setStory = p => { want = cur = p; tw = { from: p, to: p, t0: 0, dur: 1 }; };
+let wheelAcc = 0, wheelRest = 0;
+const step = dir => {
+  const i = STOPS.reduce((best, s, k) => Math.abs(s - want) < Math.abs(STOPS[best] - want) ? k : best, 0);
+  want = STOPS[Math.max(0, Math.min(STOPS.length - 1, i + dir))];
+};
+const userStep = dir => { auto = !CALM; step(dir); };
+addEventListener('wheel', e => {
+  if (dive > 0 || e.target.closest('.bar')) return;
+  e.preventDefault();
+  const now = performance.now();
+  if (now < wheelRest) return;
+  wheelAcc += e.deltaY;
+  if (Math.abs(wheelAcc) >= 50) { userStep(Math.sign(wheelAcc)); wheelAcc = 0; wheelRest = now + 300; }
+}, { passive: false });
+
+const page = document.getElementById('page');
+let diaIds = 0;
+const smallDia = (hex, px = 46) => {
+  const id = 'pc' + diaIds++;
+  const [d, l] = hex ? tones(hex) : [SHADE, LIT];
+  const c = 23, a = 21, sw = 2 * a * 0.164, ins = (sw / 2) / Math.SQRT1_2;
+  const T = [c, c - a + ins], B = [c, c + a - ins], L = [c - a + ins, c], R = [c + a - ins, c];
+  const ext = (p, q) => { const dd = Math.hypot(p[0] - q[0], p[1] - q[1]), e = sw * 1.5; return [p[0] + (p[0] - q[0]) / dd * e, p[1] + (p[1] - q[1]) / dd * e]; };
+  const half = side => [ext(B, side), side, ext(T, side)].map(p => p.map(v => v.toFixed(2)).join(',')).join(' ');
+  return `<svg width="${px}" height="${px}" viewBox="0 0 46 46" fill="none"><defs><clipPath id="${id}"><polygon points="${c},${c - a} ${c + a},${c} ${c},${c + a} ${c - a},${c}"/></clipPath></defs>`
+    + `<g clip-path="url(#${id})" stroke-width="${sw.toFixed(2)}" stroke-linejoin="miter"><polyline points="${half(L)}" stroke="${d}"/><polyline points="${half(R)}" stroke="${l}"/></g></svg>`;
+};
+const bgv = document.getElementById('bgv'), scrim = document.getElementById('scrim');
+['touchend', 'click'].forEach(e => addEventListener(e, () => { const v = (shown && page.querySelector('video')) || bgv; if (v.paused && v.style.opacity !== '0') v.play().catch(() => {}); }));
+rail.innerHTML = FORKS.filter(([name]) => name !== 'Babylon').map(([name, hex], i) => `<button class="tick" data-i="${i}" title="${cubPrefix(name)}${name}" aria-label="${cubPrefix(name)}${name}">${smallDia(hex, 32)}<span class="nm">${name}</span></button>`).join('');
+ticks = [...rail.children];
+if (!PHONE && !CALM) { rail.classList.add('intro'); setTimeout(() => rail.classList.remove('intro'), 4500); }
+const HOVER = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const showTick = i => { auto = false; setStory(D0 + (D1 - D0) * i / FORKS.length); want = STOPS[2 + i]; };
+rail.addEventListener('pointerover', e => {
+  const b = e.target.closest('.tick');
+  if (b && HOVER && e.pointerType === 'mouse') showTick(+b.dataset.i);
+});
+rail.addEventListener('click', e => {
+  const b = e.target.closest('.tick');
+  if (!b) return;
+  const i = +b.dataset.i;
+  if (HOVER && e.pointerType === 'mouse' && dive === 0 && !diveDir) go(slug(FORKS[i][0]), false); else showTick(i);
+});
+hintEl.innerHTML = `${PHONE ? 'swipe up' : 'scroll'} <span class="cue">${smallDia(null, 12)}</span>`;
+document.getElementById('drop').innerHTML =
+  '<a class="item" href="/products/"><b>CUB◇ nodes</b><small>Your 3D scene, live in ComfyUI. One node per program.</small></a>'
+  + `<div class="progs">${FORKS.map(([name, hex]) => `<a class="prog" href="/${slug(name)}/">${smallDia(hex, 16)}${name}</a>`).join('')}</div>`
+  + `<a class="item" href="/gltf/"><b>CUB◇ GLTF importers</b><small>${GLTF_LINE}</small></a>`;
+
+const CREDITS = { '3ds Max': 'Car: <a href="https://sketchfab.com/3d-models/free-ai-based-conceptcar-050-public-domain-cc0-3f7a98a53efe48068adddf0c0f3ddbae" target="_blank" rel="noopener">FREE Ai based ConceptCar 050</a> by Unity Fan youtube channel on Sketchfab, public domain (CC0).' };
+const RET = '<button class="ret" id="ret"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>back</button>';
+const FOOT = '<div class="foot"><span>© 2026 Victor Silva</span><a href="/about/">about</a><a href="/legal/">legal notice</a><a href="/terms/">terms of sale</a><a href="/privacy/">privacy</a></div>';
+const filmIO = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.getAttribute('src')) { v.autoplay = true; v.src = v.dataset.src; } v.play().catch(() => {}); } else if (v.getAttribute('src')) v.pause(); }), { rootMargin: '300px 0px' });
+function fillPage(key, pg) {
+  const list = key === 'products';
+  page.className = 'page' + (pg.body ? ' scroll' : '') + (list ? ' list' : '');
+  if (pg.body) {
+    page.innerHTML = `<div class="doc${pg.wide ? ' wide' : ''}">${RET}<h1>${pg.title}</h1>${pg.body.replace(/<video autoplay ([^>]*?)src="/g, '<video $1data-src="')}</div>${FOOT}`;
+    filmIO.disconnect(); page.querySelectorAll('video[data-src]').forEach(v => filmIO.observe(v));
+  } else {
+    const lit = pg.hex ? tones(pg.hex)[1] : LIT;
+    const title = pg.name ? `${cubPrefix(pg.name)}<span style="color:${lit}">${pg.name}</span>` : pg.title;
+    const promo = PROMOS[pg.name] ? '/films/' + (PROCESS.includes(pg.name) && matchMedia('(max-width:700px)').matches ? PROMOS[pg.name].replace('.mp4', '_phone.mp4') : PROMOS[pg.name]) : '/films/promo_placeholder.mp4';
+    const soon = list ? '' : (pg.name === 'Babylon' ? `<div class="cta"><span class="soon">free · open source</span></div>` : `<div class="cta"><span class="soon">available soon</span><a class="notify" href="mailto:contact@hypercubo.fr?subject=${encodeURIComponent('Notify me: CUB◇ for ' + pg.name)}&body=${encodeURIComponent('Please tell me when CUB◇ for ' + pg.name + ' is available.')}">notify me</a></div>`);
+    const grid = list
+      ? `<div class="cards">${FORKS.map(([name, hex]) => `<a class="card" href="/${slug(name)}/">${smallDia(hex, 28)}<div><b>${cubPrefix(name)}${name}</b><span>${PRODUCT_LINES[name]}</span></div></a>`).join('')}`
+        + `<a class="card wide" href="/gltf/">${smallDia(null, 28)}<div><b>CUB◇ GLTF importers</b><span>${GLTF_LINE}</span></div></a></div>`
+      : `<div class="feats">${pg.tiles.map(([b, s, more], i) => more
+          ? `<button class="feat" data-i="${i}" aria-expanded="false"><b>${b}</b><span>${s}</span><span class="info">${more}</span></button>`
+          : `<div class="feat"><b>${b}</b><span>${s}</span></div>`).join('')}</div>`;
+    const media = pg.image ? `<img src="${pg.image}" alt="${pg.title}">` : `<video autoplay muted loop playsinline src="${promo}"></video>`;
+    const more = !list && pg.tiles.some(t => t[2]);
+    page.innerHTML = `<div class="hero${PROCESS.includes(pg.name) ? ' whole' : ''}">${media}<div class="shade"></div>${RET}
+      <div class="txt"><div class="head"><button class="back" id="back" title="back" aria-label="back">${smallDia(pg.hex)}</button><h1>${title}</h1></div>
+        <p class="sub${more ? ' more' : ''}" id="sub">${pg.sub}</p>${CREDITS[pg.name] ? `<p class="credit">${CREDITS[pg.name]}</p>` : ''}${soon}</div></div>${list ? grid + FOOT : `<div class="base">${grid}${soon}${FOOT}</div>`}`;
+    page.style.setProperty('--acc', lit);
+    const sub = document.getElementById('sub');
+    page.querySelectorAll('button.feat').forEach(f => f.onclick = () => {
+      const open = !f.classList.contains('on');
+      page.querySelectorAll('button.feat').forEach(x => { x.classList.toggle('on', open && x === f); x.setAttribute('aria-expanded', open && x === f); });
+      const i = +f.dataset.i, at = (CHAPTERS[pg.name] || [])[i], v = page.querySelector('.hero video');
+    sub.textContent = open ? pg.tiles[i][1] : pg.sub;
+    if (open && v && at != null) { v.currentTime = at; v.play().catch(() => {}); }
+    });
+    document.getElementById('back').onclick = goBack;
+  }
+  if (pg.hero) heroCube(document.getElementById('heroCube'));
+  document.getElementById('ret').onclick = goBack;
+}
+
+let shown = null;
+const here = () => { const h = location.hash.slice(1); if (PAGES[h]) history.replaceState(history.state, '', '/' + h + '/'); const k = location.pathname.split('/')[1]; return PAGES[k] ? k : ''; };
+function sync(jump) {
+  const key = here(), pg = PAGES[key];
+  if (pg) {
+    if (shown !== key) {
+      if (jump) setStory(pg.i === undefined ? 1 : STOPS[2 + pg.i]);
+      fillPage(key, pg); shown = key; page.scrollTop = 0; document.title = TITLES[key];
+      const v = page.querySelector('video'); if (v) { bgv.pause(); v.play().catch(() => {}); }
+    }
+    diveDir = 1;
+  } else if (shown) {
+    shown = null; diveDir = -1; document.title = TITLES.home;
+    const v = page.querySelector('video'); if (v) v.pause();
+    bgv.play().catch(() => {});
+  }
+}
+const go = (key, jump = true) => {
+  if (key !== here()) history.pushState({ n: ((history.state || {}).n || 0) + 1 }, '', key ? '/' + key + '/' : '/');
+  sync(jump);
+};
+const goBack = () => {
+  if ((history.state || {}).n) { history.back(); return; }
+  history.replaceState(null, '', '/'); sync();
+};
+addEventListener('popstate', () => sync(true));
+svg.addEventListener('click', () => { if (enterable && dive === 0 && !diveDir) go(enterable.key, false); });
+
+const bar = document.querySelector('.bar'), menu = document.getElementById('menu');
+document.getElementById('burger').onclick = e => { e.stopPropagation(); bar.classList.toggle('open'); };
+document.getElementById('menuBtn').onclick = e => { e.stopPropagation(); menu.classList.remove('shut'); menu.classList.toggle('open'); };
+menu.addEventListener('mouseleave', () => menu.classList.remove('shut'));
+addEventListener('click', e => {
+  const a = e.target.closest('a[href^="/"]'), key = a && a.getAttribute('href').slice(1, -1);
+  if (a && !a.target && (!key || PAGES[key]) && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    e.preventDefault();
+    go(key);
+    if (!key) { setStory(0); auto = !CALM; }
+    if (menu.contains(a)) menu.classList.add('shut');
+    a.blur();
+  }
+  bar.classList.remove('open'); menu.classList.remove('open');
+});
+let touchY = null;
+addEventListener('touchstart', e => { touchY = e.target.closest('.bar') ? null : e.touches[0].clientY; }, { passive: true });
+addEventListener('touchmove', e => {
+  if (touchY === null || dive > 0) return; e.preventDefault();
+  const dy = touchY - e.touches[0].clientY;
+  if (Math.abs(dy) >= 60) { userStep(Math.sign(dy)); touchY = e.touches[0].clientY; }
+}, { passive: false });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { bar.classList.remove('open'); menu.classList.remove('open'); if (dive === 1) goBack(); return; }
+  if (dive > 0 || diveDir) return;
+  const onControl = !!e.target.closest('a, button');
+  if (e.key === 'Enter' && enterable && !onControl) { e.preventDefault(); go(enterable.key, false); return; }
+  const k = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key] || (e.key === ' ' && !onControl ? 1 : 0);
+  if (k) { e.preventDefault(); userStep(k); }
+  if (e.key === 'Home') { e.preventDefault(); want = 0; }
+  if (e.key === 'End') { e.preventDefault(); want = 1; }
+});
+
+const HOLD = 4000;
+let overDia = false;
+svg.addEventListener('mouseenter', () => { overDia = true; });
+svg.addEventListener('mouseleave', () => { overDia = false; });
+document.addEventListener('visibilitychange', () => { arrived = performance.now(); lastT = null; });
+if (here()) { sync(true); dive = 1; diveDir = 0; }
+let t0 = null, lastT = null, drawn = '';
+(function frame(t) {
+  if (t0 === null) t0 = t;
+  const dt = lastT === null ? 0 : Math.min(50, t - lastT); lastT = t;
+  introK = Math.min(1, (t - t0) / 1600);
+  if (diveDir) {
+    dive = CALM ? (diveDir > 0 ? 1 : 0) : clamp01(dive + diveDir * dt / (diveDir > 0 ? 900 : 700));
+    if (dive === 0) arrived = t;
+    if (dive === 0 || dive === 1) diveDir = 0;
+  }
+  if (want !== tw.to) tw = { from: cur, to: want, t0: t, dur: Math.min(2400, 400 + Math.abs(want - cur) * 14000) };
+  const k = clamp01((t - tw.t0) / tw.dur);
+  cur = lerp(tw.from, tw.to, ease(k));
+  if (k >= 1 && arrived < tw.t0) arrived = t;
+  const playing = auto && want >= STOPS[1] - 1e-6 && want < 1;
+  const hold = want < STOPS[2] - 1e-6 ? HOLD + 600 : HOLD;
+  if (playing && k >= 1 && dive === 0 && !diveDir && !overDia && !bar.classList.contains('open') && t - arrived > hold) step(1);
+  const state = cur + '|' + introK + '|' + dive;
+  if (state !== drawn) {
+    drawn = state;
+    page.hidden = dive < 0.6;
+    page.style.opacity = clamp01((dive - 0.6) / 0.4);
+    render(cur);
+  }
+  requestAnimationFrame(frame);
+})(performance.now());
+
+function heroCube(canvas) {
+  const C = 18, A = 12, WD = 2 * A * 0.164, IN = (WD / 2) / Math.SQRT1_2, TOP = [C, C - A + IN], BOT = [C, C + A - IN];
+  const past = (p, s) => { const d = Math.hypot(p[0] - s[0], p[1] - s[1]), e = WD * 1.5; return [p[0] + (p[0] - s[0]) / d * e, p[1] + (p[1] - s[1]) / d * e]; };
+  const half = side => { const pts = [past(BOT, side), side, past(TOP, side)]; return { pts, len: Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) + Math.hypot(pts[2][0] - pts[1][0], pts[2][1] - pts[1][1]) }; };
+  const HALVES = [half([C - A + IN, C]), half([C + A - IN, C])], CLIP = [[C, C - A], [C + A, C], [C, C + A], [C - A, C]];
+  const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2, S = Math.min(W, H) / 36 * (canvas.clientWidth && canvas.clientWidth < 500 ? 0.9 : 0.62);
+  const P = p => [cx + (p[0] - 18) * S, cy + (p[1] - 18) * S], halves = HALVES.map(h => ({ len: h.len * S, pts: h.pts.map(P) })), clip = CLIP.map(P);
+  const off = document.createElement('canvas'); off.width = W; off.height = H; const o = off.getContext('2d');
+  const [SHADE, LIT] = tones('#bb464b'), GLOW = LIT;
+  const stroke = (hv, f, e) => { if (f <= e) return; o.setLineDash([(f - e) * hv.len, hv.len * 2]); o.lineDashOffset = -e * hv.len; o.beginPath(); hv.pts.forEach((q, i) => i ? o.lineTo(q[0], q[1]) : o.moveTo(q[0], q[1])); o.stroke(); };
+  const dia = (f, e, sh, li, alpha, blur) => { o.clearRect(0, 0, W, H); o.save(); o.beginPath(); clip.forEach((q, i) => i ? o.lineTo(q[0], q[1]) : o.moveTo(q[0], q[1])); o.closePath(); o.clip();
+    o.lineWidth = WD * S; o.lineJoin = 'miter'; o.strokeStyle = sh; stroke(halves[0], f, e); o.strokeStyle = li; stroke(halves[1], f, e); o.restore();
+    ctx.globalAlpha = alpha; ctx.shadowColor = GLOW; ctx.shadowBlur = blur; ctx.drawImage(off, 0, 0); ctx.shadowBlur = 0; ctx.globalAlpha = 1; };
+  const mix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+  const frame = tm => { ctx.clearRect(0, 0, W, H); const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, W * .35); g.addColorStop(0, 'rgba(187,70,75,0.08)'); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const cp = Math.min(tm / 350, 1), lt = ((tm - 350) % 2000) / 2000, f = lt < .5 ? 1 : lt < .85 ? (lt - .5) / .35 : 1, e = lt < .35 ? lt / .35 : lt < .5 ? 1 : 0, pulse = Math.sin(lt * Math.PI * 2) * .35 + .45;
+    if (cp < 1) dia(cp, 0, mix('#555555', SHADE, cp), mix('#555555', LIT, cp), .4 + .6 * cp, 18 * cp); else dia(f, e, SHADE, LIT, 1, 36 * pulse); };
+  const idle = () => { ctx.clearRect(0, 0, W, H); dia(1, 0, '#555555', '#555555', .6, 0); };
+  const PLAY = 3000, HOLD = 1500, PAUSE = 1000;
+  const cycle = () => { if (!canvas.isConnected) return; if (!canvas.offsetParent) { setTimeout(cycle, PAUSE); return; } const st = performance.now();
+    const loop = now => { if (!canvas.isConnected) return; frame(now - st); if (now - st < PLAY + HOLD) requestAnimationFrame(loop); else { idle(); setTimeout(cycle, PAUSE); } }; requestAnimationFrame(loop); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { dia(1, 0, SHADE, LIT, 1, 18); return; }
+  idle(); setTimeout(cycle, 500);
+}
+
+document.addEventListener('click', e => {
+  const pic = e.target.closest('.doc .vmedia img, .doc .ppanel img');
+  if (pic) { const box = document.createElement('div'); box.className = 'lb'; const big = new Image(); big.src = pic.currentSrc || pic.src; box.appendChild(big); document.body.appendChild(box);
+    const shut = () => { box.remove(); window.removeEventListener('keydown', key, true); }; const key = ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopImmediatePropagation(); shut(); } };
+    box.addEventListener('click', shut); window.addEventListener('keydown', key, true); return; }
+  const v = e.target.closest('.doc video');
+  if (!v) return;
+  const box = document.createElement('div'); box.className = 'lb';
+  const big = document.createElement('video');
+  big.src = v.currentSrc || v.getAttribute('src') || v.dataset.src; big.controls = true; big.autoplay = true; big.loop = true; big.muted = true; big.playsInline = true;
+  big.addEventListener('loadedmetadata', () => { big.currentTime = v.currentTime || 0; }, { once: true });
+  box.appendChild(big); document.body.appendChild(box); v.pause();
+  const close = () => { box.remove(); v.play().catch(() => {}); window.removeEventListener('keydown', esc, true); };
+  const esc = ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopImmediatePropagation(); close(); } };
+  box.addEventListener('click', ev => { if (ev.target === box) close(); });
+  window.addEventListener('keydown', esc, true);
+});
+</script>
+</body>
+</html>

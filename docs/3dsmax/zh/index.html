@@ -2350,30 +2350,16 @@
 <section class="page" id="workflow-example" data-title="示例工作流" data-group="Workflow">
   <div class="crumb">工作流</div>
   <h1>示例工作流</h1>
-  <p class="lead">这个工作流把渲染好的 3ds Max 镜头变成视频：查看器渲染帧，序列节点把这些帧合成为视频，交给下一个节点使用。</p>
-  <h2>搭建方法</h2>
-  <ol>
-    <li>在查看器中，在 <a href="#render">渲染通道窗口</a> 里添加需要的通道，然后点击 <b>Render</b>（渲染）。</li>
-    <li>在 ComfyUI 中，把 <b>CUB◇ for 3ds Max</b>（3ds Max 节点）的 <b>SEQ</b>（序列输出）连接到 <b>images</b>（图像），即 <a href="#node-sequence">CUB◇ 序列节点</a> 的输入。</li>
-    <li>在序列节点上设置 <b>fps</b>（帧率）、<b>size</b>（尺寸）和 <b>frames</b>（帧数），或连接一个 <b>CUB◇ Target Model</b>（目标模型节点）。</li>
-    <li>把 <b>video</b>（视频）连接到使用视频的节点，例如视频模型的视频输入。</li>
-    <li>点击 <b>Run</b>（运行）。视频会在序列节点中播放，并保存到 ComfyUI 的输出文件夹。</li>
-  </ol>
-  <figure><img src="../img/workflow-clay-v1.webp" alt="3ds Max 节点的 SEQ 输出连接到序列节点，并接入一个目标模型节点，通道为 DM"><figcaption>黏土片段：<b>SEQ</b> 进入序列节点，<b>pass</b>（通道）设为 <b>DM</b>，目标模型节点为 Seedance 2.0 Mini 设置尺寸、时长和帧率。</figcaption></figure>
-  <figure><img src="../../common/img/workflow-ai-v1.webp" alt="Seedance、Save Video 和一个对比节点，分割线穿过角色"><figcaption>序列视频作为 <b>video_1</b>（视频 1）进入 Seedance。Save Video 节点保存结果，对比节点在黏土和最终效果之间做分割对比。</figcaption></figure>
-  <p class="credit">这些画面中的模型：<a href="https://sketchfab.com/3d-models/city-survival-girl-d1697bfee656442498213a36aaa3b150" target="_blank" rel="noopener">City Survival Girl</a>，作者 dartp；<a href="https://sketchfab.com/3d-models/abandoned-warehouse-interior-scene-1d5285f2e0fd4211a27c8042496d5959" target="_blank" rel="noopener">Abandoned Warehouse - Interior Scene</a>，作者 Aurélien Martel，发布于 Sketchfab，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution</a> 许可。已修改：新场景、摄像机、灯光和循环动画。</p>
-  <p>不接受视频而接受图片的节点，可以直接使用 3ds Max 节点的图片输出：<b>Co</b>、<b>DM</b>、<b>Cl</b>、<b>D</b>、<b>N</b> 或 <b>E</b>。要从一批图片中挑出单帧，请使用 <a href="#node-frames">帧节点</a>。</p>
-  <div class="tip"><b>用哪个输出</b> —— 需要保持形状时，把 <b>D</b> 输出接到深度 ControlNet；黏土渲染则用 <b>DM</b>。</div>
-  <p>要逐帧对照黏土和结果，添加一个 <a href="#node-compare">对比节点</a>，把结果接到 <b>video</b>，黏土接到 <b>compare_video</b>（对比视频）。</p>
-  <h2>测试场景</h2>
-  <p>节点自带一个现成的场景和两个工作流，让你在带入自己的作品之前先试一遍完整流程。这个场景是一个舞台：不需要 3ds Max 场景，也不必打开 3ds Max。</p>
+  <p class="lead">节点自带一个现成的场景和两个工作流。在带入自己的作品之前，可以用它们从 3D 场景到成片完整地试一遍。</p>
+  <p>这个场景是一个舞台：不需要 3ds Max 场景，也不必打开 3ds Max。</p>
+  <figure><img src="../../common/img/example-scene.webp" alt="在查看器中打开的龙场景"><figcaption>在查看器中打开的场景，通过 Camera Sequencer 观看。 图为 Maya 版。</figcaption></figure>
+  <h2>节点自带的内容</h2>
   <dl class="opts">
     <dt>dragon_fight_example.cub</dt><dd>场景：一座塔、两名武者、一条龙和三台摄像机，长约 14 秒。</dd>
     <dt>CUB_example_HappyWan</dt><dd><b>DM</b> 粘土渲染经过 <a href="#node-sequence">Sequence 节点</a>进入 HappyWan Reference，并用一张图片确定画面风格。HappyWan 是付费合作节点：每次运行都会消耗积分。</dd>
     <dt>CUB_example_Seedance</dt><dd>同样的流程，用于 Seedance 2.0 Mini。Seedance 是付费合作节点。</dd>
     <dt>CUB_example_look.jpg</dt><dd>决定影片风格的图片。也可以换成你自己的图片。</dd>
   </dl>
-  <p>两个工作流中都有一个 <b>CUB◇ Target Model</b> 节点，把镜头裁剪为前 10 秒。每个工作流都有一条步骤说明和一条提示词说明。</p>
   <h2>试用方法</h2>
   <ol>
     <li>在 ComfyUI 中打开 <b>Browse Templates</b>，选择 <b>Custom Nodes</b> 类别。两个工作流列在 <b>ComfyUI-CUB-3dsMax</b> 下。也可以把 <code>.json</code> 文件拖到 ComfyUI 画布上。文件位于 <code>ComfyUI\custom_nodes\ComfyUI-CUB-3dsMax\example_workflows\</code>。</li>
@@ -2383,8 +2369,21 @@
     <li>在 <a href="#render">Render Pass 窗口</a>中添加 <b>Default Material</b>，点击 <b>Render</b>，然后点击 <b>Send</b>。</li>
     <li>在工作流中，把 <code>CUB_example_look.jpg</code> 载入 <b>The look</b> 节点。</li>
     <li>提示词已经在视频节点里。可以随意修改：风格由你决定。</li>
-    <li>查看视频节点上的价格标记，然后点击 <b>Run</b>。<a href="#node-compare">Compare 节点</a>会把影片叠在你的渲染上显示。</li>
+    <li>登录你的 Comfy 账户，查看视频节点上的价格标记，然后点击 <b>Run</b>。<a href="#node-compare">Compare 节点</a>会把影片叠在你的渲染上显示。</li>
   </ol>
+  <figure><img src="../../common/img/example-clay.webp" alt="显示 Default Material 通道的 Render Pass 窗口"><figcaption>点击 <b>Render</b> 后的 <b>Default Material</b> 通道：341 帧粘土渲染。点击 <b>Send</b> 发送到工作流。</figcaption></figure>
+  <h2>工作流做了什么</h2>
+  <p>两个工作流的连接方式相同，只有视频模型不同。</p>
+  <figure><img src="../../common/img/example-workflow.webp" alt="HappyWan 工作流"><figcaption>HappyWan 工作流，<b>The shot</b> 中是粘土影片。 图为 Maya 版。</figcaption></figure>
+  <dl class="opts">
+    <dt>CUB◇ for 3ds Max</dt><dd>保存场景。它的 <b>SEQ</b> 输出传送渲染好的帧。</dd>
+    <dt>Trim to 10 seconds</dt><dd>一个 <b>CUB◇ Target Model</b> 节点。场景长约 14 秒，这个节点只发送前 10 秒。</dd>
+    <dt>The shot</dt><dd><a href="#node-sequence">Sequence 节点</a>，<b>pass</b> 设为 <b>DM</b>。它把粘土渲染变成给模型用的视频：动作、节奏和摄像机都来自它。</dd>
+    <dt>The look</dt><dd>决定风格的图片。</dd>
+    <dt>视频模型</dt><dd>HappyWan Reference 或 Seedance 2.0 Mini。它接收视频、图片和提示词。</dd>
+    <dt>Save Video 和 Compare</dt><dd>Save Video 保存影片。<a href="#node-compare">Compare 节点</a>把影片叠在粘土渲染上逐帧播放。</dd>
+  </dl>
+  <p>每个工作流都有一条步骤说明，以及一条附有提示词副本的说明。</p>
   <div class="tip"><b>每次运行结果都不同</b> — 最终画面由视频模型决定。场景、图片和提示词只是起点，不是配方。</div>
   <div class="tip"><b>你自己的副本</b> —— 修改前请先以新名称保存工作流。节点的新版本会替换随附的文件。</div>
   <div class="warn"><b>安装之后</b> —— 重新启动一次 ComfyUI，以便它找到随附的工作流。</div>

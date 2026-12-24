@@ -2263,30 +2263,16 @@
 <section class="page" id="workflow-example" data-title="ワークフローの例" data-group="Workflow">
   <div class="crumb">ワークフロー</div>
   <h1>ワークフローの例</h1>
-  <p class="lead">このワークフローは、レンダリングした Cascadeur ショットを動画にします。ビューアがフレームをレンダリングし、Sequence ノードがそれを次のノードで使う動画にまとめます。</p>
-  <h2>作り方</h2>
-  <ol>
-    <li>ビューアで、必要なパスを <a href="#render">Render Pass ウィンドウ</a>で追加し、<b>Render</b>（レンダリング）をクリックします。</li>
-    <li>ComfyUI で、<b>SEQ</b> を <b>CUB◇ for Cascadeur</b>（Cascadeur 用 CUB◇）ノードから <b>images</b> に、<a href="#node-sequence">CUB◇ Sequence</a> ノードへ接続します。</li>
-    <li>Sequence ノードで <b>fps</b>（毎秒フレーム数）、<b>size</b>（サイズ）、<b>frames</b>（フレーム数）を設定するか、<b>CUB◇ Target Model</b>（ターゲットモデル）ノードを接続します。</li>
-    <li><b>video</b> を、動画を使うノード（例：動画モデルの動画入力）に接続します。</li>
-    <li><b>Run</b>（実行）をクリックします。動画は Sequence ノードで再生され、ComfyUI の出力フォルダに保存されます。</li>
-  </ol>
-  <figure><img src="../img/workflow-clay-v1.webp" alt="Cascadeur ノードの SEQ 出力と、Sequence ノードに接続された Target Model ノード。パスは DM"><figcaption>クレイのクリップ：<b>SEQ</b> を、<b>pass</b> を <b>DM</b> に設定した Sequence ノードに接続します。Target Model ノードは、Seedance 2.0 Mini のサイズ、長さ、fps を設定します。</figcaption></figure>
-  <figure><img src="../../common/img/workflow-ai-v1.webp" alt="Seedance、Save Video、キャラクターを横切るワイプ線付きの Compare ノード"><figcaption>Sequence の動画は <b>video_1</b> として Seedance に入ります。Save Video が結果を保存し、Compare ノードがクレイと最終結果の間をワイプします。</figcaption></figure>
-  <p class="credit">2 枚目の画像のモデル：<a href="https://sketchfab.com/3d-models/city-survival-girl-d1697bfee656442498213a36aaa3b150" target="_blank" rel="noopener">City Survival Girl</a>（作者 dartp）と <a href="https://sketchfab.com/3d-models/abandoned-warehouse-interior-scene-1d5285f2e0fd4211a27c8042496d5959" target="_blank" rel="noopener">Abandoned Warehouse - Interior Scene</a>（作者 Aurélien Martel、Sketchfab 上）、<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution</a>。改変：新しいシーン、カメラ、ライティング、ループアニメーションを追加。</p>
-  <p>動画ではなく画像を受け取るノードは、Cascadeur ノードの画像出力を直接使えます：<b>Co</b>、<b>DM</b>、<b>Cl</b>、<b>D</b>、<b>N</b> または <b>E</b>。バッチから個々のフレームを選び出すには、<a href="#node-frames">Frames ノード</a>を使います。</p>
-  <div class="tip"><b>どの出力を使うか</b> — 形状を保つには深度 ControlNet と <b>D</b> 出力を、クレイレンダリングには <b>DM</b> を使います。</div>
-  <p>結果をクレイと 1 フレームずつ比べるには、<a href="#node-compare">Compare ノード</a>を追加し、結果を <b>video</b>、クレイを <b>compare_video</b> に接続します。</p>
-  <h2>テストシーン</h2>
-  <p>ノードには、すぐに使えるシーンと 2 つのワークフローが付属しています。自分の作品を持ち込む前に、全工程を試せます。シーンはステージです：Cascadeur のシーンは不要で、Cascadeur を開いておく必要もありません。</p>
+  <p class="lead">ノードには、すぐに使えるシーン1つとワークフロー2つが付属しています。自分の作品を使う前に、3Dシーンから映像までの流れをひととおり試せます。</p>
+  <p>このシーンはステージです。Cascadeur のシーンは不要で、Cascadeur を開いておく必要もありません。</p>
+  <figure><img src="../../common/img/example-scene.webp" alt="ビューアで開いたドラゴンのシーン"><figcaption>ビューアで開いたシーン。Camera Sequencer を通した表示です。 Maya 版の画面です。</figcaption></figure>
+  <h2>ノードに付属するもの</h2>
   <dl class="opts">
     <dt>dragon_fight_example.cub</dt><dd>シーン：塔、2 人の格闘家、ドラゴン、3 台のカメラ。長さは約 14 秒です。</dd>
     <dt>CUB_example_HappyWan</dt><dd><b>DM</b> のクレイレンダーが <a href="#node-sequence">Sequence ノード</a>を通って HappyWan Reference に入り、ルック用の画像を 1 枚使います。HappyWan は有料のパートナーノードで、実行のたびにクレジットを消費します。</dd>
     <dt>CUB_example_Seedance</dt><dd>同じ内容の Seedance 2.0 Mini 版です。Seedance は有料のパートナーノードです。</dd>
     <dt>CUB_example_look.jpg</dt><dd>映像のルックを決める画像です。自分の画像でも使えます。</dd>
   </dl>
-  <p>どちらのワークフローでも、<b>CUB◇ Target Model</b> ノードがショットを最初の 10 秒に切り詰めます。各ワークフローには、手順のノートとプロンプトのノートがあります。</p>
   <h2>試すには</h2>
   <ol>
     <li>ComfyUI で <b>Browse Templates</b> を開き、<b>Custom Nodes</b> カテゴリを選びます。2 つのワークフローは <b>ComfyUI-CUB-Cascadeur</b> の下にあります。または <code>.json</code> ファイルを ComfyUI のキャンバスにドラッグします。ファイルは <code>ComfyUI\custom_nodes\ComfyUI-CUB-Cascadeur\example_workflows\</code> にあります。</li>
@@ -2296,8 +2282,21 @@
     <li><a href="#render">Render Pass ウィンドウ</a>で <b>Default Material</b> を追加し、<b>Render</b>、続いて <b>Send</b> をクリックします。</li>
     <li>ワークフローで、<b>The look</b> ノードに <code>CUB_example_look.jpg</code> を読み込みます。</li>
     <li>プロンプトはすでにビデオノードに入っています。自由に変更してください：ルックはあなたが決めます。</li>
-    <li>ビデオノードの価格バッジを確認してから <b>Run</b> をクリックします。<a href="#node-compare">Compare ノード</a>が、レンダーの上に映像を表示します。</li>
+    <li>Comfy アカウントにサインインし、ビデオノードの価格バッジを確認してから <b>Run</b> をクリックします。<a href="#node-compare">Compare ノード</a>が、レンダーの上に映像を表示します。</li>
   </ol>
+  <figure><img src="../../common/img/example-clay.webp" alt="Default Material パスを表示した Render Pass ウィンドウ"><figcaption><b>Render</b> 後の <b>Default Material</b> パス：341フレームのクレイレンダーです。<b>Send</b> でワークフローに送ります。</figcaption></figure>
+  <h2>ワークフローの内容</h2>
+  <p>2つのワークフローのつなぎ方は同じです。違うのはビデオモデルだけです。</p>
+  <figure><img src="../../common/img/example-workflow.webp" alt="HappyWan のワークフロー"><figcaption>HappyWan のワークフロー。<b>The shot</b> にクレイの映像が入っています。 Maya 版の画面です。</figcaption></figure>
+  <dl class="opts">
+    <dt>CUB◇ for Cascadeur</dt><dd>シーンを保持します。<b>SEQ</b> 出力がレンダーしたフレームを渡します。</dd>
+    <dt>Trim to 10 seconds</dt><dd><b>CUB◇ Target Model</b> ノードです。シーンは約14秒で、このノードが最初の10秒だけを送ります。</dd>
+    <dt>The shot</dt><dd><a href="#node-sequence">Sequence ノード</a>です。<b>pass</b> は <b>DM</b> に設定されています。クレイレンダーをモデル用の動画にします：アクション、タイミング、カメラはここから決まります。</dd>
+    <dt>The look</dt><dd>スタイルを決める画像です。</dd>
+    <dt>ビデオモデル</dt><dd>HappyWan Reference または Seedance 2.0 Mini。動画、画像、プロンプトを受け取ります。</dd>
+    <dt>Save Video と Compare</dt><dd>Save Video が映像を保存します。<a href="#node-compare">Compare ノード</a>が、クレイレンダーに重ねてフレーム単位で再生します。</dd>
+  </dl>
+  <p>各ワークフローには、手順のノートと、プロンプトのコピーを載せたノートがあります。</p>
   <div class="tip"><b>実行のたびに結果は変わります</b> — 最終的な映像を決めるのはビデオモデルです。シーン、画像、プロンプトは出発点であり、レシピではありません。</div>
   <div class="tip"><b>自分用のコピー</b> — ワークフローを変更する前に、新しい名前で保存してください。ノードの新しいバージョンは、同梱ファイルを置き換えます。</div>
   <div class="warn"><b>インストール後</b> — 同梱ワークフローを見つけられるように、ComfyUI を一度再起動してください。</div>

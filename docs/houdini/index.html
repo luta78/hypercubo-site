@@ -2320,30 +2320,16 @@
 <section class="page" id="workflow-example" data-title="Example workflow" data-group="Workflow">
   <div class="crumb">Workflow</div>
   <h1>Example workflow</h1>
-  <p class="lead">This workflow takes a rendered Houdini shot to a video: the viewer renders the frames, and the Sequence node turns them into a video for the next node.</p>
-  <h2>To build it</h2>
-  <ol>
-    <li>In the viewer, add the passes you need in the <a href="#render">Render Pass window</a> and click <b>Render</b>.</li>
-    <li>In ComfyUI, connect <b>SEQ</b> of the <b>CUB◇ for Houdini</b> node to <b>images</b> on the <a href="#node-sequence">CUB◇ Sequence</a> node.</li>
-    <li>Set <b>fps</b>, <b>size</b> and <b>frames</b> on the Sequence node, or connect a <b>CUB◇ Target Model</b> node.</li>
-    <li>Connect <b>video</b> to the node that uses the video, such as a video model's video input.</li>
-    <li>Click <b>Run</b>. The video plays in the Sequence node and is saved in the ComfyUI output folder.</li>
-  </ol>
-  <figure><img src="img/workflow-clay-v1.webp" alt="The Houdini node SEQ output and a Target Model node wired into the Sequence node, pass DM"><figcaption>The clay clip: <b>SEQ</b> goes into the Sequence node with <b>pass</b> set to <b>DM</b>, and the Target Model node sets the size, length and fps for Seedance 2.0 Mini.</figcaption></figure>
-  <figure><img src="../common/img/workflow-ai-v1.webp" alt="Seedance, Save Video and a Compare node with the wipe line through the character"><figcaption>The Sequence video goes into Seedance as <b>video_1</b>. Save Video keeps the result, and the Compare node wipes between the clay and the final.</figcaption></figure>
-  <p class="credit">Models in these frames: <a href="https://sketchfab.com/3d-models/city-survival-girl-d1697bfee656442498213a36aaa3b150" target="_blank" rel="noopener">City Survival Girl</a> by dartp and <a href="https://sketchfab.com/3d-models/abandoned-warehouse-interior-scene-1d5285f2e0fd4211a27c8042496d5959" target="_blank" rel="noopener">Abandoned Warehouse - Interior Scene</a> by Aurélien Martel on Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution</a>. Modified: new scene, cameras, lighting and looped animation.</p>
-  <p>A node that takes images instead of a video can use the Houdini node's image outputs directly: <b>Co</b>, <b>DM</b>, <b>Cl</b>, <b>D</b>, <b>N</b> or <b>E</b>. To pick single frames out of a batch, use the <a href="#node-frames">Frames node</a>.</p>
-  <div class="tip"><b>Which output</b> — use the <b>D</b> output with a depth ControlNet to keep the shapes, and <b>DM</b> for a clay render.</div>
-  <p>To check the result against the clay frame by frame, add a <a href="#node-compare">Compare node</a> with the result on <b>video</b> and the clay on <b>compare_video</b>.</p>
-  <h2>The test scene</h2>
-  <p>A ready scene and two workflows come with the node, so you can try the whole process before you bring your own work. The scene is a stage: it needs no Houdini scene, and Houdini does not have to be open.</p>
+  <p class="lead">A ready scene and two workflows come with the node. Try the whole process with them, from the 3D scene to the film, before you bring your own work.</p>
+  <p>The scene is a stage: it needs no Houdini scene, and Houdini does not have to be open.</p>
+  <figure><img src="../common/img/example-scene.webp" alt="The dragon scene open in the viewer: two fighters in front of the dragon"><figcaption>The scene in the viewer, seen through the Camera Sequencer. Shown in Maya.</figcaption></figure>
+  <h2>What comes with the node</h2>
   <dl class="opts">
     <dt>dragon_fight_example.cub</dt><dd>The scene: a tower, two fighters, a dragon and three cameras, about 14 seconds long.</dd>
     <dt>CUB_example_HappyWan</dt><dd>The <b>DM</b> clay render goes through the <a href="#node-sequence">Sequence node</a> into HappyWan Reference, with one picture for the look. HappyWan is a paid partner node: every run spends credits.</dd>
     <dt>CUB_example_Seedance</dt><dd>The same for Seedance 2.0 Mini. Seedance is a paid partner node.</dd>
     <dt>CUB_example_look.jpg</dt><dd>A picture that sets the look of the film. Any picture of your own works too.</dd>
   </dl>
-  <p>In both workflows a <b>CUB◇ Target Model</b> node trims the shot to its first 10 seconds. Each workflow has a note with the steps and a note with the prompt.</p>
   <h2>To try it</h2>
   <ol>
     <li>In ComfyUI, open <b>Browse Templates</b> and choose the <b>Custom Nodes</b> category. The two workflows are listed under <b>ComfyUI-CUB-Houdini</b>. Or drag a <code>.json</code> file onto the ComfyUI canvas. The files are in <code>ComfyUI\custom_nodes\ComfyUI-CUB-Houdini\example_workflows\</code>.</li>
@@ -2353,8 +2339,21 @@
     <li>In the <a href="#render">Render Pass window</a> add <b>Default Material</b>, click <b>Render</b>, then <b>Send</b>.</li>
     <li>In the workflow, load <code>CUB_example_look.jpg</code> in the node <b>The look</b>.</li>
     <li>The prompt is already in the video node. Change it as you like: the look is your choice.</li>
-    <li>Read the price badge on the video node, then click <b>Run</b>. The <a href="#node-compare">Compare node</a> shows the film over your render.</li>
+    <li>Sign in to your Comfy account, read the price badge on the video node, then click <b>Run</b>. The <a href="#node-compare">Compare node</a> shows the film over your render.</li>
   </ol>
+  <figure><img src="../common/img/example-clay.webp" alt="The Render Pass window with the Default Material pass of the fight"><figcaption>The <b>Default Material</b> pass after <b>Render</b>: 341 frames of clay. <b>Send</b> delivers them to the workflow.</figcaption></figure>
+  <h2>What the workflow does</h2>
+  <p>The two workflows are wired the same way. Only the video model differs.</p>
+  <figure><img src="../common/img/example-workflow.webp" alt="The HappyWan workflow, from the CUB◇ node to the video node"><figcaption>The HappyWan workflow, with the clay film in <b>The shot</b>. Shown in Maya.</figcaption></figure>
+  <dl class="opts">
+    <dt>CUB◇ for Houdini</dt><dd>Holds the scene. Its <b>SEQ</b> output carries the rendered frames.</dd>
+    <dt>Trim to 10 seconds</dt><dd>A <b>CUB◇ Target Model</b> node. The scene is about 14 seconds long; this node sends the first 10.</dd>
+    <dt>The shot</dt><dd>The <a href="#node-sequence">Sequence node</a>, with <b>pass</b> set to <b>DM</b>. It turns the clay render into a video for the model: the action, the timing and the camera come from it.</dd>
+    <dt>The look</dt><dd>The picture that sets the style.</dd>
+    <dt>The video model</dt><dd>HappyWan Reference or Seedance 2.0 Mini. It takes the video, the picture and the prompt.</dd>
+    <dt>Save Video and Compare</dt><dd>Save Video keeps the film. The <a href="#node-compare">Compare node</a> plays it over your clay render, frame by frame.</dd>
+  </dl>
+  <p>Each workflow has a note with the steps and a note with a copy of the prompt.</p>
   <div class="tip"><b>Every run differs</b> — the video model decides the final picture. The scene, the picture and the prompt are a start, not a recipe.</div>
   <div class="tip"><b>Your own copy</b> — save the workflow under a new name before you change it. A new version of the node replaces the bundled files.</div>
   <div class="warn"><b>After installing</b> — restart ComfyUI once, so it finds the bundled workflows.</div>

@@ -2584,7 +2584,7 @@
     <li>To animate a camera, open <a href="#claude-eyes">Edit camera</a> on it: the rings move the camera and the key button keys it at the frame. The main timeline only marks frames for the render passes, as on a Blender project.</li>
   </ol>
   <p>To change the lens or fine-tune the framing, open <a href="#claude-eyes">Edit camera</a> on the camera (its <b>focal</b> ring is the lens). To delete a camera, select it in the <b>Outliner</b> and click <b>Delete</b>: the cuts after it move up and the shot gets shorter (<kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back). Camera 1 always stays: its <b>Delete</b> is greyed.</p>
-  <p>Looking through <b>Default</b>, each camera shows as a gold wire camera where it stands this frame; click one to look through it. They never appear in a render, a pass or a Send.</p>
+  <p>Looking through <b>Default</b>, each camera shows as a gold wire camera where it stands this frame; double-click one to open it in <a href="#claude-eyes">Edit camera</a>. They never appear in a render, a pass or a Send.</p>
   <p>The AI agent reads your keys and can change them, and makes its own cameras the same way. <a href="#claude-eyes">Edit camera</a> works on these cameras too.</p>
   <h2>Blender: strongly recommended</h2>
   <p>The AI agent can build everything on a stage in code. Props the camera comes close to (furniture, lamps, vehicles) come out much better modelled in Blender: install Blender 5.1 or newer and turn on <b>Let Claude model in Blender</b>. See <a href="#blender-models">Models made in Blender</a>. A stage works without it.</p>
@@ -2782,7 +2782,7 @@
   <p>Walks and runs are made the same way; for a person who only walks or runs, use the cycles below. To use one of <a href="#mocap">your captures</a> instead, say so.</p>
   <div class="tip"><b>Nothing leaves your computer</b> — the motion is made in the viewer, by its own copy of the model.</div>
   <h2>To open Edit pose</h2>
-  <p>Double-click a mannequin that acts. The timeline stays on its frame: scrub, or press <kbd>←</kbd> <kbd>→</kbd>, to one of its lines to pose. Like Edit camera, it is a place of its own: every panel goes away and their keys sleep; only the picture, the figure's handles and skeleton, and the dock stay. Click the exit icon at the right end of the dock to leave; <kbd>T</kbd> goes straight to <a href="#claude-eyes">Edit camera</a> (or just leaves, when the camera you look through cannot be edited there). The camera stays the one you look through, and beside the figure's name you can pick another one or <b>Default</b> (<kbd>C</kbd>, <kbd>Shift+C</kbd>). Through a camera the timeline moves the figure and the camera; on <b>Default</b> it moves only the figure.</p>
+  <p>Double-click a mannequin that acts. The timeline stays on its frame: scrub, or press <kbd>←</kbd> <kbd>→</kbd>, to one of its lines to pose. Like Edit camera, it is a place of its own: every panel goes away and their keys sleep; only the picture, the figure's handles and skeleton, and the dock stay. Press <kbd>T</kbd> or click the exit icon at the right end of the dock to leave. The camera stays the one you look through, and beside the figure's name you can pick another one or <b>Default</b> (<kbd>C</kbd>, <kbd>Shift+C</kbd>). Through a camera the timeline moves the figure and the camera; on <b>Default</b> it moves only the figure.</p>
   <p>The slim bar along the bottom of the dock works as in Edit camera: the handle you picked and its keys, the keys of the mode, and <b>Not keyed yet</b> until you press <kbd>S</kbd>.</p>
   <p>With several acting figures, click the figure's name at the left of the dock, or double-click another one.</p>
   <h2>To pose a figure</h2>
@@ -3047,7 +3047,7 @@
         <li><span><kbd>C</kbd></span> In Edit pose: the next camera</li>
 <li><span><kbd>Shift+C</kbd></span> In Edit pose: the Default camera</li>
         <li><span><kbd>Space</kbd></span> In Edit pose: play or pause</li>
-        <li><span><kbd>T</kbd></span> In Edit pose: leave, or go to Edit camera</li>
+        <li><span><kbd>T</kbd></span> In Edit pose: leave</li>
       </ul>
       <h2>Edit</h2>
       <ul>

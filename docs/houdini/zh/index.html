@@ -2463,7 +2463,7 @@
     <li>要让摄像机动起来，在它上面打开 <a href="#claude-eyes">Edit camera</a>：用圆环移动摄像机，用关键帧按钮在当前帧设关键帧。主时间轴和 Houdini 项目中一样，只用于为渲染通道标记帧。</li>
   </ol>
   <p>要更换镜头或微调构图，在这台摄像机上打开 <a href="#claude-eyes">Edit camera</a>（<b>focal</b> 环就是镜头）。要删除摄像机，在 <b>Outliner</b> 中选中它并点击 <b>Delete</b>：后面的镜头会前移，总长变短（<kbd>Ctrl</kbd>+<kbd>Z</kbd> 可恢复）。camera 1 始终保留，它的 <b>Delete</b> 为灰色。</p>
-  <p>通过 <b>Default</b> 观看时，每台摄像机都会以金色线框摄像机的样子显示在它这一帧所在的位置；点击即可通过它观看。它们永远不会出现在渲染、通道或 Send 中。</p>
+  <p>通过 <b>Default</b> 观看时，每台摄像机都会以金色线框摄像机的样子显示在它这一帧所在的位置；双击即可在 <a href="#claude-eyes">Edit camera</a> 中打开它。它们永远不会出现在渲染、通道或 Send 中。</p>
   <p>AI 代理能读取并修改你的关键帧，也用同样的方式制作自己的摄像机。<a href="#claude-eyes">Edit camera</a> 也适用于这些摄像机。</p>
   <h2>Blender：强烈推荐</h2>
   <p>AI 代理可以用代码搭建舞台上的一切。镜头靠近的道具（家具、灯具、交通工具）在 Blender 中建模会好得多：请安装 Blender 5.1 或更新版本，并打开 <b>Let Claude model in Blender</b>。参见 <a href="#blender-models">在 Blender 中制作的模型</a>。没有 Blender，舞台也能使用。</p>
@@ -2660,7 +2660,7 @@
   <p>走和跑也用同样的方式生成；如果人物只是走路或跑步，请使用下面的循环。如果想改用<a href="#mocap">你的动作捕捉</a>，请直接说明。</p>
   <div class="tip"><b>任何内容都不会离开你的电脑</b> — 动作在查看器里，由它自带的模型生成。</div>
   <h2>打开 Edit pose</h2>
-  <p>双击一个会表演的人体模型。时间轴停留在当前帧：拖动时间轴或按 <kbd>←</kbd> <kbd>→</kbd> 到其中一条线，就能摆姿势。和 Edit camera 一样，这是一个专门的地方：所有面板都会消失，它们的按键也不起作用，只留下画面、人物的控制点和骨架，以及工具栏。点击工具栏右端的退出图标即可离开；按 <kbd>T</kbd> 会直接进入 <a href="#claude-eyes">Edit camera</a>（如果当前的摄像机不能在那里编辑，就只是离开）。摄像机保持为你正在看的那台；在人物名称旁边可以选择另一台摄像机或 <b>Default</b>（<kbd>C</kbd>、<kbd>Shift+C</kbd>）。透过摄像机时，时间轴会同时移动人物和摄像机；在 <b>Default</b> 中只移动人物。</p>
+  <p>双击一个会表演的人体模型。时间轴停留在当前帧：拖动时间轴或按 <kbd>←</kbd> <kbd>→</kbd> 到其中一条线，就能摆姿势。和 Edit camera 一样，这是一个专门的地方：所有面板都会消失，它们的按键也不起作用，只留下画面、人物的控制点和骨架，以及工具栏。按 <kbd>T</kbd> 或点击工具栏右端的退出图标即可离开。摄像机保持为你正在看的那台；在人物名称旁边可以选择另一台摄像机或 <b>Default</b>（<kbd>C</kbd>、<kbd>Shift+C</kbd>）。透过摄像机时，时间轴会同时移动人物和摄像机；在 <b>Default</b> 中只移动人物。</p>
   <p>工具栏底部的细条与 Edit camera 中的一样：显示你选中的控制点和它的按键、这个模式的按键，以及在你按 <kbd>S</kbd> 之前的 <b>Not keyed yet</b>（未设关键帧）。</p>
   <p>有多个会表演的人物时，点击工具栏左侧的人物名称，或双击另一个人物。</p>
   <h2>如何摆姿势</h2>
@@ -2924,7 +2924,7 @@
         <li><span><kbd>C</kbd></span> 在 Edit pose 中：下一台摄像机</li>
 <li><span><kbd>Shift+C</kbd></span> 在 Edit pose 中：Default 摄像机</li>
         <li><span><kbd>Space</kbd></span> 在 Edit pose 中：播放或暂停</li>
-        <li><span><kbd>T</kbd></span> 在 Edit pose 中：离开，或进入 Edit camera</li>
+        <li><span><kbd>T</kbd></span> 在 Edit pose 中：离开</li>
       </ul>
       <h2>编辑</h2>
       <ul>

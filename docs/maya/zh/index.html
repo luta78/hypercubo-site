@@ -529,14 +529,14 @@
     <dt><kbd>Alt</kbd>+中键拖动</dt><dd>平移视图。</dd>
     <dt><kbd>Alt</kbd>+右键拖动</dt><dd>推拉视图（推近和拉远）。</dd>
     <dt>滚轮</dt><dd>缩放。</dd>
-    <dt><kbd>F</kbd></dt><dd>使所选网格充满视图；未选择任何对象时，则使整个场景充满视图。仅在 Default 摄像机下有效：DCC 摄像机、搭建的摄像机或 Camera Sequencer 会保持其镜头不变。</dd>
+    <dt><kbd>F</kbd></dt><dd>使所选网格充满视图；未选择任何对象时，则使整个场景充满视图。</dd>
   </dl>
   <h2>通过 Maya 摄像机观察</h2>
   <ol>
     <li>点击 <b>Cameras ▾</b>（摄像机 ▾）并选择一台摄像机。有动画的摄像机以彩色显示。</li>
-    <li>视图锁定到该摄像机，且无法旋转视图。</li>
+    <li>视图转到该摄像机。你仍可旋转、平移和缩放视图来环顾四周：摄像机本身不会改变，移动时间轴后视图会回到该摄像机。</li>
     <li>拖动或播放时间轴。摄像机会沿其动画移动。其动画范围之外的帧在时间轴上显示为红色。</li>
-    <li>点击 <b>Default</b> 解除视图锁定。视图保持在当前位置。</li>
+    <li>点击 <b>Default</b> 使用你自己的视图。视图保持在当前位置。</li>
   </ol>
   <h2>在摄像机之间切换</h2>
   <ol>
@@ -555,7 +555,7 @@
   </ol>
   <div class="tip"><b>画面中没有东西？</b> — 查看器精确显示 Maya 摄像机所见的内容，位于<a href="#viewer">黄色边框</a>内。靠近底边的对象可能位于主面板后面：按 <kbd>Space</kbd> 隐藏面板，即可查看整个画面。</div>
   <div class="tip"><b>一台摄像机</b> — 当场景只有一台摄像机时，按钮会显示其名称，并在该摄像机和 <b>Default</b> 之间直接切换。没有摄像机时，按钮呈灰色不可用。</div>
-  <div class="warn"><b>同步后锁定</b> — <b>Sync Scene</b> 之后，查看器会透过第一台有动画的摄像机观察；如果你选择了 <b>Camera Sequencer</b>，则保持在它上面。点击 <b>Default</b> 可恢复自由摄像机。</div>
+  <div class="warn"><b>同步之后</b> — <b>Sync Scene</b> 之后，查看器会透过第一台有动画的摄像机观察；如果你选择了某台摄像机或 <b>Camera Sequencer</b>，则保持在它上面。你移动过的视图保持不变。点击 <b>Default</b> 使用你自己的视图。</div>
 </section>
 
 <!-- ================= PANELS ================= -->
@@ -591,7 +591,7 @@
     <li>点击顶部栏中的 <b>Fullscreen</b>（全屏）。</li>
     <li>按 <kbd>Esc</kbd>，或点击 <b>Exit Fullscreen</b>（退出全屏），即可退出。</li>
   </ol>
-  <div class="tip"><b>快捷键</b> — 所有按键都列在<a href="#hotkeys">快捷键</a>页面上。<kbd>F</kbd> 使所选网格充满视图；未选择任何对象时，则使整个场景充满视图（仅限 Default 摄像机）。</div>
+  <div class="tip"><b>快捷键</b> — 所有按键都列在<a href="#hotkeys">快捷键</a>页面上。<kbd>F</kbd> 使所选网格充满视图；未选择任何对象时，则使整个场景充满视图。</div>
 </section>
 
 <section class="page" id="topbar" data-title="顶部栏" data-group="Panels">
@@ -655,6 +655,8 @@
     <dt>Splat</dt><dd><a href="#splats-window">Splat 窗口</a>。场景中没有 splat 时也可打开，用其中的 <b>Import</b>（导入）导入一个。</dd>
     <dt>Hide Unpinned UI <kbd>Space</kbd></dt><dd>隐藏所有未固定的面板。</dd>
     <dt>Timeline Only <kbd>Ctrl</kbd>+<kbd>Space</kbd></dt><dd>隐藏除一个小型播放栏以外的所有内容。</dd>
+    <dt>All Cameras</dt><dd>显示在查看器中创建的所有摄像机的图标，仅在 Default 视图中。双击图标即可在 <a href="#claude-eyes">Edit camera</a> 中打开该摄像机。</dd>
+    <dt>Current Camera Only</dt><dd>只显示拍摄当前帧的摄像机，与 Camera Sequencer 使用的是同一台。适合小空间里有很多摄像机的情况。</dd>
     <dt>Fullscreen <kbd>F11</kbd></dt><dd>让查看器占满整个屏幕。</dd>
   </dl>
   <h2>Help（帮助）</h2>
@@ -742,7 +744,7 @@
     <dt>双击网格</dt><dd>在 <a href="#materials-panel">材质面板</a>中打开其材质。</dd>
     <dt>底行</dt><dd>统计网格、分组和已选行的数量。</dd>
   </dl>
-  <div class="tip"><b>快捷键</b> — <kbd>H</kbd> 隐藏所选网格，再按一次 <kbd>H</kbd> 将其显示。未选择任何内容时，<kbd>H</kbd> 会显示上次隐藏的网格。<kbd>F</kbd> 将视图对准所选网格（仅限 Default 摄像机）。</div>
+  <div class="tip"><b>快捷键</b> — <kbd>H</kbd> 隐藏所选网格，再按一次 <kbd>H</kbd> 将其显示。未选择任何内容时，<kbd>H</kbd> 会显示上次隐藏的网格。<kbd>F</kbd> 将视图对准所选网格。</div>
   <div class="tip"><b>灯光、FX 和 splat</b> — 灯光、FX 和 splat 需在各自的面板中删除，而不是在大纲中删除。</div>
 </section>
 
@@ -2161,7 +2163,7 @@
     <li>如有需要，可更改堆栈，例如添加成像器或移动图层。</li>
     <li>点击 <b>Send</b>。<i>已发送到工作流</i>出现，节点会以当前堆栈保存这些帧。</li>
   </ol>
-  <p>不进行渲染时，<b>Send</b> 会捕获每个可见图层的当前帧。</p>
+  <p>在渲染之前，<b>Send</b> 呈灰色。如果只要一张图像，用 <kbd>S</kbd> 标记一帧，点击 <b>Render</b>，然后点击 <b>Send</b>。</p>
   <h2>渲染的内容</h2>
   <dl class="opts">
     <dt>范围</dt><dd>范围条内的帧。</dd>
@@ -2629,7 +2631,7 @@
   </dl>
   <h2>暂时还做不到的</h2>
   <ul>
-    <li>没有头发和舌头，眼睛也不会跟随你的视线。</li>
+    <li>没有头发，眼睛也不会跟随你的视线。舌头在你伸出或露出时会动；说话时它停在嘴里。</li>
     <li>眼镜、胡子、挡住嘴的手或侧得很厉害的脸会让读取不太可靠；视频开头没有脸或长时间丢失脸时，AI 代理会告诉你。</li>
   </ul>
   <div class="tip"><b>没有任何东西离开你的电脑</b> — 视频在查看器中由 Google MediaPipe 面部追踪器的自带副本读取，它的使用情况报告已关闭。你的脸只保存在你的条目、配方和项目中。</div>
@@ -2674,7 +2676,7 @@
   <h2>打开方法</h2>
   <ol>
     <li>透过 AI 代理做的摄像机看：在摄像机框里选它，或按 <kbd>C</kbd> 直到轮到它。</li>
-    <li>点击摄像机框旁边的按钮，或按 <kbd>T</kbd>。</li>
+    <li>点击摄像机框旁边的按钮，或按 <kbd>T</kbd>。画面保持你所看到的样子：如果你移动过视图，按 <kbd>S</kbd> 之前它不会成为摄像机的关键帧。</li>
   </ol>
   <p>单独选中 AI 代理做的摄像机，或处于 Camera Sequencer 中它的镜头时，按钮会出现；来自 Maya 的摄像机永远不会被改变。</p>
   <p>Edit camera 是一个专门的地方：所有面板都会消失，它们的按键也不起作用，只留下画面和工具栏。按 <kbd>T</kbd> 或点击工具栏右端的退出图标即可离开：一切恢复原样，停在你所在的帧。</p>
@@ -2721,9 +2723,9 @@
   <p>走和跑也用同样的方式生成；如果人物只是走路或跑步，请使用下面的循环。如果想改用<a href="#mocap">你的动作捕捉</a>，请直接说明。</p>
   <div class="tip"><b>任何内容都不会离开你的电脑</b> — 动作在查看器里，由它自带的模型生成。</div>
   <h2>打开 Edit pose</h2>
-  <p>双击一个会表演的人体模型，它会跳到时间轴上最近的一条线，马上就能摆姿势。和 Edit camera 一样，这是一个专门的地方：所有面板都会消失，它们的按键也不起作用，只留下画面、人物的控制点和骨架，以及工具栏。点击工具栏右端的退出图标即可离开；按 <kbd>T</kbd> 会直接进入 <a href="#claude-eyes">Edit camera</a>（如果当前的摄像机不能在那里编辑，就只是离开）。摄像机保持为你正在看的那台：可以透过镜头的摄像机摆姿势，也可以在 <b>Default</b> 中绕着人物看。</p>
+  <p>双击一个会表演的人体模型。时间轴停留在当前帧：拖动时间轴或按 <kbd>←</kbd> <kbd>→</kbd> 到其中一条线，就能摆姿势。和 Edit camera 一样，这是一个专门的地方：所有面板都会消失，它们的按键也不起作用，只留下画面、人物的控制点和骨架，以及工具栏。点击工具栏右端的退出图标即可离开；按 <kbd>T</kbd> 会直接进入 <a href="#claude-eyes">Edit camera</a>（如果当前的摄像机不能在那里编辑，就只是离开）。摄像机保持为你正在看的那台；在人物名称旁边可以选择另一台摄像机或 <b>Default</b>（<kbd>C</kbd>、<kbd>Shift+C</kbd>）。透过摄像机时，时间轴会同时移动人物和摄像机；在 <b>Default</b> 中只移动人物。</p>
   <p>工具栏底部的细条与 Edit camera 中的一样：显示你选中的控制点和它的按键、这个模式的按键，以及在你按 <kbd>S</kbd> 之前的 <b>Not keyed yet</b>（未设关键帧）。</p>
-  <p>有多个会表演的人物时，点击工具栏左侧的人物名称，按 <kbd>C</kbd>，或双击另一个人物。</p>
+  <p>有多个会表演的人物时，点击工具栏左侧的人物名称，或双击另一个人物。</p>
   <h2>如何摆姿势</h2>
   <p>在人物时间轴的<b>线</b>上摆姿势：这些浅蓝色的线，是 AI 生成动作时所依据的帧。在两条线之间可以观看和播放，但没有控制点。</p>
   <ol>
@@ -2936,7 +2938,7 @@
       </ul>
       <h2>视口</h2>
       <ul>
-        <li><span><kbd>F</kbd></span> 将所选项或整个场景居中显示（Default 摄像机）</li>
+        <li><span><kbd>F</kbd></span> 将所选项或整个场景居中显示</li>
         <li><span><kbd>H</kbd></span> 隐藏或显示所选网格，或开关所选的搭建项目；未选中任何东西时，显示上一次隐藏的网格</li>
         <li><span><kbd>Delete</kbd></span> 删除所选的搭建项目、灯光和 FX（<kbd>Ctrl</kbd>+<kbd>Z</kbd> 可恢复）</li>
         <li><span><kbd>Ctrl</kbd>+点击</span> 将搭建项目或灯光加入选择，或从选择中移除</li>
@@ -2976,8 +2978,9 @@
         <li><span><kbd>←</kbd> <kbd>→</kbd></span> 在 Edit pose 中：上一条线或下一条线</li>
         <li><span><kbd>Shift</kbd>+<kbd>S</kbd></span> 在 Edit pose 中：删除你的关键帧</li>
         <li><span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> 在 Edit pose 中：撤回尚未设关键帧的移动</li>
-        <li><span><kbd>F</kbd></span> 在 Edit pose 中：让画面对准人物（Default 摄像机）</li>
-        <li><span><kbd>C</kbd></span> 在 Edit pose 中：下一个人物</li>
+        <li><span><kbd>F</kbd></span> 在 Edit pose 中：让画面对准人物</li>
+        <li><span><kbd>C</kbd></span> 在 Edit pose 中：下一台摄像机</li>
+<li><span><kbd>Shift+C</kbd></span> 在 Edit pose 中：Default 摄像机</li>
         <li><span><kbd>Space</kbd></span> 在 Edit pose 中：播放或暂停</li>
         <li><span><kbd>T</kbd></span> 在 Edit pose 中：离开，或进入 Edit camera</li>
       </ul>

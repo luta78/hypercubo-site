@@ -505,14 +505,14 @@
     <dt><kbd>Alt</kbd>+middle drag</dt><dd>Pans the view.</dd>
     <dt><kbd>Alt</kbd>+right drag</dt><dd>Dollies in and out.</dd>
     <dt>Wheel</dt><dd>Zooms in and out.</dd>
-    <dt><kbd>F</kbd></dt><dd>Frames the selected mesh, or the whole scene when nothing is selected. Only in the Default camera: a DCC camera, a built camera or the Sequencer keeps its shot.</dd>
+    <dt><kbd>F</kbd></dt><dd>Frames the selected mesh, or the whole scene when nothing is selected.</dd>
   </dl>
   <h2>To look through a Cinema 4D camera</h2>
   <ol>
     <li>Click <b>Cameras ▾</b> and pick a camera. Animated cameras are shown in colour.</li>
-    <li>The view locks to that camera, and orbit is off.</li>
+    <li>The view goes to that camera. Orbit, pan and zoom still work, to look around: the camera itself does not change, and the timeline brings the view back to it.</li>
     <li>Scrub or play the timeline. The camera moves along its animation. Frames outside its animation are red on the timeline.</li>
-    <li>Click <b>Default</b> to unlock the view. The view stays where it is.</li>
+    <li>Click <b>Default</b> for your own view. The view stays where it is.</li>
   </ol>
   <h2>To cut between cameras</h2>
   <ol>
@@ -537,7 +537,7 @@
     <li>Click <b>Resync Cameras</b> in the <a href="#plugin-window">plugin window</a>. The camera moves, field of view and clipping are sent again without the rest of the scene.</li>
   </ol>
   <div class="tip"><b>One camera</b> — when the scene has one camera, the button shows its name and switches straight between that camera and <b>Default</b>. With no camera, the button is greyed out.</div>
-  <div class="warn"><b>Locked after a sync</b> — after <b>Sync Scene</b>, the viewer looks through the first animated camera, or stays on the <b>Camera Sequencer</b> if you picked it. Click <b>Default</b> to get the free camera back.</div>
+  <div class="warn"><b>After a sync</b> — after <b>Sync Scene</b>, the viewer looks through the first animated camera, or stays on the camera or the <b>Camera Sequencer</b> you picked. A view you moved stays where it is. Click <b>Default</b> for your own view.</div>
 </section>
 
 <!-- ================= PANELS ================= -->
@@ -572,7 +572,7 @@
     <li>Click <b>Fullscreen</b> in the top bar.</li>
     <li>Press <kbd>Esc</kbd>, or click <b>Exit Fullscreen</b>, to leave.</li>
   </ol>
-  <div class="tip"><b>Keys</b> — every key is on the <a href="#hotkeys">Hotkeys</a> page. <kbd>F</kbd> frames the selected mesh, or the whole scene when nothing is selected (Default camera only).</div>
+  <div class="tip"><b>Keys</b> — every key is on the <a href="#hotkeys">Hotkeys</a> page. <kbd>F</kbd> frames the selected mesh, or the whole scene when nothing is selected.</div>
 </section>
 
 <section class="page" id="topbar" data-title="Top bar" data-group="Panels">
@@ -637,6 +637,8 @@
     <dt>Splat</dt><dd>The <a href="#splats-window">Splat window</a>, with or without a splat in the scene: with none, its <b>Import</b> brings one in.</dd>
     <dt>Hide Unpinned UI <kbd>Space</kbd></dt><dd>Hides every panel that is not pinned.</dd>
     <dt>Timeline Only <kbd>Ctrl</kbd>+<kbd>Space</kbd></dt><dd>Hides everything except a small play bar.</dd>
+    <dt>All Cameras</dt><dd>Shows an icon for every camera made in the viewer, in the Default view only. Double-click one to open it in <a href="#claude-eyes">Edit camera</a>.</dd>
+    <dt>Current Camera Only</dt><dd>Shows only the camera that films the frame you are on, the same one as in the Camera Sequencer. Good when many cameras stand in a small space.</dd>
     <dt>Fullscreen <kbd>F11</kbd></dt><dd>Fills the screen with the viewer.</dd>
   </dl>
   <h2>Help</h2>
@@ -724,7 +726,7 @@
     <dt>Double-click a mesh</dt><dd>Opens its material in the <a href="#materials-panel">Materials panel</a>.</dd>
     <dt>Bottom line</dt><dd>Counts the meshes, the groups and the selected rows.</dd>
   </dl>
-  <div class="tip"><b>Keys</b> — <kbd>H</kbd> hides the selected meshes, and <kbd>H</kbd> again shows them. With nothing selected, <kbd>H</kbd> shows the meshes it hid last. <kbd>F</kbd> frames the selected mesh (Default camera only).</div>
+  <div class="tip"><b>Keys</b> — <kbd>H</kbd> hides the selected meshes, and <kbd>H</kbd> again shows them. With nothing selected, <kbd>H</kbd> shows the meshes it hid last. <kbd>F</kbd> frames the selected mesh.</div>
   <div class="tip"><b>Lights, FX and splats</b> — you delete lights, FX and splats in their own panels, not in the Outliner.</div>
 </section>
 
@@ -2144,7 +2146,7 @@
     <li>Change the stack if you like, for example add an imager or move a layer.</li>
     <li>Click <b>Send</b>. <i>Sent to workflow</i> appears, and the node holds the frames with the current stack.</li>
   </ol>
-  <p>Without a render, <b>Send</b> captures the current frame of every visible layer.</p>
+  <p><b>Send</b> is greyed until there is a render. For a single image, mark one frame with <kbd>S</kbd>, click <b>Render</b>, then <b>Send</b>.</p>
   <h2>What gets rendered</h2>
   <dl class="opts">
     <dt>Range</dt><dd>The frames inside the range bar.</dd>
@@ -2614,7 +2616,7 @@
   </dl>
   <h2>What it does not do yet</h2>
   <ul>
-    <li>No hair, no tongue, and the eyes do not follow where you look.</li>
+    <li>No hair, and the eyes do not follow where you look. The tongue moves when you stick it out or show it; while you talk it rests in the mouth.</li>
     <li>Glasses, a beard, a hand over the mouth or a face turned far to the side make the reading less sure; the AI agent tells you when a video has no face at its start or loses it for long.</li>
   </ul>
   <div class="tip"><b>Nothing leaves your computer</b> — the video is read in the viewer, by its own copy of Google's MediaPipe face tracker, with its usage reporting switched off. Your face is kept only in your items, recipes and projects.</div>
@@ -2659,7 +2661,7 @@
   <h2>To open it</h2>
   <ol>
     <li>Look through a camera the AI agent made: pick it in the camera box, or press <kbd>C</kbd> until it is the one.</li>
-    <li>Click the button next to the camera box, or press <kbd>T</kbd>.</li>
+    <li>Click the button next to the camera box, or press <kbd>T</kbd>. The picture stays as you see it: if you had moved the view, it is not the camera's key until you press <kbd>S</kbd>.</li>
   </ol>
   <p>The button shows only on a camera the AI agent made, picked on its own or as a cut of the Camera Sequencer; your cameras from Cinema 4D are never changed.</p>
   <p>Edit camera is a place of its own: every panel goes away and their keys sleep; only the picture and the dock stay. Press <kbd>T</kbd> or click the exit icon at the right end of the dock to leave: everything comes back as it was, on the frame you are on.</p>
@@ -2706,9 +2708,9 @@
   <p>Walks and runs are made the same way; for a person who only walks or runs, use the cycles below. To use one of <a href="#mocap">your captures</a> instead, say so.</p>
   <div class="tip"><b>Nothing leaves your computer</b> — the motion is made in the viewer, by its own copy of the model.</div>
   <h2>To open Edit pose</h2>
-  <p>Double-click a mannequin that acts: it goes to the nearest line of its timeline, ready to pose. Like Edit camera, it is a place of its own: every panel goes away and their keys sleep; only the picture, the figure's handles and skeleton, and the dock stay. Click the exit icon at the right end of the dock to leave; <kbd>T</kbd> goes straight to <a href="#claude-eyes">Edit camera</a> (or just leaves, when the camera you look through cannot be edited there). The camera stays the one you look through: pose through the shot camera, or on <b>Default</b> to walk round the figure.</p>
+  <p>Double-click a mannequin that acts. The timeline stays on its frame: scrub, or press <kbd>←</kbd> <kbd>→</kbd>, to one of its lines to pose. Like Edit camera, it is a place of its own: every panel goes away and their keys sleep; only the picture, the figure's handles and skeleton, and the dock stay. Click the exit icon at the right end of the dock to leave; <kbd>T</kbd> goes straight to <a href="#claude-eyes">Edit camera</a> (or just leaves, when the camera you look through cannot be edited there). The camera stays the one you look through, and beside the figure's name you can pick another one or <b>Default</b> (<kbd>C</kbd>, <kbd>Shift+C</kbd>). Through a camera the timeline moves the figure and the camera; on <b>Default</b> it moves only the figure.</p>
   <p>The slim bar along the bottom of the dock works as in Edit camera: the handle you picked and its keys, the keys of the mode, and <b>Not keyed yet</b> until you press <kbd>S</kbd>.</p>
-  <p>With several acting figures, click the figure's name at the left of the dock, press <kbd>C</kbd>, or double-click another one.</p>
+  <p>With several acting figures, click the figure's name at the left of the dock, or double-click another one.</p>
   <h2>To pose a figure</h2>
   <p>You pose a figure on the <b>lines</b> of its timeline: the frames the AI made the motion from, in light blue. Between two lines you can look and play, but there are no handles.</p>
   <ol>
@@ -2930,7 +2932,7 @@
       </ul>
       <h2>Viewport</h2>
       <ul>
-        <li><span><kbd>F</kbd></span> Frame the selection or the scene (Default camera)</li>
+        <li><span><kbd>F</kbd></span> Frame the selection or the scene</li>
         <li><span><kbd>H</kbd></span> Hide or show the selected meshes, or switch the selected built items off and on; with nothing selected, show the ones hidden last</li>
         <li><span><kbd>Delete</kbd></span> Delete the selected built items, lights and FX (<kbd>Ctrl</kbd>+<kbd>Z</kbd> brings them back)</li>
         <li><span><kbd>Ctrl</kbd>+click</span> Add a built item or a light to the selection, or take it out</li>
@@ -2970,8 +2972,9 @@
         <li><span><kbd>←</kbd> <kbd>→</kbd></span> In Edit pose: the previous or next pose</li>
         <li><span><kbd>Shift</kbd>+<kbd>S</kbd></span> In Edit pose: remove your key</li>
         <li><span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> In Edit pose: take back a move you have not keyed yet</li>
-        <li><span><kbd>F</kbd></span> In Edit pose: frame the figure (Default camera)</li>
-        <li><span><kbd>C</kbd></span> In Edit pose: the next figure</li>
+        <li><span><kbd>F</kbd></span> In Edit pose: frame the figure</li>
+        <li><span><kbd>C</kbd></span> In Edit pose: the next camera</li>
+<li><span><kbd>Shift+C</kbd></span> In Edit pose: the Default camera</li>
         <li><span><kbd>Space</kbd></span> In Edit pose: play or pause</li>
         <li><span><kbd>T</kbd></span> In Edit pose: leave, or go to Edit camera</li>
       </ul>

@@ -253,6 +253,7 @@
       <li><a href="#mocap">Your motion captures</a></li>
       <li><a href="#heads">Heads and face capture</a></li>
       <li><a href="#blender-models">Models made in Blender</a></li>
+      <li><a href="#models">Your own and downloaded models</a></li>
       <li><a href="#claude-eyes">Edit camera</a></li>
       <li><a href="#edit-pose">Mannequins that act</a></li>
       <li><a href="#path-dots">Paths you can drag</a></li>
@@ -2417,8 +2418,9 @@
   <h2>What the AI agent can build</h2>
   <p>The AI agent builds around your scene to fill the set, as finished as you ask: plain grey shapes when you only want the layout, or with materials and lights when you want more. Either way, they show the video model the layout, the size and the depth of your shot.</p>
   <dl class="opts">
-    <dt>Places</dt><dd>A street, an alley, a room, a warehouse, a bridge, a harbour, rooftops. A real place from its address: the AI agent looks the street up on OpenStreetMap and builds its buildings at their real heights, the streets with kerbs and the trees, in grey. The AI agent does the looking up itself, online; CUB◇ never goes on the internet.</dd>
+    <dt>Places</dt><dd>A street, an alley, a room, a warehouse, a bridge, a harbour, rooftops. A real place from its address: the AI agent looks the street up on OpenStreetMap and builds its buildings at their real heights, the streets with kerbs and the trees, in grey. The AI agent does the looking up itself, online; CUB◇ does not go online for this.</dd>
     <dt>Things</dt><dd>Buildings, walls, furniture, benches, signs, trees. Trees are real textured trees whose leaves sway in the wind; ask for simple or block trees when you only want their shape. Far trees are drawn with less detail, so a whole forest stays light. Street lamps, lit windows and neon signs that really light what is around them, hundreds at a time; these small lights cast no shadows.</dd>
+    <dt>Finished models</dt><dd>Your own <code>.glb</code> files, or models from the internet: "find me a sofa", "put my motorcycle by the door". See <a href="#models">Your own and downloaded models</a>.</dd>
     <dt>Life</dt><dd>People who walk, stand in groups, sit, run, fall or fight, many of them moving like real people because their walks and falls were captured from real performers; crowds; cars and buses that drive past; dogs, cats, birds, horses, fish and many more animals, alone or in herds, flocks and schools of hundreds. Your own motion captures, played on two mannequins: see <a href="#mocap">Your motion captures</a>; or mannequins that act from key poses, which you can fix by hand: see <a href="#edit-pose">Mannequins that act</a>.</dd>
     <dt>Wind</dt><dd>Flags and washing that move, leaves blowing across the street.</dd>
     <dt>Falls and crashes</dt><dd>Things that fall, roll, bounce and pile up for real: a ball your truck knocks away, boxes that tumble, rubble that lands in a heap, rocks dropped so they lie naturally, hundreds of pieces at once. Things joined together swing and hang: a door on its hinges, a swing, a chain. A person can go limp from a chosen frame and fall like a real body. The motion is worked out once when the AI agent builds and plays back the same every time you scrub. Your own objects take part through hidden stand-in shapes that follow their animation; they never move and are never changed.</dd>
@@ -2653,6 +2655,55 @@
   <p>Characters and other organic shapes are still hard for the AI agent; props, furniture, vehicles and architecture work best.</p>
   <div class="warn"><b>Blender has your rights on this computer</b> — while the AI agent's code runs there, it cannot go online, start programs or write outside the models folder. These are safeguards against mistakes, not a locked box: leave the switch off when you do not use it.</div>
 </section>
+<section class="page" id="models" data-title="Your own and downloaded models" data-group="AI agent">
+  <div class="crumb">AI agent</div>
+  <h1>Your own and downloaded models</h1>
+  <p class="lead">You can put finished 3D models in your shot: <code>.glb</code> files of your own, or models your AI agent finds on the internet when you ask for one. They come with their textures and their animation.</p>
+  <h2>To use your own models</h2>
+  <ol>
+    <li>Put your <code>.glb</code> files in the folder <code>cub/models</code> in ComfyUI's user folder (<code>ComfyUI/user/default/cub/models</code> in most installs).</li>
+    <li>Open the viewer, then ask your AI agent: "show my 3D models". They appear in the chat as pictures.</li>
+    <li>Click the one you want, or write its name, and say where it goes: "next to the car, 1.1 m high".</li>
+  </ol>
+  <p>Only <code>.glb</code> files are read. Export a model as one <code>.glb</code> with its textures inside.</p>
+  <h2>To find a model on the internet</h2>
+  <ol>
+    <li>Ask for it in a few words: "find me a sofa on Horrd".</li>
+    <li>Click a picture in the chat. If your app shows no pictures to click, answer with the number.</li>
+    <li>The AI agent downloads that one model and places it in your scene.</li>
+  </ol>
+  <figure><img src="../common/img/models-window.webp" alt="Models from Horrd shown as pictures in the chat" style="max-width:none;width:560px"><figcaption>Models from Horrd in the chat. The line above the pictures switches the site.</figcaption></figure>
+  <dl class="opts">
+    <dt>Horrd</dt><dd>About 1,400 realistic things to furnish a set: furniture, kitchen, food, lamps, plants, things for shops and streets. They arrive in real size. No account.</dd>
+    <dt>Polyfork</dt><dd>Simple, light models in a low-poly style, also vehicles, buildings and characters. They arrive in real size. No account.</dd>
+  </dl>
+  <p>The search goes online only when you ask for a model. The AI agent tells you which site a model comes from and, where the site names them, its author and licence. Whether it fits your work, and the credit it may need, is up to you.</p>
+  <h2>How detailed a model is</h2>
+  <p>Models from the internet are often far heavier than a shot needs. CUB◇ makes each one light by itself, so that many fit in one scene:</p>
+  <dl class="opts">
+    <dt>Normal</dt><dd>About 15,000 triangles, a scanned object about 30,000, with small textures. Right for most shots.</dd>
+    <dt>Close-up</dt><dd>Say "it is for a close-up": up to 150,000 triangles and larger textures.</dd>
+    <dt>4K textures</dt><dd>Say "with 4K textures". They need much more graphics memory: ask for them only where you see the difference.</dd>
+  </dl>
+  <p>The first time, this takes from a few seconds to half a minute. After that the light version is kept. Your own files are never changed. A downloaded model is kept in the models folder in its light version, so the folder stays small; for a close-up later it is downloaded again.</p>
+  <h2>In the scene</h2>
+  <dl class="opts">
+    <dt>Place and size</dt><dd>Click the model and move it with <kbd>W</kbd>, turn it with <kbd>E</kbd>, scale it with <kbd>R</kbd>, or ask: "turn it to the camera", "make it 2 m high". If a model from another site comes in the wrong size, say how high it is in real life.</dd>
+    <dt>Animation</dt><dd>A model with animations plays the first one along your timeline. Ask for another by name: "let the wolf walk". For a model that walks on the spot, ask the AI agent to move it along.</dd>
+    <dt>Parts</dt><dd>"Leave out the stand" hides a part the file names, such as a display stand or a ground plate.</dd>
+    <dt>Materials</dt><dd>Drop a <a href="#library">Library</a> material on a part, or ask for another colour.</dd>
+    <dt>Render passes</dt><dd>Models show in every <a href="#passes">pass</a> and in <a href="#path-tracing">path tracing</a>, and cast shadows.</dd>
+    <dt>Projects</dt><dd>A saved project keeps its own copy of every model in it, so it opens on another computer.</dd>
+  </dl>
+  <h2>When something is missing</h2>
+  <ul>
+    <li><b>A model is refused</b> The AI agent says why: the file is damaged, needs other files beside it, or is far too heavy. Look for a simpler version.</li>
+    <li><b>A small part is gone</b> Making a model light can drop tiny details. Ask for the model as a close-up.</li>
+    <li><b>No pictures in the chat</b> Open the viewer in ComfyUI: it makes the pictures of your own models.</li>
+  </ul>
+  <div class="tip"><b>Many of the same</b> — copies cost little: ask for twenty chairs of one kind rather than twenty different ones.</div>
+</section>
+
 <section class="page" id="claude-eyes" data-title="Edit camera" data-group="AI agent">
   <div class="crumb">AI agent</div>
   <h1>Edit camera</h1>
@@ -3086,6 +3137,18 @@
 <b>Usage:</b> decodes <code>EXT_meshopt_compression</code> geometry in imported glTF/GLB
 </li><li>
 <b>Bundled file:</b> <code>web/lib/meshopt_decoder.js</code>
+</li></ul>
+<h3>Draco (decoder)</h3>
+<ul><li>
+<b>License:</b> Apache License 2.0
+</li><li>
+<b>Copyright:</b> (c) The Draco Authors (Google)
+</li><li>
+<b>Repository:</b> <a href="https://github.com/google/draco" target="_blank" rel="noopener">https://github.com/google/draco</a>
+</li><li>
+<b>Usage:</b> decodes <code>KHR_draco_mesh_compression</code> geometry in the user's own GLB models
+</li><li>
+<b>Bundled files:</b> <code>web/lib/draco/draco_wasm_wrapper_gltf.js</code>, <code>web/lib/draco/draco_decoder_gltf.wasm</code>
 </li></ul>
 <h3>KTX2 / Basis Universal transcoder</h3>
 <ul><li>

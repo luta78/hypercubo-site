@@ -253,6 +253,7 @@
       <li><a href="#mocap">你自己的动作捕捉</a></li>
       <li><a href="#heads">头部与面部捕捉</a></li>
       <li><a href="#blender-models">在 Blender 中制作的模型</a></li>
+      <li><a href="#models">自己的模型和下载的模型</a></li>
       <li><a href="#claude-eyes">Edit camera</a></li>
       <li><a href="#edit-pose">会表演的人体模型</a></li>
       <li><a href="#path-dots">可以拖动的路径</a></li>
@@ -2415,8 +2416,9 @@
   <h2>AI 代理能搭建什么</h2>
   <p>AI 代理会在你的场景周围搭建东西来填满布景，完成度随你要求：只想要布局时是朴素的灰色形体，想要更多时则带上材质和灯光。无论哪种，它们都向视频模型展示镜头的布局、大小和纵深。</p>
   <dl class="opts">
-    <dt>场所</dt><dd>街道、小巷、房间、仓库、桥、港口、屋顶。也可以根据地址搭建真实的地点：AI 代理在 OpenStreetMap 上查找这条街，按真实高度搭建其中的建筑，以及带路缘的街道和树木，均为灰色。查找由 AI 代理自己在线完成；CUB◇ 从不访问互联网。</dd>
+    <dt>场所</dt><dd>街道、小巷、房间、仓库、桥、港口、屋顶。也可以根据地址搭建真实的地点：AI 代理在 OpenStreetMap 上查找这条街，按真实高度搭建其中的建筑，以及带路缘的街道和树木，均为灰色。查找由 AI 代理自己在线完成；CUB◇ 不会为此访问互联网。</dd>
     <dt>物件</dt><dd>建筑、墙、家具、长椅、招牌、树。树是带贴图的真实树木，叶子随风摆动；只需要形状时，请说“简单的树”或“方块树”。远处的树以较少的细节绘制，所以整片森林也很轻。路灯、亮着的窗户和霓虹招牌能真正照亮周围的东西，一次可达数百个；这些小光源不投射阴影。</dd>
+    <dt>现成的模型</dt><dd>自己的 <code>.glb</code> 文件，或互联网上的模型：“帮我找一张沙发”“把我的摩托车放在门边”。参见<a href="#models">自己的模型和下载的模型</a>。</dd>
     <dt>生气</dt><dd>走路、成群站着、坐着、奔跑、摔倒或打斗的人，其中许多人的动作像真人一样，因为他们的走路和摔倒动作是从真实表演者身上捕捉的；人群；驶过的汽车和公交车；狗、猫、鸟、马、鱼以及更多动物，可以单独出现，也可以成群结队，多达数百只。你自己的动作捕捉也能用两个人体模型播放：参见<a href="#mocap">你自己的动作捕捉</a>。</dd>
     <dt>风</dt><dd>飘动的旗帜和晾晒的衣物，吹过街道的落叶。</dd>
     <dt>坠落与撞击</dt><dd>真实地坠落、滚动、弹跳并堆积的东西：被你的卡车撞飞的球、翻倒的箱子、落成一堆的碎石、自然落定的石块，一次可达数百块。连在一起的东西会摆动和悬挂：铰链上的门、秋千、锁链。人可以从选定的帧开始瘫软，像真实的身体一样倒下。运动在 AI 代理搭建时计算一次，之后每次拖动时间轴都完全相同地播放。你自己的物体通过跟随其动画的隐藏替身形状参与其中；它们本身从不被移动或更改。</dd>
@@ -2650,6 +2652,55 @@
   <p>角色等有机形状对 AI 代理来说仍然很难；道具、家具、车辆和建筑效果最好。</p>
   <div class="warn"><b>Blender 在这台电脑上拥有你的权限</b> — 当 AI 代理的代码在其中运行时，它不能联网、不能启动程序，也不能在模型文件夹之外写入。这些是防止失误的保护措施，而不是一个封闭的盒子：不用时请关闭开关。</div>
 </section>
+<section class="page" id="models" data-title="自己的模型和下载的模型" data-group="AI agent">
+  <div class="crumb">AI agent</div>
+  <h1>自己的模型和下载的模型</h1>
+  <p class="lead">你可以把现成的 3D 模型放进镜头：自己的 <code>.glb</code> 文件，或者在你提出要求时由 AI 代理在互联网上找到的模型。贴图和动画会一起带进来。</p>
+  <h2>使用自己的模型</h2>
+  <ol>
+    <li>把 <code>.glb</code> 文件放进 ComfyUI 用户文件夹的 <code>cub/models</code>（大多数安装为 <code>ComfyUI/user/default/cub/models</code>）。</li>
+    <li>打开查看器，然后对 AI 代理说：“显示我的 3D 模型”。它们会以图片的形式出现在对话中。</li>
+    <li>点击你要的那个，或写出它的名字，并说明放在哪里：“放在车旁边，高 1.1 米”。</li>
+  </ol>
+  <p>只能读取 <code>.glb</code> 文件。请把模型导出为一个包含贴图的 <code>.glb</code>。</p>
+  <h2>在互联网上查找模型</h2>
+  <ol>
+    <li>用几个词提出要求：“在 Horrd 上帮我找一张沙发”。</li>
+    <li>点击对话中的图片。如果你的应用不显示可点击的图片，请用编号回答。</li>
+    <li>AI 代理只下载这一个模型，并把它放进你的场景。</li>
+  </ol>
+  <figure><img src="../../common/img/models-window.webp" alt="对话中以图片显示的 Horrd 模型" style="max-width:none;width:560px"><figcaption>对话中的 Horrd 模型。图片上方的一行用来切换网站。</figcaption></figure>
+  <dl class="opts">
+    <dt>Horrd</dt><dd>约 1,400 件用来布置场景的写实物品：家具、厨房、食物、灯具、植物、商店和街道用品。以真实尺寸导入。无需账号。</dd>
+    <dt>Polyfork</dt><dd>简单、轻量的低多边形风格模型，也有车辆、建筑和角色。以真实尺寸导入。无需账号。</dd>
+  </dl>
+  <p>只有在你要求模型时，搜索才会联网。AI 代理会告诉你模型来自哪个网站；如果网站写明，也会告诉你作者和许可。是否适合你的作品、是否需要署名，由你自己决定。</p>
+  <h2>模型的精细程度</h2>
+  <p>互联网上的模型往往比镜头所需的重得多。CUB◇ 会自动减轻每个模型，让一个场景能放下很多：</p>
+  <dl class="opts">
+    <dt>普通</dt><dd>约 15,000 个三角面（扫描的物体约 30,000 个），贴图较小。适合大多数镜头。</dd>
+    <dt>特写</dt><dd>说“这是用于特写的”：最多 150,000 个三角面，贴图更大。</dd>
+    <dt>4K 贴图</dt><dd>说“用 4K 贴图”。它们占用的显存多得多，只在看得出差别的地方使用。</dd>
+  </dl>
+  <p>第一次需要几秒到半分钟，之后会保留轻量版本。你自己的文件绝不会被改动。下载的模型以轻量版本保存在模型文件夹中，所以文件夹不会变得很大；以后要用于特写时会重新下载。</p>
+  <h2>在场景中</h2>
+  <dl class="opts">
+    <dt>位置和大小</dt><dd>点击模型，用 <kbd>W</kbd> 移动，用 <kbd>E</kbd> 旋转，用 <kbd>R</kbd> 缩放，或者直接提出要求：“把它转向镜头”“改成 2 米高”。如果模型的大小不对，请说出它在现实中的高度。</dd>
+    <dt>动画</dt><dd>带动画的模型会沿着时间轴播放第一个动画。用名字要求其他动画：“让狼走起来”。对于原地踏步的模型，请让 AI 代理带它向前移动。</dd>
+    <dt>部件</dt><dd>“去掉底座”会隐藏文件中有名字的部件，例如展示底座或地面板。</dd>
+    <dt>材质</dt><dd>把 <a href="#library">Library</a> 材质拖放到部件上，或要求换一种颜色。</dd>
+    <dt>渲染通道</dt><dd>模型会出现在每个<a href="#passes">通道</a>和<a href="#path-tracing">路径追踪</a>中，并投下阴影。</dd>
+    <dt>项目</dt><dd>保存的项目会各自保存其中每个模型的副本，因此在另一台电脑上也能打开。</dd>
+  </dl>
+  <h2>缺少东西时</h2>
+  <ul>
+    <li><b>模型被拒绝</b> AI 代理会说明原因：文件损坏、需要旁边的其他文件，或者太重。请找一个更简单的版本。</li>
+    <li><b>少了一个小部件</b> 减轻模型时，很小的细节可能会丢失。请要求用于特写的版本。</li>
+    <li><b>对话中没有图片</b> 请在 ComfyUI 中打开查看器：你自己模型的图片由它生成。</li>
+  </ul>
+  <div class="tip"><b>同一种放很多</b> — 副本的开销很小：要二十把同样的椅子，比二十把不同的椅子更轻。</div>
+</section>
+
 <section class="page" id="claude-eyes" data-title="Edit camera" data-group="AI agent">
   <div class="crumb">AI agent</div>
   <h1>Edit camera</h1>
@@ -3080,6 +3131,18 @@
 <b>Usage:</b> decodes <code>EXT_meshopt_compression</code> geometry in imported glTF/GLB
 </li><li>
 <b>Bundled file:</b> <code>web/lib/meshopt_decoder.js</code>
+</li></ul>
+<h3>Draco (decoder)</h3>
+<ul><li>
+<b>License:</b> Apache License 2.0
+</li><li>
+<b>Copyright:</b> (c) The Draco Authors (Google)
+</li><li>
+<b>Repository:</b> <a href="https://github.com/google/draco" target="_blank" rel="noopener">https://github.com/google/draco</a>
+</li><li>
+<b>Usage:</b> decodes <code>KHR_draco_mesh_compression</code> geometry in the user's own GLB models
+</li><li>
+<b>Bundled files:</b> <code>web/lib/draco/draco_wasm_wrapper_gltf.js</code>, <code>web/lib/draco/draco_decoder_gltf.wasm</code>
 </li></ul>
 <h3>KTX2 / Basis Universal transcoder</h3>
 <ul><li>

@@ -252,6 +252,7 @@
       <li><a href="#mocap">내 모션 캡처</a></li>
       <li><a href="#heads">머리와 얼굴 캡처</a></li>
       <li><a href="#blender-models">Blender로 만든 모델</a></li>
+      <li><a href="#models">내 모델과 내려받은 모델</a></li>
       <li><a href="#claude-eyes">Edit camera</a></li>
       <li><a href="#edit-pose">연기하는 마네킹</a></li>
       <li><a href="#path-dots">드래그할 수 있는 경로</a></li>
@@ -2374,8 +2375,9 @@
   <h2>AI 에이전트가 만들 수 있는 것</h2>
   <p>AI 에이전트는 장면 주위를 빌드해 세트를 채우며, 원하는 만큼 완성도를 높입니다: 레이아웃만 필요하면 단순한 회색 형태로, 더 원하면 머티리얼과 조명까지. 어느 쪽이든 영상 모델에 샷의 레이아웃, 크기, 깊이를 보여 줍니다.</p>
   <dl class="opts">
-    <dt>장소</dt><dd>거리, 골목, 방, 창고, 다리, 항구, 옥상. 주소로 찾은 실제 장소: AI 에이전트가 OpenStreetMap에서 그 거리를 찾아, 건물은 실제 높이로, 거리는 연석과 함께, 나무까지 회색으로 빌드합니다. 검색은 AI 에이전트가 직접 온라인에서 합니다. CUB◇는 인터넷에 접속하지 않습니다.</dd>
+    <dt>장소</dt><dd>거리, 골목, 방, 창고, 다리, 항구, 옥상. 주소로 찾은 실제 장소: AI 에이전트가 OpenStreetMap에서 그 거리를 찾아, 건물은 실제 높이로, 거리는 연석과 함께, 나무까지 회색으로 빌드합니다. 검색은 AI 에이전트가 직접 온라인에서 합니다. CUB◇는 이를 위해 인터넷에 접속하지 않습니다.</dd>
     <dt>사물</dt><dd>건물, 벽, 가구, 벤치, 간판, 나무. 나무는 잎이 바람에 흔들리는, 텍스처가 입혀진 실제 같은 나무입니다. 형태만 필요하면 "단순한 나무"나 "블록 나무"를 요청하세요. 멀리 있는 나무는 디테일을 줄여 그리므로 숲 하나도 가볍게 돌아갑니다. 주변을 실제로 비추는 가로등, 불 켜진 창문, 네온사인을 한 번에 수백 개까지. 이 작은 조명들은 그림자를 드리우지 않습니다.</dd>
+    <dt>완성된 모델</dt><dd>직접 가진 <code>.glb</code> 파일이나 인터넷의 모델: "소파를 찾아 줘", "내 오토바이를 문 옆에 놓아 줘". <a href="#models">내 모델과 내려받은 모델</a> 항목을 보세요.</dd>
     <dt>생명</dt><dd>걷고, 무리 지어 서 있고, 앉고, 뛰고, 넘어지거나 싸우는 사람들. 걸음걸이와 넘어지는 동작을 실제 연기자에게서 캡처했기 때문에 많은 사람이 실제 사람처럼 움직입니다. 군중, 지나가는 자동차와 버스, 개, 고양이, 새, 말, 물고기 등 여러 동물을 한 마리씩, 또는 수백 마리의 짐승 무리, 새 떼, 물고기 떼로. 여러분의 모션 캡처도 마네킹 두 개로 재생합니다: <a href="#mocap">내 모션 캡처</a>를 참고하세요.</dd>
     <dt>바람</dt><dd>펄럭이는 깃발과 빨래, 거리를 날리는 낙엽.</dd>
     <dt>낙하와 충돌</dt><dd>실제로 떨어지고, 구르고, 튀고, 쌓이는 것들: 트럭이 쳐 내는 공, 무너지는 상자, 무더기로 쌓이는 잔해, 자연스럽게 자리 잡도록 떨어뜨린 바위, 한 번에 수백 개의 조각. 서로 연결된 것은 흔들리고 매달립니다: 경첩에 달린 문, 그네, 사슬. 사람은 정한 프레임부터 힘이 빠져 실제 몸처럼 쓰러질 수 있습니다. 움직임은 AI 에이전트가 빌드할 때 한 번 계산되고, 스크럽할 때마다 똑같이 재생됩니다. 여러분의 오브젝트는 그 애니메이션을 따라가는 보이지 않는 대체 도형으로 참여하며, 오브젝트 자체는 움직이거나 바뀌지 않습니다.</dd>
@@ -2609,6 +2611,55 @@
   <p>캐릭터 같은 유기적인 형태는 아직 AI 에이전트에게 어렵고, 소품, 가구, 탈것, 건축이 가장 잘 됩니다.</p>
   <div class="warn"><b>Blender는 이 컴퓨터에서 여러분의 권한을 가집니다</b> — AI 에이전트의 코드가 그 안에서 실행되는 동안에는 인터넷 연결, 프로그램 실행, 모델 폴더 밖에 쓰기를 할 수 없습니다. 이는 실수를 막는 안전장치이지 잠긴 상자가 아닙니다. 쓰지 않을 때는 스위치를 꺼 두세요.</div>
 </section>
+<section class="page" id="models" data-title="내 모델과 내려받은 모델" data-group="AI agent">
+  <div class="crumb">AI agent</div>
+  <h1>내 모델과 내려받은 모델</h1>
+  <p class="lead">완성된 3D 모델을 샷에 놓을 수 있습니다. 직접 가진 <code>.glb</code> 파일도, 요청할 때 AI 에이전트가 인터넷에서 찾는 모델도 됩니다. 텍스처와 애니메이션도 함께 들어옵니다.</p>
+  <h2>내 모델을 쓰려면</h2>
+  <ol>
+    <li><code>.glb</code> 파일을 ComfyUI 사용자 폴더의 <code>cub/models</code>(대부분의 설치에서는 <code>ComfyUI/user/default/cub/models</code>)에 넣습니다.</li>
+    <li>뷰어를 열고 AI 에이전트에게 요청합니다: "내 3D 모델을 보여 줘". 채팅에 그림으로 나타납니다.</li>
+    <li>원하는 것을 클릭하거나 이름을 쓰고, 놓을 곳을 말합니다: "차 옆에, 높이 1.1 m로".</li>
+  </ol>
+  <p><code>.glb</code> 파일만 읽습니다. 텍스처를 안에 넣은 하나의 <code>.glb</code>로 내보내세요.</p>
+  <h2>인터넷에서 모델을 찾으려면</h2>
+  <ol>
+    <li>짧은 말로 요청합니다: "Horrd에서 소파를 찾아 줘".</li>
+    <li>채팅의 그림을 클릭합니다. 클릭할 그림이 나오지 않는 앱에서는 번호로 답하세요.</li>
+    <li>AI 에이전트가 그 모델 하나만 내려받아 장면에 놓습니다.</li>
+  </ol>
+  <figure><img src="../../common/img/models-window.webp" alt="채팅에 그림으로 나타난 Horrd 모델" style="max-width:none;width:560px"><figcaption>채팅에 나타난 Horrd 모델. 그림 위의 줄에서 사이트를 바꿉니다.</figcaption></figure>
+  <dl class="opts">
+    <dt>Horrd</dt><dd>세트를 꾸밀 사실적인 물건 약 1,400개: 가구, 주방, 음식, 램프, 식물, 가게와 거리의 물건. 실제 크기로 들어옵니다. 계정이 필요 없습니다.</dd>
+    <dt>Polyfork</dt><dd>단순하고 가벼운 로우 폴리 스타일의 모델로, 탈것, 건물, 캐릭터도 있습니다. 실제 크기로 들어옵니다. 계정이 필요 없습니다.</dd>
+  </dl>
+  <p>검색은 모델을 요청할 때만 인터넷에 접속합니다. AI 에이전트는 모델이 어느 사이트에서 왔는지, 사이트에 적혀 있으면 만든 사람과 라이선스도 알려 줍니다. 작업에 써도 되는지, 출처 표시가 필요한지는 여러분이 판단합니다.</p>
+  <h2>모델의 세밀함</h2>
+  <p>인터넷의 모델은 샷에 필요한 것보다 훨씬 무거울 때가 많습니다. CUB◇는 한 장면에 많이 놓을 수 있도록 모델을 자동으로 가볍게 만듭니다.</p>
+  <dl class="opts">
+    <dt>보통</dt><dd>삼각형 약 15,000개(스캔한 물건은 약 30,000개)와 작은 텍스처. 대부분의 샷에 알맞습니다.</dd>
+    <dt>클로즈업</dt><dd>"클로즈업용이야"라고 말하면 삼각형 최대 150,000개와 더 큰 텍스처를 씁니다.</dd>
+    <dt>4K 텍스처</dt><dd>"4K 텍스처로"라고 말합니다. 그래픽 메모리를 훨씬 많이 쓰므로 차이가 보이는 곳에만 요청하세요.</dd>
+  </dl>
+  <p>처음 한 번은 몇 초에서 30초쯤 걸리고, 그 뒤에는 가벼운 버전이 보관됩니다. 여러분의 파일은 절대 바뀌지 않습니다. 내려받은 모델은 가벼운 버전으로 모델 폴더에 남으므로 폴더가 커지지 않습니다. 나중에 클로즈업에 쓰면 다시 내려받습니다.</p>
+  <h2>장면에서</h2>
+  <dl class="opts">
+    <dt>위치와 크기</dt><dd>모델을 클릭하고 <kbd>W</kbd>로 옮기고, <kbd>E</kbd>로 돌리고, <kbd>R</kbd>로 크기를 바꿉니다. 요청해도 됩니다: "카메라 쪽으로 돌려 줘", "높이를 2 m로 해 줘". 크기가 맞지 않는 모델은 실제 높이를 알려 주세요.</dd>
+    <dt>애니메이션</dt><dd>애니메이션이 있는 모델은 첫 번째 동작을 타임라인에 맞춰 재생합니다. 다른 동작은 이름으로 요청합니다: "늑대를 걷게 해 줘". 제자리에서 걷는 모델은 앞으로 나아가게 해 달라고 하세요.</dd>
+    <dt>부분</dt><dd>"받침대는 빼 줘"라고 하면 받침대나 바닥판처럼 파일에 이름이 있는 부분을 숨깁니다.</dd>
+    <dt>머티리얼</dt><dd>부분에 <a href="#library">Library</a> 머티리얼을 놓거나 다른 색을 요청합니다.</dd>
+    <dt>렌더 패스</dt><dd>모델은 모든 <a href="#passes">패스</a>와 <a href="#path-tracing">패스 트레이싱</a>에 나타나고 그림자도 드리웁니다.</dd>
+    <dt>프로젝트</dt><dd>저장한 프로젝트는 안에 든 모델의 사본을 각자 가지고 있으므로 다른 컴퓨터에서도 열립니다.</dd>
+  </dl>
+  <h2>무언가 빠졌을 때</h2>
+  <ul>
+    <li><b>모델이 거부됨</b> AI 에이전트가 이유를 알려 줍니다. 파일이 손상되었거나, 다른 파일이 필요하거나, 너무 무거운 경우입니다. 더 단순한 버전을 찾아보세요.</li>
+    <li><b>작은 부분이 없음</b> 가볍게 만들 때 아주 작은 부분이 사라질 수 있습니다. 클로즈업용으로 요청하세요.</li>
+    <li><b>채팅에 그림이 없음</b> ComfyUI에서 뷰어를 여세요. 내 모델의 그림은 뷰어가 만듭니다.</li>
+  </ul>
+  <div class="tip"><b>같은 것을 여러 개</b> — 복사본은 부담이 적습니다. 서로 다른 의자 스무 개보다 같은 의자 스무 개가 가볍습니다.</div>
+</section>
+
 <section class="page" id="claude-eyes" data-title="Edit camera" data-group="AI agent">
   <div class="crumb">AI agent</div>
   <h1>Edit camera</h1>
@@ -3039,6 +3090,18 @@
 <b>Usage:</b> decodes <code>EXT_meshopt_compression</code> geometry in imported glTF/GLB
 </li><li>
 <b>Bundled file:</b> <code>web/lib/meshopt_decoder.js</code>
+</li></ul>
+<h3>Draco (decoder)</h3>
+<ul><li>
+<b>License:</b> Apache License 2.0
+</li><li>
+<b>Copyright:</b> (c) The Draco Authors (Google)
+</li><li>
+<b>Repository:</b> <a href="https://github.com/google/draco" target="_blank" rel="noopener">https://github.com/google/draco</a>
+</li><li>
+<b>Usage:</b> decodes <code>KHR_draco_mesh_compression</code> geometry in the user's own GLB models
+</li><li>
+<b>Bundled files:</b> <code>web/lib/draco/draco_wasm_wrapper_gltf.js</code>, <code>web/lib/draco/draco_decoder_gltf.wasm</code>
 </li></ul>
 <h3>KTX2 / Basis Universal transcoder</h3>
 <ul><li>

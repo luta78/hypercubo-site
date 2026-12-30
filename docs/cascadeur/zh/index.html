@@ -158,11 +158,52 @@
   .top .langs{display:flex;gap:12px;font-size:12px}
   .top .langs a{color:var(--top-dim);text-decoration:none;cursor:pointer}
   .top .langs a:hover,.top .langs a.cur{color:var(--top-text)}
+  /* a phone: the side menu folds away behind the button, search and languages with it */
+  .top .menu{display:none}
+  .shade-side{display:none}
+  @media (max-width:760px){
+    .top{padding:0 12px 0 0}
+    .top .menu{display:block;flex:none;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer}
+    .top .menu i,.top .menu i::before,.top .menu i::after{content:"";display:block;width:20px;height:2px;margin:0 auto;
+      background:#e6e6e6;position:relative}
+    .top .menu i::before{position:absolute;top:-6px}
+    .top .menu i::after{position:absolute;top:6px}
+    .menu-open .top .menu i{background:none}
+    .menu-open .top .menu i::before{top:0;transform:rotate(45deg)}
+    .menu-open .top .menu i::after{top:0;transform:rotate(-45deg)}
+    .top .brand{white-space:nowrap}
+    .top .brand span,.top .site{display:none}
+    .side,.top .search{width:min(320px,86vw)}
+    .side{visibility:hidden;transform:translateX(-100%);transition:transform .18s,visibility .18s;z-index:9;padding:104px 0 40px}
+    .top .search{display:none;position:fixed;top:52px;left:0;margin:0;padding:12px 14px 10px;flex-wrap:wrap;gap:12px 18px;
+      background:var(--side);border-bottom:1px solid var(--side-border)}
+    .top .search input{width:100%;height:40px;font-size:16px;background:#fff;color:var(--text);border-color:var(--key-border)}
+    .top .langs{gap:20px;font-size:14px}
+    .top .langs a{color:var(--muted);padding:2px 0}
+    .top .langs a:hover,.top .langs a.cur{color:var(--text)}
+    .top .langs a.cur{font-weight:600}
+    .menu-open{overflow:hidden}
+    .menu-open .side{visibility:visible;transform:none}
+    .menu-open .top .search{display:flex}
+    .menu-open .shade-side{display:block;position:fixed;inset:52px 0 0;background:rgba(0,0,0,.45);z-index:8}
+    .side .grp>button{padding-top:11px;padding-bottom:11px}
+    .side .grp>button::before{top:10px}
+    .side .grp>ul a{padding-top:10px;padding-bottom:10px;font-size:15px}
+    .main{margin-left:0;padding:22px 18px 60px}
+    h1{font-size:26px;line-height:1.25}
+    figure img{max-width:100%!important;height:auto!important}
+    .vidpair{grid-template-columns:1fr}
+    .toc{columns:1}
+    code,a,td,.lead{overflow-wrap:anywhere}
+    .pager{gap:18px}
+    .pager a{padding:8px 0}
+  }
 </style>
 </head>
 <body>
 
 <div class="top">
+  <button class="menu" id="menu" type="button" aria-label="Menu" aria-controls="side" aria-expanded="false"><i></i></button>
   <div class="brand"><svg class="logo" viewBox="6 6 24 24" aria-hidden="true">
       <defs><clipPath id="logo-clip"><polygon points="18,6 30,18 18,30 6,18"/></clipPath></defs>
       <polyline class="shade" clip-path="url(#logo-clip)" style="--dl:37.877px" points="22.175,31.392 8.783,18.000 22.175,4.608"/>
@@ -175,6 +216,7 @@
   </div>
 </div>
 
+<div class="shade-side" id="shade"></div>
 <nav class="side" id="side">
   <ul>
     <li class="grp open"><button>插件</button><ul>
@@ -4379,6 +4421,19 @@ the colour, roughness and OpenGL normal maps behind the textured Chocolate mater
       if(t&&any) g.classList.add('open');
     });
   });
+
+  // the menu button of a narrow screen
+  const menu=document.getElementById('menu'), side=document.getElementById('side');
+  const openMenu=on=>{
+    document.body.classList.toggle('menu-open',on);
+    menu.setAttribute('aria-expanded',on);
+    const cur=on&&side.querySelector('a.cur');
+    if(cur) side.scrollTop+=cur.getBoundingClientRect().top-side.clientHeight/2;
+  };
+  menu.onclick=()=>openMenu(!document.body.classList.contains('menu-open'));
+  document.getElementById('shade').onclick=()=>openMenu(false);
+  links.forEach(a=>a.addEventListener('click',()=>openMenu(false)));
+  window.addEventListener('keydown',e=>{ if(e.key==='Escape') openMenu(false); });
 
   // language switch: the same page in another language (English here, the others one folder down)
   document.querySelectorAll('.langs a').forEach(a=>{

@@ -51,6 +51,9 @@
     background:#111214;color:#e6e6e6;padding:0 10px;font-size:14px;outline:none}
   .top input:focus{border-color:var(--top-text)}
   .top .site{font:12px "JetBrains Mono",Consolas,monospace;letter-spacing:.08em;color:var(--top-dim)}
+  .top a.home{margin-left:16px;white-space:nowrap}
+  .top a.home i{font-style:normal}
+  .top a.home:hover{color:var(--top-text);text-decoration:none}
   .top .hint{font-size:12px;opacity:.6}
   .top .dia{width:.9em;height:.9em;vertical-align:-.08em;margin-left:.06em}
   .top .dia polyline{fill:none;stroke-width:3.936}
@@ -182,6 +185,8 @@
     .top .langs a{color:var(--muted);padding:2px 0}
     .top .langs a:hover,.top .langs a.cur{color:var(--text)}
     .top .langs a.cur{font-weight:600}
+    .top a.home{display:block;margin-left:auto;padding:17px 2px 17px 10px;color:var(--top-text)}
+    .top a.home i{display:none}
     .menu-open{overflow:hidden}
     .menu-open .side{visibility:visible;transform:none}
     .menu-open .top .search{display:flex}
@@ -4435,8 +4440,8 @@ the colour, roughness and OpenGL normal maps behind the textured Chocolate mater
   grps.forEach(g=>g.querySelector('button').onclick=()=>g.classList.toggle('open'));
 
   function show(id){
-    const el=document.getElementById(id);
-    if(!el||!el.classList.contains('page')) id=pages[0].id;
+    const el=document.getElementById(id), page=el&&el.closest('.page');   // a chapter, or a place in one
+    id=(page||pages[0]).id;
     pages.forEach(p=>{const on=p.id===id; p.classList.toggle('cur',on);
       p.querySelectorAll('video').forEach(v=>{ if(on){ if(v.readyState===0){ v.preload='metadata'; v.load(); } } else v.pause(); });});
     links.forEach(a=>{
@@ -4451,13 +4456,21 @@ the colour, roughness and OpenGL normal maps behind the textured Chocolate mater
     if(i>0){prev.href='#'+pages[i-1].id;prev.textContent='‹ '+pages[i-1].dataset.title;}
     if(i<pages.length-1){next.href='#'+pages[i+1].id;next.textContent=pages[i+1].dataset.title+' ›';}
     window.scrollTo(0,0);
+    if(page&&el!==page) window.scrollTo(0,el.getBoundingClientRect().top-70);
   }
   window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  // a chapter takes the place of the last one in the history: Back leaves the manual in one step
+  const go=href=>location.replace(href);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+    e.preventDefault(); go(a.getAttribute('href'));
+  });
   document.querySelectorAll('figure img').forEach(i=>i.addEventListener('click',()=>window.open(i.src,'_blank')));
   document.querySelectorAll('[data-playboth]').forEach(b=>b.addEventListener('click',()=>{
     b.closest('.page').querySelectorAll('.vidpair video').forEach(v=>{ v.currentTime=0; v.play(); });
   }));
-  show(location.hash.slice(1)||pages[0].id); setTimeout(()=>window.scrollTo(0,0),0);
+  show(location.hash.slice(1)); setTimeout(()=>show(location.hash.slice(1)),0);
 
   // scrolling on past a section's end opens the next one (user 2026-10-18).
   // Only a NEW wheel gesture that starts at the end counts, and it must push
@@ -4472,7 +4485,7 @@ the colour, roughness and OpenGL normal maps behind the textured Chocolate mater
     if(push<200) return;
     push=0; startAtEnd=false;
     const i=pages.findIndex(p=>p.classList.contains('cur'));
-    if(i<pages.length-1) location.hash=pages[i+1].id;
+    if(i<pages.length-1) go('#'+pages[i+1].id);
   },{passive:true});
 
   // search: hide sidebar links whose page text does not match
@@ -4509,11 +4522,21 @@ the colour, roughness and OpenGL normal maps behind the textured Chocolate mater
     const l=a.dataset.lang;
     a.classList.toggle('cur',l===here);
     a.href=(here==='en'?'':'../')+(l==='en'?'':l+'/')+'index.html';
-    a.addEventListener('click',()=>{
+    a.addEventListener('click',e=>{
       try{ localStorage.setItem('cub-manual-lang',l); }catch(e){}
       a.href=a.href.split('#')[0]+location.hash;
+      if(e.ctrlKey||e.metaKey||e.shiftKey) return;
+      e.preventDefault(); if(l!==here) go(a.href);
     });
   });
+
+  // on the website the name in the bar leads back to the front page
+  if(location.hostname.endsWith('hypercubo.fr')){
+    const name=document.querySelector('.top .site'), home=document.createElement('a');
+    fr=document.createElement('i');
+    fr.append(name.lastChild); home.className='site home'; home.href='/'; home.append('‹ ',...name.childNodes,fr);
+    name.remove(); document.querySelector('.top').append(home);
+  }
 })();
 </script>
 </body>

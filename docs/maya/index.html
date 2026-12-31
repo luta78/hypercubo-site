@@ -4626,11 +4626,11 @@ the colour, roughness and OpenGL normal maps behind the textured Chocolate mater
     });
   });
 
-  // on the website the name in the bar leads back to the front page
+  // on the website the name in the bar leads back to the list of manuals
   if(location.hostname.endsWith('hypercubo.fr')){
     const name=document.querySelector('.top .site'), home=document.createElement('a');
     fr=document.createElement('i');
-    fr.append(name.lastChild); home.className='site home'; home.href='/'; home.append('‹ ',...name.childNodes,fr);
+    fr.append(name.lastChild); home.className='site home'; home.href='/docs/'; home.append('‹ ',...name.childNodes,fr);
     name.remove(); document.querySelector('.top').append(home);
   }
 })();
